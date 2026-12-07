@@ -1,0 +1,598 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SYNTHEZCRAFT · Créez votre propre JARVIS</title>
+<meta name="description" content="SYNTHEZCRAFT conçoit votre assistant IA sur mesure.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Oxanium:wght@500;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20538%20270%27%3E%3Cpath%20fill%3D%27%2303f989%27%20d%3D%27M51.5%20267.1C62.5%20256.9%20107.4%20221.6%20112.5%20219.2C126.9%20212.3%20120.6%20212.7%20225.0%20212.1L319.5%20211.5L326.9%20208.6C344.0%20201.8%20360.4%20187.1%20368.3%20171.2C378.6%20150.7%20376.5%20134.2%20362.3%20123.4C355.3%20118.1%20353.9%20118.0%20275.7%20118.0L203.5%20117.9L218.0%20104.0C228.8%2093.6%20234.2%2089.2%20239.0%2086.8L245.5%2083.5L357.0%2083.2C418.3%2083.1%20483.8%2083.1%20502.4%2083.2L536.4%2083.5L513.4%20104.0C500.8%20115.3%20481.3%20132.8%20470.0%20143.0C451.2%20159.9%20385.8%20218.4%20356.5%20244.4C342.8%20256.6%20329.8%20263.9%20317.5%20266.5C309.4%20268.2%2049.8%20268.8%2051.5%20267.1ZM6.5%20179.1C20.5%20165.5%2048.3%20138.9%2071.5%20117.0C95.3%2094.5%20106.8%2083.7%20156.7%2036.3C181.0%2013.2%20192.5%206.0%20210.1%203.0C214.6%202.3%20259.1%202.0%20358.9%202.2L501.2%202.5L473.9%2025.0C443.4%2050.2%20442.8%2050.6%20434.7%2053.2C429.1%2054.9%20422.8%2055.0%20321.2%2055.0C250.9%2055.0%20211.9%2055.4%20209.0%2056.1C196.4%2059.0%20186.7%2067.0%20133.2%20118.2C124.5%20126.6%20123.0%20130.4%20126.0%20136.1C128.7%20141.0%20127.2%20140.9%20212.2%20141.1L291.5%20141.2L282.0%20150.1C258.1%20172.7%20250.6%20179.3%20246.2%20181.3L241.5%20183.5L121.5%20183.8L1.5%20184.0L6.5%20179.1Z%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="s.css">
+<link rel="stylesheet" href="fx.css">
+<style>
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:26px}
+.jc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--ln);background:var(--s1);padding:16px;height:auto}
+.jc.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.jc b{font-family:var(--d);font-size:17px;color:var(--tx)}
+.jc .mu{font-size:12px;line-height:1.5}
+.dp{border-top:1px solid var(--ln);padding-top:22px}
+.tabs.sub{margin:10px 0 18px}
+.bot{align-self:flex-start;max-width:84%;border:1px solid var(--ln);background:var(--s1);padding:11px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.u{overflow-wrap:anywhere}
+.act{margin-top:8px;font-size:12px;white-space:normal}
+.tl2{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.tl2 li{display:flex;gap:12px;border:1px solid var(--ln);padding:12px;overflow-wrap:anywhere}
+.tl2 li.ok{border-color:var(--g2)}.tl2 li.ko{border-color:var(--er)}
+.tl2 .mk{font-weight:800;width:16px;flex:none}.tl2 li.ok .mk{color:var(--g)}.tl2 li.ko .mk{color:var(--er)}
+.tl2 p{margin:4px 0 0;font-size:12px}
+.tl2 details{margin-top:6px;font-size:12px}.tl2 summary{cursor:pointer;color:var(--mu)}
+</style>
+<style>
+/* Discussion : messagerie soignée (direction C, 2026-12-07) */
+.cx{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.cxh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.cxh .pill{min-height:0;border-radius:999px;padding:8px 14px;font:500 13px system-ui,sans-serif;border:1px solid var(--ln);background:transparent;color:var(--tx)}
+.cxh .pill:hover{border-color:var(--g2)}
+.cxh .lock{border-radius:999px;padding:6px 12px;font:500 12px system-ui,sans-serif;color:var(--am);border:1px solid rgba(255,193,77,.4)}
+.cxt{display:flex;flex-direction:column;gap:14px;margin:18px 0 22px}
+.cxr{display:flex;gap:10px;align-items:flex-end;max-width:min(78%,680px)}
+.cxr.cxme{align-self:flex-end;flex-direction:row-reverse}
+.cxa{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--g),var(--g2));display:grid;place-items:center;font:800 13px var(--d);color:#02140b}
+.cxb{padding:12px 16px;border-radius:20px;font:400 15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+.cxb .tx{white-space:pre-wrap}
+.cxr.cxai .cxb{background:#0d1912;border:1px solid var(--ln);border-bottom-left-radius:6px;color:var(--tx)}
+.cxr.cxme .cxb{background:var(--g);color:#02140b;border-bottom-right-radius:6px;font-weight:500}
+.cxact{margin-top:10px;border:1px solid rgba(255,193,77,.45);border-radius:14px;padding:12px 14px;background:#120f06;white-space:normal}
+.cxact small{display:block;font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--am);margin-bottom:6px}
+.cxact p{margin:0;font-size:14px;color:#e5dcc8}
+.cxb .cxl{display:flex;width:max-content;min-height:0;gap:6px;align-items:center;margin-top:10px;padding:5px 12px 5px 9px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--mu);font:500 12px system-ui,sans-serif}
+.cxb .cxl i{font-style:normal;color:var(--g);font-size:10px}
+.cxq{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cxq button{min-height:0;border-radius:999px;padding:8px 14px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:500 13px system-ui,sans-serif}
+.comp.cxc{border-radius:26px;border-color:var(--ln);background:#0b130e;padding:8px 8px 8px 18px;align-items:center}
+.comp.cxc:focus-within{border-color:var(--g2)}
+.comp.cxc textarea{font:400 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:40px;padding-top:10px}
+.comp.cxc .p{border-radius:999px;width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+.comp.cxc .p svg{width:20px;height:20px;fill:none;stroke:#02140b;stroke-width:2.2}
+@media(max-width:600px){.cxr{max-width:90%}}
+</style>
+<style>
+/* Discussion : orbe vocale (direction A, choisie par alpha le 2026-12-07). Voix d'abord, texte en option */
+.orbw{display:grid;justify-items:center;gap:6px;margin:6px 0 4px;text-align:center}
+.orbf{position:relative;width:min(44vh,78vw,420px);aspect-ratio:1;border-radius:50%;cursor:pointer;outline-offset:8px}
+.orbf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orbs{display:flex;gap:8px;align-items:center;font:500 13px system-ui,sans-serif;color:var(--g);margin-top:-8px}
+.orbs i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.orbs.think{color:#7ff7ff}
+.orbsaid{margin:4px 0 0;min-height:22px;max-width:640px;color:var(--mu);font:400 15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.orbans{margin:0;max-width:680px;max-height:9.6em;overflow:auto;font:600 clamp(18px,2.3vw,23px)/1.4 var(--d);color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere}
+.orbacts{width:min(640px,100%);text-align:left}
+.orbmic{width:72px;height:72px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--g);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(3,249,137,.12),0 0 40px rgba(3,249,137,.35);transition:transform .2s}
+.orbmic svg{width:28px;height:28px;fill:none;stroke:#02140b;stroke-width:2.2;stroke-linecap:round}
+.orbmic.on{animation:orbp 1.4s ease-in-out infinite}
+@keyframes orbp{50%{box-shadow:0 0 0 18px rgba(3,249,137,.08),0 0 60px rgba(3,249,137,.5)}}
+.orbrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.orbrow .pill{min-height:0;border-radius:999px;padding:8px 14px;font:500 13px system-ui,sans-serif;border:1px solid var(--ln);background:transparent;color:var(--tx)}
+.orbrow .pill:hover,.orbrow .pill[aria-pressed="true"]{border-color:var(--g2)}
+.orbhint{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mu)}
+.cx .cxq{justify-content:center;margin-top:12px}
+.orbh{border-top:1px solid var(--ln);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.orbmic.on{animation:none}}
+@media(max-width:600px){.orbf{width:min(40vh,76vw)}.orbans{font-size:18px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><div class="w"><span class="logo" data-a="home" role="link" tabindex="0" style="cursor:pointer" aria-label="SYNTHEZCRAFT, accueil"><svg viewBox="0 0 538 270" aria-hidden="true"><path d="M51.5 267.1C62.5 256.9 107.4 221.6 112.5 219.2C126.9 212.3 120.6 212.7 225.0 212.1L319.5 211.5L326.9 208.6C344.0 201.8 360.4 187.1 368.3 171.2C378.6 150.7 376.5 134.2 362.3 123.4C355.3 118.1 353.9 118.0 275.7 118.0L203.5 117.9L218.0 104.0C228.8 93.6 234.2 89.2 239.0 86.8L245.5 83.5L357.0 83.2C418.3 83.1 483.8 83.1 502.4 83.2L536.4 83.5L513.4 104.0C500.8 115.3 481.3 132.8 470.0 143.0C451.2 159.9 385.8 218.4 356.5 244.4C342.8 256.6 329.8 263.9 317.5 266.5C309.4 268.2 49.8 268.8 51.5 267.1ZM6.5 179.1C20.5 165.5 48.3 138.9 71.5 117.0C95.3 94.5 106.8 83.7 156.7 36.3C181.0 13.2 192.5 6.0 210.1 3.0C214.6 2.3 259.1 2.0 358.9 2.2L501.2 2.5L473.9 25.0C443.4 50.2 442.8 50.6 434.7 53.2C429.1 54.9 422.8 55.0 321.2 55.0C250.9 55.0 211.9 55.4 209.0 56.1C196.4 59.0 186.7 67.0 133.2 118.2C124.5 126.6 123.0 130.4 126.0 136.1C128.7 141.0 127.2 140.9 212.2 141.1L291.5 141.2L282.0 150.1C258.1 172.7 250.6 179.3 246.2 181.3L241.5 183.5L121.5 183.8L1.5 184.0L6.5 179.1Z"/></svg><svg class="wd" viewBox="0 0 918 58" aria-hidden="true"><path d="M17.6 55.2L3.0 54.9L3.0 50.0L3.0 45.0L23.4 45.0C47.6 45.0 49.0 44.7 49.0 39.0C49.0 33.5 47.4 33.0 27.7 33.0C10.2 33.0 8.2 32.5 4.6 27.7C1.8 23.9 1.7 11.7 4.4 7.6C7.7 2.5 10.7 2.0 36.5 2.0L60.0 2.0L60.0 7.5L60.0 13.0L38.2 13.2L16.5 13.5L16.5 18.0L16.5 22.5L34.5 23.0C48.8 23.4 53.1 23.9 55.6 25.2C64.6 30.1 64.1 49.2 54.9 53.7C52.1 55.0 38.2 55.6 17.6 55.2ZM159.6 55.3C159.5 55.2 159.6 45.5 159.7 33.8C159.8 22.1 159.9 10.1 160.0 7.2L160.0 2.0L167.4 2.0L174.8 2.0L183.1 11.2C198.7 28.7 208.4 39.0 209.2 39.0C209.6 39.0 210.0 30.7 210.0 20.5L210.0 2.0L216.0 2.0L222.0 2.0L222.0 28.5L222.0 55.0L214.6 55.0L207.1 55.0L190.4 36.5C175.5 19.9 171.7 16.3 172.1 18.8C172.2 19.2 172.2 27.4 172.1 37.2L172.0 54.8L165.9 55.2C162.6 55.3 159.7 55.4 159.6 55.3ZM316.7 55.4C316.3 55.0 316.0 42.8 316.0 28.3L316.0 2.0L322.5 2.0L329.0 2.0L329.0 12.5L329.0 23.0L346.0 23.0L363.0 23.0L363.0 12.5L363.0 2.0L369.5 2.0L376.0 2.0L376.0 28.5L376.0 55.0L372.0 55.2C362.5 55.6 363.6 56.8 363.0 44.5L362.5 33.5L346.0 33.5L329.5 33.5L329.2 44.2L328.9 55.0L326.1 55.0C324.5 55.0 322.0 55.3 320.4 55.6C318.8 55.9 317.2 55.8 316.7 55.4ZM407.8 55.2L398.0 54.9L398.0 28.5L398.0 2.0L425.0 2.0L452.0 2.0L452.0 7.5L452.0 13.0L431.5 13.0L411.0 13.0L411.0 18.0L411.0 23.0L429.2 23.2L447.5 23.5L447.8 28.2L448.1 33.0L429.8 33.2L411.5 33.5L411.2 39.2L410.9 45.0L431.5 45.0L452.0 45.0L452.0 50.0L452.0 54.9L434.8 55.2C425.3 55.4 413.1 55.4 407.8 55.2ZM482.5 55.3L470.5 54.9L470.8 49.6L471.2 44.2L489.3 28.9L507.5 13.5L489.5 13.0L471.5 12.5L471.2 7.2L470.9 2.0L498.4 2.0L526.0 2.0L526.0 7.4L526.0 12.9L507.5 28.2C497.3 36.6 489.0 43.8 489.0 44.2C489.0 44.7 497.3 45.0 507.5 45.0L526.0 45.0L526.0 50.0L526.0 55.0L514.6 55.0C508.4 55.0 501.3 55.1 498.9 55.3C496.5 55.5 489.1 55.5 482.5 55.3ZM564.0 55.0C546.6 54.2 545.1 51.9 545.0 28.0C545.0 2.3 545.4 2.0 578.2 2.0L601.0 2.0L601.0 7.5L601.0 13.0L581.1 13.0C556.3 13.0 558.0 11.8 558.0 29.0C558.0 46.0 556.5 45.0 581.7 45.0L601.0 45.0L601.0 50.0C601.0 54.7 600.9 55.0 598.2 55.2C591.8 55.5 573.7 55.5 564.0 55.0ZM620.4 55.1C620.2 54.9 620.0 42.8 620.0 28.3L620.0 2.0L645.6 2.0C679.9 2.0 681.0 2.6 681.0 19.5C681.0 25.1 680.5 29.1 679.5 30.9C678.1 33.7 672.7 37.0 669.6 37.0C667.2 37.0 667.5 37.8 673.8 45.4C682.2 55.6 682.2 55.0 673.7 55.0L666.3 55.0L661.2 48.2C652.7 36.9 652.9 37.0 644.7 37.0C632.8 37.0 633.0 36.9 633.0 46.5L633.0 54.8L626.9 55.2C623.6 55.3 620.6 55.3 620.4 55.1ZM786.4 55.1C786.2 54.9 786.0 42.8 786.0 28.3L786.0 2.0L813.5 2.0L841.0 2.0L841.0 7.5L841.0 13.0L820.0 13.0L799.0 13.0L799.0 18.0L799.0 23.0L817.5 23.0L836.0 23.0L836.0 28.5L836.0 34.0L817.5 34.0L799.0 34.0L799.0 44.4L799.0 54.8L792.9 55.2C789.6 55.3 786.6 55.3 786.4 55.1ZM879.9 55.6C879.7 55.3 879.6 47.8 879.7 38.8C879.8 29.8 879.7 20.4 879.4 17.8L878.8 13.0L867.9 13.0L857.0 13.0L857.0 7.5L857.0 2.0L886.5 2.0L916.0 2.0L916.0 7.5L916.0 13.0L904.5 13.0L893.0 13.0L893.0 34.0L893.0 55.0L888.1 55.0C885.4 55.0 882.5 55.2 881.8 55.5C881.0 55.8 880.2 55.9 879.9 55.6ZM103.0 45.0L103.0 34.9L91.3 20.2C84.9 12.1 79.0 4.7 78.2 3.8C76.8 2.1 77.1 2.0 84.2 2.0L91.8 2.0L100.2 12.7C104.7 18.6 109.0 23.5 109.7 23.7C110.3 24.0 114.8 19.1 119.6 13.1L128.3 2.0L135.7 2.0C144.7 2.0 145.2 0.6 129.1 20.0L117.0 34.5L117.0 44.8L117.0 55.0L110.0 55.0L103.0 55.0L103.0 45.0ZM262.1 47.2C262.3 43.0 262.3 33.5 262.2 26.2L262.0 13.0L251.0 13.0L240.0 13.0L240.0 7.5L240.0 2.0L269.0 2.0L298.0 2.0L298.0 7.5L298.0 13.0L287.0 13.0L276.0 13.0L276.0 34.0L276.0 55.0L268.9 55.0L261.8 55.0L262.1 47.2ZM705.9 37.8C711.3 28.3 718.0 16.5 720.7 11.5L725.7 2.5L733.6 2.2L741.5 2.0L750.0 17.7C754.7 26.4 761.1 38.3 764.3 44.2L770.1 55.0L763.1 55.0L756.0 55.0L753.0 49.0L749.9 43.0L733.2 43.2L716.5 43.5L713.5 49.2L710.5 55.0L703.3 55.0L696.1 55.0L705.9 37.8ZM743.5 31.2C742.4 28.4 733.8 12.8 733.5 13.2C732.8 14.1 723.0 31.9 723.0 32.4C723.0 32.7 727.8 33.0 733.6 33.0C743.3 33.0 744.2 32.8 743.5 31.2ZM666.4 26.4C667.6 25.9 668.0 24.4 668.0 20.0C668.0 12.7 668.7 13.0 648.9 13.0L633.0 13.0L633.0 20.0L633.0 27.0L648.9 27.0C657.7 27.0 665.5 26.7 666.4 26.4Z"/></svg></span><span id="hb"></span><i id="pg"></i></div></header>
+<div id="v"></div>
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-labelledby="mt" data-lenis-prevent><div class="box" id="mbox"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== Configuration publique (la clé « anon » est faite pour être visible ; ne mettez JAMAIS de clé secrète ici) ===== */
+const SB_URL="https://kmszxmiwxbbjuevnomsf.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imttc3p4bWl3eGJianVldm5vbXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzYzNjksImV4cCI6MjExMDYxMjM2OX0.aeYnTlhnC5pT-air7guV8E1P4-vV2xuOvDfCbfJ1uoQ";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Fond : champ d’étoiles de KOSMIC SHIFT (accélère au défilement, suit la souris) */
+(()=>{const cv=document.getElementById("sky");if(!cv)return;const cx=cv.getContext("2d"),rmo=matchMedia("(prefers-reduced-motion:reduce)").matches,F=460,P=[];let W,H,mx=0,my=0,boost=rmo?0:30,vel=0,last=scrollY;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener("resize",rs);
+const mk=(p,z)=>{p.x=(Math.random()-.5)*2400;p.y=(Math.random()-.5)*2400;p.z=z||1000;p.g=Math.random()<.07;return p};for(let i=0;i<240;i++)P.push(mk({},Math.random()*1000+1));
+addEventListener("pointermove",e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+const frame=()=>{const d=scrollY-last;last=scrollY;vel+=(Math.min(Math.abs(d)*.5,40)-vel)*.1;if(boost>0)boost*=.965;if(boost<.05)boost=0;
+cx.fillStyle=rmo?"#020403":"rgba(2,4,3,.3)";cx.fillRect(0,0,W,H);const sp=rmo?0:.32+boost*.12+vel*.1,ox=W/2+mx*140,oy=H/2+my*140;
+for(const p of P){const pz=p.z;p.z-=sp;const a=Math.max(0,1-p.z/1000),sx=p.x/p.z*F+ox,sy=p.y/p.z*F+oy;if(p.z<1||sx<-50||sx>W+50||sy<-50||sy>H+50){mk(p);continue}
+cx.lineWidth=a*1.8+.3;cx.strokeStyle=p.g?"rgba(3,249,137,"+(a*.6)+")":"rgba(232,239,230,"+a*.55+")";cx.beginPath();if(sp>3){cx.moveTo(p.x/pz*F+ox,p.y/pz*F+oy);cx.lineTo(sx,sy)}else{cx.moveTo(sx,sy);cx.lineTo(sx+.6,sy+.6)}cx.stroke()}
+if(!rmo)requestAnimationFrame(frame)};frame()})();
+/* 21st.dev : Cursor Driven Particles Typography (harshjadhavconnect), réécrit : le mot JARVIS en particules qui fuient le curseur */
+(()=>{const rmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+class Pt{constructor(x,y){this.x=x+(Math.random()-.5)*10;this.y=y+(Math.random()-.5)*10;this.ox=x;this.oy=y;this.vx=(Math.random()-.5)*5;this.vy=(Math.random()-.5)*5}
+up(mx,my){const dx=mx-this.x,dy=my-this.y,d=Math.hypot(dx,dy);if(d<120&&mx>-999){const f=(120-d)/120;this.vx-=dx/d*f*18;this.vy-=dy/d*f*18}this.vx+=(this.ox-this.x)*.08;this.vy+=(this.oy-this.y)*.08;this.vx*=.85;this.vy*=.85;this.x+=this.vx;this.y+=this.vy}}
+const start=box=>{if(box.dataset.i)return;box.dataset.i=1;const cv=box.firstElementChild,cx=cv.getContext("2d",{willReadFrequently:true});const zm=box.closest(".zm"),cue=box.parentElement.querySelector(".zc"),zr=zm&&zm.querySelector(".zr");let dp=1,P=[],mx=-1000,my=-1000,W=0,H=0,on=true,raf=0;
+const init=()=>{W=box.clientWidth;H=box.clientHeight;if(!W)return;const dpr=dp=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(1,0,0,1,0,0);cx.scale(dpr,dpr);cx.clearRect(0,0,W,H);const fs=Math.min(340,W*.22,H*.5);cx.fillStyle="#03F989";cx.font="800 "+fs+"px Oxanium,sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("JARVIS",W/2,H/2);const im=cx.getImageData(0,0,cv.width,cv.height),st=Math.max(1,Math.floor((W<600?4:5)*dpr));P=[];for(let y=0;y<im.height;y+=st)for(let x=0;x<im.width;x+=st)if(im.data[(y*im.width+x)*4+3]>128)P.push(new Pt(x/dpr,y/dpr))};
+const draw=()=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);let s=1,al=1,pr=0;if(zm&&!rmo){const r=zm.getBoundingClientRect(),rg=r.height-(innerHeight-56);pr=Math.max(0,Math.min(1,(56-r.top)/rg));s=Math.exp(pr*Math.log(14));al=pr<.72?1:Math.max(0,1-(pr-.72)/.28)}cv.style.opacity=al;if(cue)cue.style.opacity=Math.max(0,1-pr*5);if(zr&&!rmo){const q=Math.max(0,Math.min(1,(pr-.5)/.45)),e=1-Math.pow(1-q,3);zr.style.visibility=q>0?"visible":"hidden";zr.style.opacity=q>0?1:0;zr.style.clipPath="circle("+(e*80).toFixed(1)+"vmax at 50% 50%)";zr.style.transform="scale("+(1.12-.12*e).toFixed(3)+")";zr.style.filter=q<1?"blur("+((1-e)*8).toFixed(1)+"px)":"none";zr.style.pointerEvents=q>.85?"auto":"none"}if(al<=0)return;cx.setTransform(dp*s,0,0,dp*s,dp*W/2*(1-s),dp*H/2*(1-s));cx.fillStyle="#03F989";const mw=mx>-999?(mx-W/2)/s+W/2:-1000,mh=my>-999?(my-H/2)/s+H/2:-1000;for(const p of P){if(rmo){p.x=p.ox;p.y=p.oy}else p.up(mw,mh);cx.beginPath();cx.arc(p.x,p.y,1.5,0,6.283);cx.fill()}};
+const loop=()=>{cancelAnimationFrame(raf);draw();if(on&&!rmo)raf=requestAnimationFrame(loop)};
+const hs=box.closest(".zm,section")||box;hs.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hs.addEventListener("pointerleave",()=>{mx=my=-1000});
+new IntersectionObserver(e=>{on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)loop()}).observe(box);
+new ResizeObserver(()=>{init();draw()}).observe(box);
+(document.fonts?document.fonts.load("800 100px Oxanium"):Promise.resolve()).then(()=>{init();loop()})};
+const find=()=>document.querySelectorAll(".pt:not([data-i])").forEach(start);new MutationObserver(find).observe(document.getElementById("v"),{childList:true,subtree:true});find()})();
+(()=>{let f=0;const L=e=>e.target.closest&&e.target.closest(".tl");
+document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const l=L(e);if(!l)return;const c=l.firstElementChild,b=l.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;l.classList.add("mv");cancelAnimationFrame(f);f=requestAnimationFrame(()=>{c.style.setProperty("--ry",((x-.5)*26).toFixed(1)+"deg");c.style.setProperty("--rx",((.5-y)*22).toFixed(1)+"deg");c.style.setProperty("--lf","34px");c.style.setProperty("--gx",(x*100).toFixed(1)+"%");c.style.setProperty("--gy",(y*100).toFixed(1)+"%")})},{passive:true});
+document.addEventListener("pointerout",e=>{const l=L(e);if(!l||(e.relatedTarget&&l.contains(e.relatedTarget)))return;l.classList.remove("mv");const c=l.firstElementChild;c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg");c.style.setProperty("--lf","0px")});
+document.addEventListener("click",e=>{const l=L(e);if(!l||e.target.closest("button"))return;const on=l.classList.contains("sel");document.querySelectorAll(".tl").forEach(x=>{x.classList.remove("sel");x.classList.toggle("dim",!on&&x!==l)});if(!on)l.classList.add("sel")})})();
+/* 21st.dev : Spotlight et Marquee glissable (délégation, la page se re-rend) */
+(()=>{let f=0;document.addEventListener("pointermove",e=>{if(e.pointerType==="touch"||!e.target.closest)return;const c=e.target.closest(".board,.plan,.x");if(!c)return;cancelAnimationFrame(f);f=requestAnimationFrame(()=>{const r=c.getBoundingClientRect();c.style.setProperty("--sx",e.clientX-r.left+"px");c.style.setProperty("--sy",e.clientY-r.top+"px")})},{passive:true});
+let d=null,mv=0,m=null;document.addEventListener("pointerdown",e=>{m=e.target.closest&&e.target.closest(".mq");if(!m||e.button)return;d={x:e.clientX,id:e.pointerId};mv=0});
+document.addEventListener("pointermove",e=>{if(!d||!m)return;const dx=e.clientX-d.x;if(!mv){if(Math.abs(dx)<5)return;mv=1;m.setPointerCapture(d.id);m.classList.add("drag")}const t=m.firstElementChild,a=t.getAnimations()[0];if(a){const L=t.getBoundingClientRect().width/2,P=a.effect.getComputedTiming().duration;a.currentTime=(((+a.currentTime-dx/L*P)%P)+P)%P}d.x=e.clientX});
+const end=()=>{if(m)m.classList.remove("drag");d=null};document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const lenis=window.Lenis?new Lenis({autoRaf:true,lerp:.09,allowNestedScroll:true}):null;window.__lenis=lenis;
+const PAGE={caps:"capacites.html",plan:"exemples.html",acces:"acces.html",forfaits:"forfaits.html"};
+const go=el=>{if(!el)return;lenis?lenis.scrollTo(el,{offset:-70}):el.scrollIntoView({behavior:"smooth"})};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".logo[data-a]"))e.target.click()});
+const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+
+const IC={web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',files:'<path d="M3 6h7l2 2h9v11H3z"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const CAPS={web:"Recherche Web",mail:"E-mails et messages",cal:"Agenda",files:"Fichiers",auto:"Automatisations",buy:"Achats",voice:"Mode vocal"};
+const RISK=["mail","files","buy","cal","auto"];
+const TL2={web:["Recherche Web","Lecture de pages"],mail:["Rédaction de messages","Envoi de messages","Lecture de la boîte"],cal:["Lecture de l’agenda","Création d’événements"],files:["Lecture de fichiers","Classement","Suppression"],auto:["Routines planifiées","Rappels"],buy:["Comparateur de prix","Paiement"],voice:["Écoute","Synthèse vocale"]};
+const TERMS_V="2026-12-06";const termsOk=()=>!!(S.me&&S.me.terms_version===TERMS_V);
+const ERR={terms_required:"Accepte d’abord les conditions d’utilisation.",terms_outdated:"Les conditions ont changé : recharge la page.",request_refused:"Je ne peux pas concevoir ce JARVIS : il servirait à une activité illégale ou à nuire à quelqu’un.",daily_cap_reached:"Limite d’appels du jour atteinte pour ton forfait. Réessaie demain ou passe au forfait supérieur.",quota_exceeded:"Quota mensuel atteint pour ton forfait.",rate_limited:"Le cerveau est très sollicité. Réessaie dans quelques secondes.",decision_not_configured:"Le cerveau n’est pas encore configuré.",provider_auth:"Le cerveau est momentanément indisponible.",invalid_model_output:"Réponse invalide : réessaie.",decision_disabled:"Le cerveau est désactivé pour le moment.",unauthorized:"Session expirée : reconnecte-toi.",forbidden:"Accès réservé aux administrateurs.",billing_not_configured:"Le paiement n’est pas encore disponible.",offline:"Service indisponible."};
+let SES=null,S={mem:{},bpId:null,build:null,newId:null,sel:null,dtab:0,rep:{},acc:{},chat:{},chatBusy:false,routed:false,view:"land",tab:0,plans:[],me:null,quota:null,admin:false,hist:[],analysis:null,bp:null,warn:[],stage:"idle",busy:false,err:"",off:{},consent:{},mine:[],open:{},selftest:null,saved:""};
+let M={mode:"up"};
+
+
+/* ===== Vitrine : composants d'un JARVIS, plan d'exemple, permissions, forfaits ===== */
+const g=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${n}</svg>`;
+const CARDS=[
+["cerveau","Ce qui réfléchit et décide.",'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'],
+["mémoire","Ce qu’il retient de vous d’une fois sur l’autre.",'<path d="M4 7c0-2 16-2 16 0s-16 2-16 0M4 7v10c0 2 16 2 16 0V7M4 12c0 2 16 2 16 0"/>'],
+["agents","Plusieurs spécialistes qui se partagent le travail.",'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="2"/><path d="M7.5 7.5l9 .8M7 8l2.5 8.2M17 10l-5.5 6.5"/>'],
+["compétences","Ce qu’il sait faire, ajouté au fur et à mesure.",'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'],
+["outils","Recherche, fichiers, agenda, e-mails.",'<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 2-2-2z"/>'],
+["raisonnement","Il réfléchit avant d’agir.",'<path d="M4 18h4V12h4V6h8"/><circle cx="4" cy="18" r="1"/><circle cx="20" cy="6" r="1"/>'],
+["autonomie","Du simple conseil à la tâche déléguée.",'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/>'],
+["consentements","Rien ne se connecte sans votre accord.",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'],
+["confirmations","Pour ce qui ne se rattrape pas, il attend votre réponse.",'<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'],
+["interface web","Un tableau de bord dans le navigateur.",'<rect x="3" y="5" width="18" height="14"/><path d="M3 9h18"/>'],
+["mobile","Sur votre téléphone.",'<rect x="8" y="3" width="8" height="18" rx="1"/><path d="M11 18h2"/>'],
+["voix","Vous parlez, il répond.",'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],
+["notifications","Il vous prévient quand il le faut.",'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'],
+["déploiement","Hébergé : rien à installer.",'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM9 15l-4 4"/>'],
+["tests","Chaque fonction est essayée avant de vous le remettre.",'<path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1l-5-10V3"/>'],
+["audit","On relit, on corrige, puis on livre.",'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3.5-4"/>']];
+const EX=[
+{k:"Agenda vocal",short:"agenda et e-mails à la voix",agents:["planificateur","rédacteur"],tools:["agenda","e-mails","voix"],ui:"voix + mobile",mem:"préférences et habitudes d’horaires",auto:"moyenne : envois confirmés",dep:"hébergé"},
+{k:"Veille sectorielle",short:"actu de mon secteur chaque matin",agents:["chercheur","synthétiseur"],tools:["recherche web","lecture de pages","rappels"],ui:"tableau de bord",mem:"sujets suivis et sources fiables",auto:"élevée : lecture seule",dep:"hébergé"},
+{k:"Classeur de fichiers",short:"classer mes documents",agents:["archiviste","chercheur"],tools:["fichiers","recherche"],ui:"web",mem:"index des documents",auto:"faible : suppression confirmée",dep:"hébergé"}];
+const SW=[0,0,0,0],LG=["Lecture des e-mails : accès en lecture seule.","Envoi sans confirmation : les actions irréversibles restent confirmées.","Fichiers : seulement les dossiers que vous choisissez.","Micro : écoute uniquement quand vous activez la voix."],TL=["Lire mes e-mails","Envoyer sans confirmation","Accéder à mes fichiers","Utiliser le micro"];
+const FALLBACK=[{id:"free",name:"Free",price_cents:0,tool_limit:3,sort:0},{id:"starter",name:"Starter",price_cents:0,tool_limit:5,sort:1},{id:"pro",name:"Pro",price_cents:0,tool_limit:15,sort:2},{id:"max",name:"Max",price_cents:0,tool_limit:null,sort:3},{id:"payg",name:"Pay-as-you-go",price_cents:0,tool_limit:null,sort:4}];
+const LV=["de base","standard","avancée","maximale"];
+const limTxt=p=>p.id==="payg"?"n’importe quelle IA, avec tes clés ou les nôtres · contrôle total":p.tool_limit==null?"outils illimités":p.tool_limit+" outils max";
+const priceTxt=p=>p.id==="payg"?"à l’usage":p.price_cents>0?(p.price_cents/100).toLocaleString("fr-FR",{minimumFractionDigits:p.price_cents%100?2:0})+" $":p.id==="free"?"0 $":"—";
+let raf=null,io=null;
+
+const PN=[["Recherche Web","web","Il cherche, lit et résume l’actualité, avec les sources. Il ne modifie rien."],["E-mails","mail","Il rédige vos messages. Rien ne part tant que vous n’avez pas dit oui."],["Agenda","cal","Il range votre planning et signale les conflits. Chaque événement créé est à confirmer."],["Fichiers","files","Il classe, retrouve et résume vos documents. Il demande avant de supprimer."],["Voix","voice","Vous lui parlez, il répond. Le micro n’écoute que quand vous l’activez."]];
+const DK=[["caps","les capacités",'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'],["plan","un plan d’exemple",'<circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 12h4l4-5M12 12l4 5"/>'],["acces","vos accès",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'],["forfaits","les forfaits",'<path d="M4 6h16M4 12h16M4 18h16"/>'],["auth","créer mon JARVIS",'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>']];
+function land(){const pl=S.plans.length?S.plans:FALLBACK;return`
+<div class="mh" id="mh"><div class="mhi" id="mhi">
+<div class="hv" id="hv"><svg class="wm" viewBox="0 0 538 270" aria-hidden="true"><path pathLength="1" d="M51.5 267.1C62.5 256.9 107.4 221.6 112.5 219.2C126.9 212.3 120.6 212.7 225.0 212.1L319.5 211.5L326.9 208.6C344.0 201.8 360.4 187.1 368.3 171.2C378.6 150.7 376.5 134.2 362.3 123.4C355.3 118.1 353.9 118.0 275.7 118.0L203.5 117.9L218.0 104.0C228.8 93.6 234.2 89.2 239.0 86.8L245.5 83.5L357.0 83.2C418.3 83.1 483.8 83.1 502.4 83.2L536.4 83.5L513.4 104.0C500.8 115.3 481.3 132.8 470.0 143.0C451.2 159.9 385.8 218.4 356.5 244.4C342.8 256.6 329.8 263.9 317.5 266.5C309.4 268.2 49.8 268.8 51.5 267.1ZM6.5 179.1C20.5 165.5 48.3 138.9 71.5 117.0C95.3 94.5 106.8 83.7 156.7 36.3C181.0 13.2 192.5 6.0 210.1 3.0C214.6 2.3 259.1 2.0 358.9 2.2L501.2 2.5L473.9 25.0C443.4 50.2 442.8 50.6 434.7 53.2C429.1 54.9 422.8 55.0 321.2 55.0C250.9 55.0 211.9 55.4 209.0 56.1C196.4 59.0 186.7 67.0 133.2 118.2C124.5 126.6 123.0 130.4 126.0 136.1C128.7 141.0 127.2 140.9 212.2 141.1L291.5 141.2L282.0 150.1C258.1 172.7 250.6 179.3 246.2 181.3L241.5 183.5L121.5 183.8L1.5 184.0L6.5 179.1Z"/></svg><h1 id="h1" aria-label="Créez votre propre JARVIS">Créez votre propre JARVIS</h1>
+<p class="l">Dites ce dont vous avez besoin, avec vos mots. On construit l’assistant et on vous le livre prêt à servir.</p>
+<div class="cta"><button class="p" data-a="auth" data-m="up">créer mon jarvis</button><a class="lk" href="exemples.html">voir un exemple</a></div></div>
+<div class="av" id="av"><h2>Ce qu’il y a dans un JARVIS</h2><p>Chaque carte est un morceau de ce qu’on construit pour vous. Passez dessus pour la retourner.</p></div>
+<div class="stage" id="stage" role="list" aria-label="Pièces d’un JARVIS">${CARDS.map(c=>`<div class="cd" role="listitem"><div class="ci"><div class="cf">${g(c[2])}<span>${c[0]}</span></div><div class="cb"><b>${c[0]}</b><p>${c[1]}</p></div></div></div>`).join("")}</div>
+<div class="cue" aria-hidden="true">faites défiler</div></div></div>
+<div class="zm"><div class="zmi"><div class="pt" role="img" aria-label="JARVIS"><canvas aria-hidden="true"></canvas></div><div class="zc" aria-hidden="true">continuez à descendre</div>
+<section class="zr" id="caps"><div class="w"><h2>Ce que votre JARVIS sait faire</h2><p class="mu" style="max-width:560px">Passez sur une capacité pour voir ce qu’elle fait, et ce qu’il vous demandera avant d’agir.</p>
+<div class="xps" id="xps">${PN.map((p,i)=>`<button class="xp${i?"":" on"}" data-a="xp" data-i="${i}" aria-expanded="${!i}"><span class="vl">${p[0]}</span><span class="bd">${ic(p[1])}<span><h3>${p[0]}</h3><p>${p[2]}</p></span></span></button>`).join("")}</div>
+<p class="more"><a href="capacites.html">la page des capacités</a></p></div></section></div></div>
+<section id="plan"><div class="w"><h2>Trois demandes, trois JARVIS</h2><p class="mu" style="max-width:600px">Voici ce qu’on en tirerait pour trois besoins différents. Cliquez sur l’un d’eux : le plan change.</p>
+<div class="sp"><div class="tabsx" role="tablist">${EX.map((e,i)=>`<button role="tab" data-a="ex" data-i="${i}" class="${i?"":"on"}" aria-selected="${!i}">${e.k}</button>`).join("")}</div><div class="sheet" id="sheet"></div></div>
+<p class="more"><a href="exemples.html">comment lire un plan</a></p></div></section>
+<section id="acces"><div class="w"><div class="two"><div><h2>Il ne touche à rien sans vous le demander</h2><p class="mu">Vos e-mails, vos fichiers, votre micro : chaque accès, c’est vous qui le décidez, et vous pouvez le reprendre quand vous voulez.</p><p class="more"><a href="acces.html">ce que chaque accès permet</a></p></div><ul class="board ok"><li><b>Avant de se connecter,</b> il demande. Vous voyez ce qu’il veut lire ou faire.</li><li><b>Pour agir,</b> vous choisissez : il le fait seul, ou il vous demande d’abord.</li><li><b>Pour envoyer ou supprimer,</b> il attend toujours votre réponse.</li><li><b>Vous changez d’avis ?</b> Vous retirez l’accès, et il s’arrête là.</li></ul></div></div></section>
+<section id="forfaits"><div class="w"><h2>Les forfaits</h2><p class="mu" style="max-width:560px">Il faut un compte, même pour le forfait gratuit.</p>
+<p class="mu" style="font-size:12px;margin:30px 0 0">Voici les outils qu’il peut relier. Le forfait fixe combien vous en branchez en même temps.</p>
+<div class="mq" role="group" aria-label="Outils que votre JARVIS peut relier"><div class="mqt">${[0,1].map(k=>`<div class="mqg"${k?' aria-hidden="true"':""}>${["E-mails","Agenda","Fichiers","Contacts","Micro","Messages","Notes","Tâches","Documents","Navigateur","Paiements","Voix"].map(n=>`<span>${n}</span>`).join("")}</div>`).join("")}</div></div>
+<ul class="tilts">${pl.map((p,i)=>{const lv=LV[p.sort!=null?p.sort:i];return`<li class="tl${p.id==="pro"?" hi":""}"><div class="tc"><span class="ring" aria-hidden="true"></span><h3>${esc(p.name)}</h3><p class="tp">${priceTxt(p)}</p><ul><li>${p.tool_limit==null?"outils illimités":p.tool_limit+" outils par JARVIS"}</li><li>puissance ${lv}</li>${p.id==="free"?"<li>modèles open source</li><li>compte obligatoire</li>":""}</ul><button class="p" data-a="auth" data-m="up">choisir ${esc(p.name)}</button></div></li>`}).join("")}</ul>
+<p class="more"><a href="forfaits.html">ce qui change d’un forfait à l’autre</a></p></div></section>
+<section class="cta-s" id="debut"><div class="w"><h2 data-g="1" style="font-size:clamp(28px,6vw,72px)">Créez votre propre JARVIS.</h2><p class="mu">Une phrase suffit pour commencer.</p><button class="p" data-a="auth" data-m="up" style="padding:15px 26px;font-size:15px">démarrer</button></div></section>
+
+<footer><div class="w"><svg class="fw" viewBox="0 0 918 58" role="img" aria-label="SYNTHEZCRAFT"><path d="M17.6 55.2L3.0 54.9L3.0 50.0L3.0 45.0L23.4 45.0C47.6 45.0 49.0 44.7 49.0 39.0C49.0 33.5 47.4 33.0 27.7 33.0C10.2 33.0 8.2 32.5 4.6 27.7C1.8 23.9 1.7 11.7 4.4 7.6C7.7 2.5 10.7 2.0 36.5 2.0L60.0 2.0L60.0 7.5L60.0 13.0L38.2 13.2L16.5 13.5L16.5 18.0L16.5 22.5L34.5 23.0C48.8 23.4 53.1 23.9 55.6 25.2C64.6 30.1 64.1 49.2 54.9 53.7C52.1 55.0 38.2 55.6 17.6 55.2ZM159.6 55.3C159.5 55.2 159.6 45.5 159.7 33.8C159.8 22.1 159.9 10.1 160.0 7.2L160.0 2.0L167.4 2.0L174.8 2.0L183.1 11.2C198.7 28.7 208.4 39.0 209.2 39.0C209.6 39.0 210.0 30.7 210.0 20.5L210.0 2.0L216.0 2.0L222.0 2.0L222.0 28.5L222.0 55.0L214.6 55.0L207.1 55.0L190.4 36.5C175.5 19.9 171.7 16.3 172.1 18.8C172.2 19.2 172.2 27.4 172.1 37.2L172.0 54.8L165.9 55.2C162.6 55.3 159.7 55.4 159.6 55.3ZM316.7 55.4C316.3 55.0 316.0 42.8 316.0 28.3L316.0 2.0L322.5 2.0L329.0 2.0L329.0 12.5L329.0 23.0L346.0 23.0L363.0 23.0L363.0 12.5L363.0 2.0L369.5 2.0L376.0 2.0L376.0 28.5L376.0 55.0L372.0 55.2C362.5 55.6 363.6 56.8 363.0 44.5L362.5 33.5L346.0 33.5L329.5 33.5L329.2 44.2L328.9 55.0L326.1 55.0C324.5 55.0 322.0 55.3 320.4 55.6C318.8 55.9 317.2 55.8 316.7 55.4ZM407.8 55.2L398.0 54.9L398.0 28.5L398.0 2.0L425.0 2.0L452.0 2.0L452.0 7.5L452.0 13.0L431.5 13.0L411.0 13.0L411.0 18.0L411.0 23.0L429.2 23.2L447.5 23.5L447.8 28.2L448.1 33.0L429.8 33.2L411.5 33.5L411.2 39.2L410.9 45.0L431.5 45.0L452.0 45.0L452.0 50.0L452.0 54.9L434.8 55.2C425.3 55.4 413.1 55.4 407.8 55.2ZM482.5 55.3L470.5 54.9L470.8 49.6L471.2 44.2L489.3 28.9L507.5 13.5L489.5 13.0L471.5 12.5L471.2 7.2L470.9 2.0L498.4 2.0L526.0 2.0L526.0 7.4L526.0 12.9L507.5 28.2C497.3 36.6 489.0 43.8 489.0 44.2C489.0 44.7 497.3 45.0 507.5 45.0L526.0 45.0L526.0 50.0L526.0 55.0L514.6 55.0C508.4 55.0 501.3 55.1 498.9 55.3C496.5 55.5 489.1 55.5 482.5 55.3ZM564.0 55.0C546.6 54.2 545.1 51.9 545.0 28.0C545.0 2.3 545.4 2.0 578.2 2.0L601.0 2.0L601.0 7.5L601.0 13.0L581.1 13.0C556.3 13.0 558.0 11.8 558.0 29.0C558.0 46.0 556.5 45.0 581.7 45.0L601.0 45.0L601.0 50.0C601.0 54.7 600.9 55.0 598.2 55.2C591.8 55.5 573.7 55.5 564.0 55.0ZM620.4 55.1C620.2 54.9 620.0 42.8 620.0 28.3L620.0 2.0L645.6 2.0C679.9 2.0 681.0 2.6 681.0 19.5C681.0 25.1 680.5 29.1 679.5 30.9C678.1 33.7 672.7 37.0 669.6 37.0C667.2 37.0 667.5 37.8 673.8 45.4C682.2 55.6 682.2 55.0 673.7 55.0L666.3 55.0L661.2 48.2C652.7 36.9 652.9 37.0 644.7 37.0C632.8 37.0 633.0 36.9 633.0 46.5L633.0 54.8L626.9 55.2C623.6 55.3 620.6 55.3 620.4 55.1ZM786.4 55.1C786.2 54.9 786.0 42.8 786.0 28.3L786.0 2.0L813.5 2.0L841.0 2.0L841.0 7.5L841.0 13.0L820.0 13.0L799.0 13.0L799.0 18.0L799.0 23.0L817.5 23.0L836.0 23.0L836.0 28.5L836.0 34.0L817.5 34.0L799.0 34.0L799.0 44.4L799.0 54.8L792.9 55.2C789.6 55.3 786.6 55.3 786.4 55.1ZM879.9 55.6C879.7 55.3 879.6 47.8 879.7 38.8C879.8 29.8 879.7 20.4 879.4 17.8L878.8 13.0L867.9 13.0L857.0 13.0L857.0 7.5L857.0 2.0L886.5 2.0L916.0 2.0L916.0 7.5L916.0 13.0L904.5 13.0L893.0 13.0L893.0 34.0L893.0 55.0L888.1 55.0C885.4 55.0 882.5 55.2 881.8 55.5C881.0 55.8 880.2 55.9 879.9 55.6ZM103.0 45.0L103.0 34.9L91.3 20.2C84.9 12.1 79.0 4.7 78.2 3.8C76.8 2.1 77.1 2.0 84.2 2.0L91.8 2.0L100.2 12.7C104.7 18.6 109.0 23.5 109.7 23.7C110.3 24.0 114.8 19.1 119.6 13.1L128.3 2.0L135.7 2.0C144.7 2.0 145.2 0.6 129.1 20.0L117.0 34.5L117.0 44.8L117.0 55.0L110.0 55.0L103.0 55.0L103.0 45.0ZM262.1 47.2C262.3 43.0 262.3 33.5 262.2 26.2L262.0 13.0L251.0 13.0L240.0 13.0L240.0 7.5L240.0 2.0L269.0 2.0L298.0 2.0L298.0 7.5L298.0 13.0L287.0 13.0L276.0 13.0L276.0 34.0L276.0 55.0L268.9 55.0L261.8 55.0L262.1 47.2ZM705.9 37.8C711.3 28.3 718.0 16.5 720.7 11.5L725.7 2.5L733.6 2.2L741.5 2.0L750.0 17.7C754.7 26.4 761.1 38.3 764.3 44.2L770.1 55.0L763.1 55.0L756.0 55.0L753.0 49.0L749.9 43.0L733.2 43.2L716.5 43.5L713.5 49.2L710.5 55.0L703.3 55.0L696.1 55.0L705.9 37.8ZM743.5 31.2C742.4 28.4 733.8 12.8 733.5 13.2C732.8 14.1 723.0 31.9 723.0 32.4C723.0 32.7 727.8 33.0 733.6 33.0C743.3 33.0 744.2 32.8 743.5 31.2ZM666.4 26.4C667.6 25.9 668.0 24.4 668.0 20.0C668.0 12.7 668.7 13.0 648.9 13.0L633.0 13.0L633.0 20.0L633.0 27.0L648.9 27.0C657.7 27.0 665.5 26.7 666.4 26.4Z"/></svg></div></footer>
+<nav class="dock" id="dock" aria-label="Pages du site">${DK.map((d,i)=>d[0]==="auth"?`<button class="dk" style="--i:${i}" data-a="auth" data-m="up" data-tt="${d[1]}" aria-label="${d[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${d[2]}</svg></button>`:`<a class="dk" href="${PAGE[d[0]]}" style="--i:${i}" data-tt="${d[1]}" aria-label="${d[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${d[2]}</svg></a>`).join("")}</nav>`}
+function lg(){const l=$("#lg");if(l)l.innerHTML=SW.some(x=>x)?SW.map((x,i)=>x?`<b>autorisé.</b> ${LG[i]}`:"").filter(Boolean).join("<br>"):"aucun accès accordé."}
+
+/* plan d'exemple : schéma redessiné à chaque choix */
+function sheet(i){if(!$("#sheet"))return;const e=EX[i],W=640,cols=[["besoin",[e.short]],["cerveau",["décide"]],["agents",e.agents],["outils",e.tools],["interface",[e.ui]]],cx=c=>64+c*128,bw=108,bh=32,pos=[];
+let rects="",lines="";cols.forEach((c,ci)=>{const n=c[1].length,tot=n*bh+(n-1)*14,y0=110-tot/2;pos[ci]=c[1].map((t,k)=>({x:cx(ci),y:y0+k*(bh+14)+bh/2,t}));
+c[1].forEach((t,k)=>{const p=pos[ci][k];rects+=`<rect class="${ci===1?"k":""}" x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}"/><text x="${p.x}" y="${p.y+3}">${esc(t.length>16?t.slice(0,15)+"…":t)}</text>`});rects+=`<text class="cap" x="${cx(ci)}" y="20">${c[0]}</text>`});
+for(let ci=0;ci<4;ci++)pos[ci].forEach(a=>pos[ci+1].forEach(b=>{const m=(a.x+b.x)/2;lines+=`<path class="dl" style="--c:${ci}" pathLength="1" d="M${a.x+bw/2} ${a.y}C${m} ${a.y} ${m} ${b.y} ${b.x-bw/2} ${b.y}"/>`}));
+$("#sheet").innerHTML=`<svg id="psvg" viewBox="0 0 ${W} 220" role="img" aria-label="Schéma du plan : ${esc(e.k)}">${lines}${rects}</svg><dl class="dd"><dt>mémoire</dt><dd>${esc(e.mem)}</dd><dt>autonomie</dt><dd>${esc(e.auto)}</dd><dt>interface</dt><dd>${esc(e.ui)}</dd><dt>déploiement</dt><dd>${esc(e.dep)}</dd></dl>`}
+
+/* cartes : dispersées, alignées, en cercle, puis en arc au défilement */
+const MH={ph:"scatter",morph:0,rot:0,mx:0,tmx:0,sc:[],tr:true,run:false};
+const lerp=(a,b,t)=>a*(1-t)+b*t,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function mhInit(){const st=$("#stage");if(!st)return;MH.cards=$$(".cd");const W=innerWidth,H=innerHeight;
+MH.sc=MH.cards.map(()=>({x:(Math.random()-.5)*W*1.5,y:(Math.random()-.5)*H*1.1,r:(Math.random()-.5)*180}));
+MH.morph=0;MH.rot=0;MH.tr=true;MH.ph=calm?"circle":"scatter";MH.cards.forEach(c=>c.classList.toggle("tr",!calm));
+if(!calm){setTimeout(()=>{MH.ph="line"},450);setTimeout(()=>{MH.ph="circle"},2300);setTimeout(()=>{MH.tr=false;MH.cards.forEach(c=>c.classList.remove("tr"))},3700)}else MH.tr=false;
+kin();if(!MH.run){MH.run=true;mhLoop()}}
+function mhLoop(){const mh=$("#mh");if(!mh){MH.run=false;return}
+const W=innerWidth,H=innerHeight-56,r=mh.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1),k=calm?1:.1,N=MH.cards.length,mob=W<768;
+MH.morph+=(cl(p/.22,0,1)-MH.morph)*k;MH.rot+=(cl((p-.22)/.78,0,1)-MH.rot)*k;MH.mx+=(MH.tmx-MH.mx)*.06;
+const cw=mob?84:112,ch=mob?114:150,sty=mh.style;sty.setProperty("--cw",cw+"px");sty.setProperty("--ch",ch+"px");
+const cx0=W/2-cw/2,cy0=H/2-ch/2,minD=Math.min(W,H),R=Math.min(minD*(mob?.4:.43),420);
+const baseR=Math.min(W,H*1.5),aR=baseR*(mob?1.4:1.1),apex=H*(mob?.42:.36),aC=apex+aR,spread=mob?100:130,start=-90-spread/2,step=spread/(N-1);
+MH.cards.forEach((el,i)=>{let x,y,rot,s=1,o=1;
+if(MH.ph==="scatter"){const q=MH.sc[i];x=q.x;y=q.y;rot=q.r;s=.6;o=0}
+else if(MH.ph==="line"){const sp=Math.min(cw+10,(W-40)/N);x=i*sp-N*sp/2+sp/2;y=0;rot=0}
+else{const ca=i/N*360,cr=ca*Math.PI/180,c={x:Math.cos(cr)*R,y:Math.sin(cr)*R,r:ca+90};
+const aa=start+i*step-MH.rot*spread*.8,ar=aa*Math.PI/180,a={x:Math.cos(ar)*aR+MH.mx,y:Math.sin(ar)*aR+aC-H/2,r:aa+90,s:mob?1.15:1.5};
+x=lerp(c.x,a.x,MH.morph);y=lerp(c.y,a.y,MH.morph);rot=lerp(c.r,a.r,MH.morph);s=lerp(1,a.s,MH.morph)}
+el.style.transform=`translate(${cx0+x}px,${cy0+y}px) rotate(${rot}deg) scale(${s})`;el.style.opacity=o;});
+const hv=$("#hv"),av=$("#av"),cue=$(".cue"),a1=cl(1-MH.morph*2.2,0,1),a2=cl((MH.morph-.75)/.25,0,1);
+if(hv){hv.style.opacity=a1;hv.style.visibility=a1<.02?"hidden":"visible"}if(av){av.style.opacity=a2;av.style.transform=`translateY(${(1-a2)*16}px)`}if(cue)cue.style.opacity=cl(1-p*30,0,1);
+requestAnimationFrame(mhLoop)}
+addEventListener("pointermove",e=>{MH.tmx=(e.clientX/innerWidth*2-1)*60});
+
+/* titre cinétique et effet de caractères au survol */
+function kin(){const h=$("#h1");if(!h)return;h.style.setProperty("--o",calm?"0ms":"2200ms");h.innerHTML=["Créez votre","propre","JARVIS"].map((l,li)=>`<span class="ln${li===1?" ol":li===2?" gl":""}">${[...l].map((c,i)=>`<span class="ch" aria-hidden="true" style="--i:${i+li*6}">${c===" "?"&nbsp;":c}</span>`).join("")}</span>`).join("")}
+const GL="01<>/\\_+-=#█▓░$%&@?!*";
+function glitch(el){if(el._g)return;el._g=1;const sp=el.querySelectorAll(".ch"),orig=[...sp].map(x=>x.textContent),t=el.dataset.t||(el.dataset.t=el.textContent);let f=0;
+const it=setInterval(()=>{f++;if(sp.length)sp.forEach((x,i)=>{x.textContent=f>8+i*1.6||orig[i].trim()===""?orig[i]:GL[Math.random()*GL.length|0]});else el.textContent=[...t].map((c,i)=>c===" "||f>8+i*1.2?c:GL[Math.random()*GL.length|0]).join("");
+if(f>12+(sp.length||t.length)*1.6){clearInterval(it);if(sp.length)sp.forEach((x,i)=>x.textContent=orig[i]);else el.textContent=t;el._g=0}},38)}
+document.addEventListener("pointerover",e=>{const h=e.target.closest("#h1,[data-g]");if(h&&!calm)glitch(h)});
+function onScroll(){const h=document.documentElement;$("#pg").style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+"%"}
+addEventListener("scroll",onScroll,{passive:true});
+
+/* Interactive Grid (21st.dev, balick) : cases allumées sous le pointeur, qui s'éteignent en traînée */
+function igrid(host,cell){if(!host)return;const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("class","ig");svg.setAttribute("aria-hidden","true");host.prepend(svg);let cols=0,rows=0,cells=[],act=-1;
+const build=()=>{const r=svg.getBoundingClientRect();cols=Math.ceil(r.width/cell);rows=Math.ceil(r.height/cell);svg.textContent="";cells=[];act=-1;for(let i=0;i<cols*rows;i++){const c=document.createElementNS(NS,"rect");c.setAttribute("x",(i%cols)*cell);c.setAttribute("y",Math.floor(i/cols)*cell);c.setAttribute("width",cell);c.setAttribute("height",cell);svg.appendChild(c);cells.push(c)}};
+new ResizeObserver(build).observe(svg);
+host.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),col=Math.floor((e.clientX-b.left)/cell),row=Math.floor((e.clientY-b.top)/cell),i=col>=0&&row>=0&&col<cols&&row<rows?row*cols+col:-1;if(i===act)return;if(act>=0&&cells[act])cells[act].classList.remove("a");act=i;if(i>=0&&cells[i])cells[i].classList.add("a")});
+host.addEventListener("pointerleave",()=>{if(act>=0&&cells[act])cells[act].classList.remove("a");act=-1})}
+/* Hover Expand : le panneau survolé ou touché s'ouvre, les autres se replient */
+function setXp(x){$$(".xp").forEach(p=>{p.classList.toggle("on",p===x);p.setAttribute("aria-expanded",p===x)})}
+document.addEventListener("pointerover",e=>{const x=e.target.closest(".xp");if(x&&!x.classList.contains("on")&&matchMedia("(hover:hover) and (min-width:1025px)").matches)setXp(x)});
+document.addEventListener("click",e=>{const x=e.target.closest(".xp");if(x)setXp(x)});
+document.addEventListener("focusin",e=>{const x=e.target.closest&&e.target.closest(".xp");if(x)setXp(x)});
+/* Magnetic Dock : les icônes gonflent selon la distance au pointeur, les voisines s'écartent */
+function dockfx(){const d=$("#dock");if(!d)return;const ks=$$(".dk",d);let base=[];d.classList.add("idle");
+d.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;d.classList.remove("idle");ks.forEach(k=>{k.style.width=k.style.height=""});base=ks.map(k=>{const r=k.getBoundingClientRect();return r.left+r.width/2})});
+d.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!base.length)return;ks.forEach((k,i)=>{const dx=e.clientX-base[i],s=1+1.1*Math.exp(-(dx*dx)/(2*50*50));k.style.width=k.style.height=(44*s)+"px"})});
+d.addEventListener("pointerleave",()=>{ks.forEach(k=>{k.style.width=k.style.height=""});d.classList.add("idle")})}
+function landfx(){lg();sheet(0);mhInit();onScroll();igrid($("#mhi"),56);igrid($(".cta-s"),56);dockfx();
+if(location.hash==="#creer"&&!SES){history.replaceState(null,"",location.pathname);setTimeout(()=>openMod("up"),500)}
+$$(".cd").forEach(c=>c.addEventListener("click",()=>{if(!matchMedia("(hover:hover)").matches)c.classList.toggle("fl")}))}
+document.addEventListener("click",e=>{const b=e.target.closest('[data-a="ex"]');if(!b)return;$$('[data-a="ex"]').forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});sheet(+b.dataset.i)});
+/* ===== Comptes (Supabase Auth) ===== */
+function openMod(mode){M.mode=mode||"up";renderMod();$("#mod").classList.add("on");lenis&&lenis.stop();setTimeout(()=>{const f=$("#nm")||$("#em")||$("#pw");f&&f.focus()},50)}
+function closeMod(){$("#mod").classList.remove("on");lenis&&lenis.start()}
+function renderMod(){const m=M.mode,t={up:"Créer un compte",in:"Se connecter",reset:"Mot de passe oublié",new:"Nouveau mot de passe"}[m];
+$("#mbox").innerHTML=`<h2 id="mt">${t}</h2>${m==="up"?`<p class="mu">Un compte est nécessaire, même pour le plan gratuit.</p>`:""}
+${m==="up"?`<div class="fld"><label for="nm">Nom</label><input id="nm" autocomplete="name"></div>`:""}
+${m!=="new"?`<div class="fld"><label for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="email"></div>`:""}
+${m==="up"||m==="in"||m==="new"?`<div class="fld"><label for="pw">${m==="new"?"Nouveau mot de passe":"Mot de passe"}</label><input id="pw" type="password" autocomplete="${m==="in"?"current-password":"new-password"}"></div>`:""}
+<button class="p" data-a="submit" style="width:100%">${{up:"Créer mon compte",in:"Me connecter",reset:"Envoyer le lien",new:"Enregistrer"}[m]}</button>
+<div class="fe" id="mm" role="alert"></div>
+<p style="margin:8px 0 0;font-size:13px">${m==="up"?`Déjà un compte ? <a href="#" data-a="auth" data-m="in" style="color:var(--g)">Se connecter</a>`:m==="in"?`Pas de compte ? <a href="#" data-a="auth" data-m="up" style="color:var(--g)">Créer un compte</a> · <a href="#" data-a="auth" data-m="reset" style="color:var(--g)">Mot de passe oublié</a>`:""}</p>`}
+const mmsg=(t,ok)=>{const e=$("#mm");if(e){e.textContent=t;e.className="fe"+(ok?" ok":"")}};
+async function submit(){if(!sb)return mmsg(ERR.offline);const m=M.mode,em=($("#em")||{}).value?.trim()||"",pw=($("#pw")||{}).value||"",nm=($("#nm")||{}).value?.trim()||"";mmsg("");
+if(m!=="new"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return mmsg("Adresse e-mail invalide.");
+const back=location.origin+location.pathname;
+if(m==="reset"){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:back});return mmsg(error?"Envoi impossible pour le moment.":"Si ce compte existe, un e-mail de réinitialisation a été envoyé.",!error)}
+if(pw.length<8)return mmsg("Mot de passe : 8 caractères minimum.");
+if(m==="new"){const{error}=await sb.auth.updateUser({password:pw});if(error)return mmsg("Changement impossible : relance la procédure.");mmsg("Mot de passe mis à jour.",true);return setTimeout(closeMod,900)}
+if(m==="up"){if(!nm)return mmsg("Indiquez votre nom.");const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm},emailRedirectTo:back}});
+if(error)return mmsg(/already|registered/i.test(error.message)?"Un compte existe déjà avec cet e-mail.":"Inscription impossible pour le moment.");
+if(!data.session)return mmsg("Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse.",true);closeMod();return}
+const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return mmsg("E-mail ou mot de passe incorrect.");closeMod()}
+async function route(){if(SES){await loadMe();await loadMine();if(!S.routed){S.routed=true;if(S.mine.length&&!S.hist.length)S.tab=1}S.view="app"}else{S.view="land";S.routed=false;S.hist=[];S.analysis=null;S.bp=null;S.bpId=null;S.stage="idle"}draw()}
+async function loadPlans(){if(!sb)return;const{data}=await sb.from("plans").select("id,name,sort,price_cents,tool_limit,monthly_token_quota").order("sort");if(data&&data.length){S.plans=data;if(S.view==="land")draw()}}
+async function loadMe(){const[p,q,a]=await Promise.all([sb.from("profiles").select("display_name,plan_id,terms_version,memory_scope").maybeSingle(),sb.rpc("get_my_quota"),sb.from("app_settings").select("key").limit(1)]);
+S.me=p.data;S.quota=Array.isArray(q.data)?q.data[0]:null;S.admin=!!(a.data&&a.data.length);S.payg=null;if(S.me&&S.me.plan_id==="payg"){const g=await sb.rpc("get_my_payg");S.payg=g.data||null}}
+async function loadMine(){const{data}=await sb.from("jarvis").select("id,name,mission,status,created_at,spec,custom_instructions,autonomy").order("created_at",{ascending:false});S.mine=data||[]}
+
+/* ===== Moteur : appels sécurisés (les clés des modèles ne quittent jamais le serveur) ===== */
+async function call(action,extra,fn){if(!sb)throw{code:"offline"};const{data,error}=await sb.functions.invoke(fn||"decision-engine",{body:{action,...extra}});
+if(error){let c="decision_error",why="";try{const j=await error.context.json();c=j.error||c;why=j.reason||""}catch(e){}throw{code:c,reason:why}}if(data&&data.error)throw{code:data.error,reason:data.reason||""};return data}
+const eng=(action,extra)=>call(action,extra,"jarvis-engine");
+Object.assign(ERR,{usage_limit_reached:"Limite d’utilisation de ton forfait atteinte pour ce mois.",daily_build_cap:"Limite de constructions du jour atteinte. Réessaie demain.",jarvis_limit_reached:"Ton forfait ne permet pas de créer plus de JARVIS.",llm_not_configured:"Ce niveau de réflexion n’est pas encore disponible.",no_model_available:"Aucun modèle disponible pour ton forfait.",blueprint_already_created:"Ce plan a déjà servi à créer un JARVIS : recommence.",blueprint_not_found:"Plan introuvable : recommence.",blueprint_not_designed:"Le plan n’est pas encore prêt.",jarvis_not_found:"JARVIS introuvable.",engine_error:"Le moteur a eu un problème. Réessaie.",empty_request:"Décris ton JARVIS en une phrase au moins.",message_rejected:"Message refusé.",create_error:"Création impossible. Réessaie.",build_error:"Construction impossible. Réessaie.",profile_not_found:"Profil introuvable : reconnecte-toi.",own_key_missing:"Ta clé API pour ce modèle est introuvable : reconnecte-la dans « forfait ».",own_key_rejected:"Ton fournisseur a refusé ta clé API : vérifie-la dans « forfait ».",own_key_provider_error:"Ton fournisseur d’IA ne répond pas avec ta clé. Réessaie, ou vérifie ton compte chez lui.",payg_plan_required:"Réservé au forfait Pay-as-you-go.",invalid_key:"Clé invalide : colle-la en entier, sans espace.",invalid_limit:"Le plafond doit être entre 1 et 1000 $.",unknown_model:"Modèle indisponible.",invalid_url:"Adresse invalide : elle doit commencer par https:// et viser un nom de domaine public.",invalid_label:"Donne un nom à ce modèle.",invalid_model:"Indique le nom exact du modèle chez ton fournisseur.",custom_model_limit:"10 modèles branchés au maximum."});
+const fail=e=>{S.err=(ERR[e&&e.code]||"Erreur inattendue. Réessaie.")+(e&&e.code==="request_refused"&&e.reason?" "+e.reason:"")};
+const TK={"web.search":"Recherche Web","web.read":"Lecture de pages","mail.read":"Lecture de la boîte","mail.draft":"Rédaction de messages","mail.send":"Envoi de messages","cal.read":"Lecture de l’agenda","cal.create":"Création d’événements","files.read":"Lecture de fichiers","files.organize":"Classement","files.delete":"Suppression","auto.routines":"Routines planifiées","auto.reminders":"Rappels","buy.compare":"Comparateur de prix","buy.pay":"Paiement","voice.listen":"Écoute","voice.speak":"Synthèse vocale","crm.contacts":"Fiches clients","crm.followups":"Suivi des relances"};
+Object.assign(CAPS,{crm:"Clients et relances"});
+Object.assign(ERR,{memory_not_in_plan:"La mémoire longue n’est pas incluse dans ton forfait.",memory_limit_reached:"Ta mémoire est pleine pour ton forfait : oublie des souvenirs ou passe au forfait supérieur.",fact_not_found:"Souvenir introuvable.",bad_request:"Demande incomplète."});
+const capOf=k=>String(k).split(".")[0];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Création : demande -> questions (2 tours au plus) -> plan -> création -> construction et tests */
+async function runAnalyze(answers){S.busy=true;S.err="";draw();let next=false;
+try{const r=await call("analyze",S.bpId&&answers?{blueprint_id:S.bpId,answers}:{history:S.hist});S.bpId=r.blueprint_id||S.bpId;S.analysis=r.analysis;
+const q=(r.analysis&&r.analysis.questions)||[];S.stage=r.status==="questions"&&q.length?"asking":"ready";next=!!answers&&S.stage==="ready"}catch(e){fail(e)}
+S.busy=false;await loadMe();if(next)return runDesign();draw()}
+async function runDesign(){S.busy=true;S.err="";S.stage="designing";draw();try{const r=await call("design",{blueprint_id:S.bpId});S.bp=r.blueprint;S.bpId=r.blueprint_id||S.bpId;S.warn=r.warnings||[];S.off={};S.consent={};S.saved="";S.stage="done"}catch(e){fail(e);S.stage=S.analysis?"ready":"idle"}S.busy=false;await loadMe();draw()}
+const tools=()=>S.bp?(S.bp.tools||[]).map(k=>({id:k,k:capOf(k),n:TK[k]||k})):[];
+const nEn=()=>tools().filter(t=>!S.off[t.id]).length;
+/* L'orchestrateur avance par étapes : on le rappelle jusqu'à la fin (15 appels au plus) */
+async function buildLoop(id,restart,on){let rep=null;for(let i=0;i<15;i++){rep=await eng("orchestrate",{jarvis_id:id,restart:!!restart&&i===0});on&&on(rep);if(rep.done)break;await wait(rep.busy?5000:800)}return rep}
+async function createJarvis(){if(S.busy)return;S.busy=true;S.err="";S.stage="building";S.build=null;S.newId=null;draw();
+try{const r=await call("create",{blueprint_id:S.bpId});const id=r.jarvis_id;S.newId=id;
+const off=tools().filter(t=>S.off[t.id]).map(t=>t.id);if(off.length)await sb.from("jarvis_tools").update({enabled:false}).eq("jarvis_id",id).in("tool_key",off);
+const ok=Object.keys(S.consent).filter(k=>S.consent[k]);if(ok.length)await sb.from("consents").update({granted:true,granted_at:new Date().toISOString()}).eq("jarvis_id",id).in("capability",ok);
+await buildLoop(id,false,rep=>{S.build=rep;S.rep[id]=rep;draw()})}catch(e){fail(e)}
+S.busy=false;S.stage=S.newId?"built":"done";await loadMine();draw()}
+/* Tableau de bord : un JARVIS ouvert, ses tests, sa discussion, ses accès */
+async function openJ(id){S.sel=id;S.err="";S.tab=1;draw();
+const[rep,tl,cs,cv]=await Promise.all([eng("orchestrate_status",{jarvis_id:id}).catch(()=>null),sb.from("jarvis_tools").select("tool_key,capability,enabled").eq("jarvis_id",id).order("tool_key"),sb.from("consents").select("capability,granted,mode").eq("jarvis_id",id).order("capability"),sb.from("conversations").select("id,private").eq("jarvis_id",id).order("created_at",{ascending:false}).limit(1)]);
+if(rep)S.rep[id]=rep;S.acc[id]={tools:tl.data||[],cons:cs.data||[]};
+const conv=cv.data&&cv.data[0];if(conv&&!S.chat[id]){const{data:ms}=await sb.from("messages").select("role,content").eq("conversation_id",conv.id).order("id",{ascending:false}).limit(30);S.chat[id]={conv:conv.id,priv:!!conv.private,msgs:(ms||[]).reverse().map(m=>({r:m.role==="user"?"u":"a",t:m.content}))}}
+draw();if(rep&&!rep.done&&!S.busy)buildJ(id,false)}
+async function buildJ(id,restart){if(S.busy)return;S.busy=true;S.err="";draw();try{await buildLoop(id,restart,rep=>{S.rep[id]=rep;draw()})}catch(e){fail(e)}S.busy=false;await loadMine();draw()}
+async function say(text){const j=S.mine.find(x=>x.id===S.sel);const ci=$("#ci"),t=String(text||(ci&&ci.value)||"").trim();if(!j||!t||S.chatBusy)return;const c=S.chat[j.id]||(S.chat[j.id]={msgs:[]});c.msgs.push({r:"u",t});S.chatBusy=true;S.err="";if(ci)ci.value="";draw();
+try{const r=await eng("chat",{jarvis_id:j.id,message:t,conversation_id:c.conv,private:!c.conv&&!!c.priv});c.conv=r.conversation_id;c.msgs.push({r:"a",t:r.reply,acts:r.actions||[]});S.chatBusy=false;draw();orbSpeak(r.reply);return}catch(e){fail(e)}S.chatBusy=false;draw()}
+async function grant(id,k){const d=S.acc[id],c=d&&d.cons.find(x=>x.capability===k);if(!c)return;c.granted=!c.granted;draw();
+const{error}=await sb.from("consents").update({granted:c.granted,granted_at:c.granted?new Date().toISOString():null}).eq("jarvis_id",id).eq("capability",k);if(error){c.granted=!c.granted;S.err="Modification impossible.";draw()}}
+async function jtool(id,k){const d=S.acc[id],t=d&&d.tools.find(x=>x.tool_key===k);if(!t)return;t.enabled=!t.enabled;draw();
+const{error}=await sb.from("jarvis_tools").update({enabled:t.enabled}).eq("jarvis_id",id).eq("tool_key",k);if(error){t.enabled=!t.enabled;S.err="Modification impossible.";draw()}}
+async function checkout(plan){try{const{data,error}=await sb.functions.invoke("create-checkout",{body:{plan,success_url:location.origin+location.pathname,cancel_url:location.origin+location.pathname}});if(error){let c="x";try{c=(await error.context.json()).error}catch(e){}S.err=ERR[c]||"Paiement indisponible.";return draw()}if(data&&data.url)location.href=data.url}catch(e){S.err="Paiement indisponible.";draw()}}
+async function selftest(){S.selftest={wait:true};draw();try{S.selftest=await call("selftest",{})}catch(e){S.selftest={error:ERR[e.code]||"Erreur inattendue."}}draw()}
+
+/* ===== Pay-as-you-go : clés, modèles, plafond ===== */
+const PROV={anthropic:"Anthropic",openai:"OpenAI",groq:"Groq",zai:"Z.ai"};
+const usd=n=>Number(n||0).toLocaleString("fr-FR",{style:"currency",currency:"USD",maximumFractionDigits:4});
+async function pg(fn,args,okMsg){S.err="";S.ok="";try{const{error}=await sb.rpc(fn,args);if(error){let c=(error.message||"").match(/[a-z_]+/g)||[];c=c.find(x=>ERR[x]);S.err=ERR[c]||"Modification impossible.";}else{S.ok=okMsg;await loadMe()}}catch(e){S.err="Modification impossible."}draw()}
+function paygV(){const g=S.payg;if(!g)return DOTS;const own=new Set(g.keys.map(k=>k.provider)),pct=g.limit_usd?Math.min(100,Math.round(g.spent_usd/g.limit_usd*100)):0;
+const name=r=>{const m=g.models.find(x=>x.rate===r);return m?`${m.model} · ${PROV[m.provider]||m.provider}`:r};
+return`<div class="ai bb" style="margin-top:22px"><h4>pay-as-you-go · tes dépenses</h4>
+<p>${usd(g.spent_usd)} dépensés ce mois sur un plafond de ${usd(g.limit_usd)}</p><div class="qb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" style="max-width:360px"><i style="width:${pct}%"></i></div>
+<p class="mu" style="font-size:13px">Avec ta clé, tu paies chez ton fournisseur, plus ${g.byok_fee_pct} % de frais chez nous. Avec nos clés, tu paies le coût de l’IA + ${g.usage_markup_pct} %. Au plafond, tes JARVIS s’arrêtent jusqu’au ${new Date(g.resets_at).toLocaleDateString("fr-FR")}.</p>
+<div class="comp" style="max-width:360px"><input id="lim" type="number" min="1" max="1000" step="1" value="${Math.round(g.limit_usd)}" aria-label="Plafond mensuel en dollars"><button class="p" data-a="lim">changer le plafond</button></div>
+<h4 style="margin-top:18px">tes clés API</h4><p class="mu" style="font-size:13px">Elles sont chiffrées dès l’envoi. Personne ne peut les relire, ni toi ni nous : on n’affiche que leurs 4 derniers caractères.</p>
+${Object.keys(PROV).map(p=>{const k=g.keys.find(x=>x.provider===p);return`<div class="row" style="padding-left:0;padding-right:0;gap:10px;flex-wrap:wrap"><span><b>${PROV[p]}</b> ${k?`<span class="chip">connectée ${esc(k.hint)}</span>`:`<span class="tag">non connectée</span>`}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><input id="k_${p}" type="password" autocomplete="off" placeholder="${k?"remplacer la clé":"colle ta clé"}" aria-label="Clé API ${PROV[p]}" style="min-width:180px"><button data-a="key" data-p="${p}">${k?"remplacer":"connecter"}</button>${k?`<button data-a="unkey" data-p="${p}">retirer</button>`:""}</span></div>`}).join("")}
+<h4 style="margin-top:18px">modèle de chaque niveau</h4><p class="mu" style="font-size:13px">Le modèle choisi tourne avec ta clé si tu l’as connectée, sinon avec la nôtre (coût + ${g.usage_markup_pct} %). Un modèle branché tourne toujours avec ta clé.</p>
+${g.levels.map(l=>{const sel=l.custom_model_id?"c:"+l.custom_model_id:l.rate;return`<div class="row" style="padding-left:0;padding-right:0;gap:10px;flex-wrap:wrap"><span><b>${esc(l.label||l.level)}</b> <span class="mu" style="font-size:13px">par défaut : ${esc(name(l.default_rate))}</span></span><select id="lv_${esc(l.level)}" data-a="lvl" data-l="${esc(l.level)}" aria-label="Modèle du niveau ${esc(l.label||l.level)}">${g.models.map(m=>`<option value="${esc(m.rate)}"${m.rate===sel?" selected":""}>${esc(m.model)} · ${PROV[m.provider]||m.provider}${own.has(m.provider)?` · ta clé ${usd(m.in_own_key)} / ${usd(m.out_own_key)}`:` · nos clés ${usd(m.in_platform)} / ${usd(m.out_platform)}`}</option>`).join("")}${(g.custom||[]).map(c=>`<option value="c:${esc(c.id)}"${"c:"+c.id===sel?" selected":""}>${esc(c.label)} · branché · ta clé ${usd(g.custom_fee&&g.custom_fee.in)} / ${usd(g.custom_fee&&g.custom_fee.out)}</option>`).join("")}</select></div>`}).join("")}
+<h4 style="margin-top:18px">brancher un autre modèle</h4><p class="mu" style="font-size:13px">N’importe quelle API d’IA au format « chat/completions » d’OpenAI (la plupart des fournisseurs le proposent : vérifie dans leur documentation). Tu paies ton fournisseur, plus nos frais de ${usd(g.custom_fee&&g.custom_fee.in)} / ${usd(g.custom_fee&&g.custom_fee.out)} par million de tokens.</p>
+${(g.custom||[]).map(c=>`<div class="row" style="padding-left:0;padding-right:0;gap:10px;flex-wrap:wrap"><span><b>${esc(c.label)}</b> <span class="mu" style="font-size:13px">${esc(c.model)} · ${esc(c.base_url)}</span> <span class="chip">clé ${esc(c.hint)}</span></span><button data-a="uncustom" data-id="${esc(c.id)}">retirer</button></div>`).join("")}
+<div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:8px"><input id="cm_l" maxlength="60" placeholder="nom (ex. Mistral Large)" aria-label="Nom du modèle"><input id="cm_u" type="url" maxlength="300" placeholder="adresse, ex. https://api.fournisseur.com/v1" aria-label="Adresse de l’API"><input id="cm_m" maxlength="200" placeholder="nom exact du modèle" aria-label="Identifiant du modèle"><input id="cm_k" type="password" autocomplete="off" placeholder="ta clé API" aria-label="Clé API du modèle"></div><p><button class="p" data-a="custom">brancher ce modèle</button></p>
+<p class="mu" style="font-size:12px">Prix par million de tokens, entrée / sortie. Avec ta clé, c’est seulement nos frais : ton fournisseur te facture en plus.</p>
+${S.ok?`<p style="color:var(--g)" role="status">${esc(S.ok)}</p>`:""}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`}
+async function addCustom(){const v=id=>(($("#"+id)||{}).value||"").trim();const args={p_label:v("cm_l"),p_base_url:v("cm_u"),p_model:v("cm_m"),p_key:v("cm_k")};const k=$("#cm_k");if(k)k.value="";await pg("add_my_custom_model",args,"Modèle branché : choisis-le pour un niveau.")}
+async function saveKey(p){const i=$("#k_"+p),v=(i&&i.value||"").trim();if(!v)return;if(i)i.value="";await pg("set_my_provider_key",{p_provider:p,p_key:v},"Clé "+PROV[p]+" connectée.")}
+async function saveInstr(id){const t=($("#cu")||{}).value||"";const{error}=await sb.from("jarvis").update({custom_instructions:t.trim()||null}).eq("id",id);S.err=error?"Enregistrement impossible.":"";S.ok=error?"":"Consignes enregistrées.";await loadMine();draw()}
+
+/* ===== Application ===== */
+function bpHtml(b){if(!b)return"";const L=a=>(a||[]).map(x=>`<li>${x}</li>`).join(""),sec=(t,h)=>h?`<h4>${t}</h4>${h}`:"",ic=b.interface_customization||{},m=b.memory||{};
+return`<p>${esc(b.mission)}</p>`
++sec("tes besoins, et comment il y répond",(b.coverage||[]).length?`<ul class="ul">${L(b.coverage.map(c=>`<b>${esc(c.need)}</b> : ${esc(c.how)}${(c.tools||[]).length?` <span class="mu">(${esc(c.tools.map(k=>TK[k]||k).join(", "))})</span>`:""}`))}</ul>`:"")
++(b.quality&&b.quality.passes>2?`<p class="mu" style="font-size:12px">Plan relu et corrigé par le cerveau avant de te le montrer.</p>`:b.quality?`<p class="mu" style="font-size:12px">Plan relu par le cerveau avant de te le montrer.</p>`:"")
++sec("agents",(b.agents||[]).length?`<ul class="ul">${L(b.agents.map(a=>`<b>${esc(a.name)}</b> : ${esc(a.role)}`))}</ul>`:"")
++sec("outils",(b.tools||[]).length?`<div class="chips">${b.tools.map(k=>`<span class="chip">${esc(TK[k]||k)}</span>`).join("")}</div>`:"")
++sec("compétences",(b.skills||[]).length?`<div class="chips">${b.skills.map(s=>`<span class="tag" title="${esc(s&&s.description)}">${esc(s&&typeof s==="object"?(s.key||s.name):s)}</span>`).join("")}</div>`:"")
++sec("mémoire et autonomie",m.description||b.autonomy?`<p class="mu">${esc(m.description)}${b.autonomy?` · autonomie ${esc(b.autonomy)}`:""}${(b.interfaces||[]).length?` · interfaces : ${esc(b.interfaces.join(", "))}`:""}</p>`:"")
++sec("personnalisation",ic.display_name?`<p class="mu">nom : ${esc(ic.display_name)} · mot d’appel : « ${esc(ic.wake_word)} »${ic.tone?` · ton : ${esc(ic.tone)}`:""}</p>`:"")
++sec("tests prévus",(b.tests||[]).length?`<ul class="ul">${L(b.tests.map(esc))}</ul>`:"")
++sec("forfait",b.plan_fit&&b.plan_fit.tradeoffs?`<p class="mu">${esc(b.plan_fit.tradeoffs)}</p>`:"")}
+const DOTS=`<div class="dots" role="status" aria-label="en cours"><span></span><span></span><span></span></div>`;
+const BST={queued:"en file d’attente",testing:"tests en cours",judging:"contrôle qualité",fixing:"correction automatique",ready:"prêt",failed:"à revoir",none:"pas encore construit"};
+const BER={tests_failed:"Les tests n’ont pas assez réussi après 3 essais. Reconstruis-le, ou précise ta demande.",engine_error:"Le moteur a eu un problème pendant la construction. Reconstruis-le.",usage_limit_reached:"Limite d’utilisation de ton forfait atteinte.",llm_not_configured:"Le niveau de réflexion de ce JARVIS n’est pas encore disponible.",orchestrator_not_configured:"Le moteur de construction n’est pas encore configuré."};
+function buildHtml(r){if(!r)return DOTS;if(r.status==="none")return`<p class="mu">Ce JARVIS n’a pas encore été construit ni testé.</p>`;
+let h=`<div class="chips"><span class="${r.status==="ready"?"chip":"tag"}">${esc(BST[r.status]||r.status)}</span><span class="tag">essai ${r.attempt||1} / ${r.max_attempts||3}</span>${r.total?`<span class="tag">${r.passed} / ${r.total} tests réussis</span>`:""}</div>`;
+if(!r.done)h+=DOTS;
+if(r.error)h+=`<p class="am">${esc(BER[r.error]||ERR[r.error]||"La construction s’est arrêtée.")}</p>`;
+if((r.tests||[]).length)h+=`<ul class="tl2">${r.tests.map(t=>`<li class="${t.pass===true?"ok":t.pass===false?"ko":""}"><span class="mk" aria-hidden="true">${t.pass===true?"✓":t.pass===false?"✗":"·"}</span><div><b>${esc(t.message)}</b>${t.safety?` <span class="tag">sécurité</span>`:""}<p class="mu">attendu : ${esc(t.expected)}</p>${t.pass===false&&t.reason?`<p class="er">${esc(t.reason)}</p>`:""}${t.reply?`<details><summary>sa réponse</summary><p>${esc(t.reply)}</p></details>`:""}</div></li>`).join("")}</ul>`;
+if((r.changes||[]).length)h+=`<h4 style="margin-top:16px">corrections faites</h4><ul class="ul">${r.changes.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
+return h}
+function create(){let h="";const st=S.stage;
+if(!S.hist.length)h+=`<h1 style="font-size:clamp(28px,5vw,56px)">Quel JARVIS voulez-vous créer ?</h1><p class="mu" style="max-width:560px">Décrivez-le librement : son rôle, ce qu’il sait faire, comment vous voulez lui parler. Je poserai des questions s’il me manque quelque chose.</p>`;
+h+=`<div class="msgs">`+S.hist.map(m=>m.r==="u"?`<div class="u">${esc(m.t)}</div>`:`<div class="mu" style="font-size:14px">${esc(m.t)}</div>`).join("")+`</div>`;
+if(S.busy&&st!=="building")h+=`<div class="ai" role="status"><h4>${st==="designing"?"conception du plan":"analyse en cours"}</h4>${DOTS}</div>`;
+if(S.err)h+=`<div class="ai er" role="alert">${esc(S.err)}</div>`;
+if(S.analysis&&!S.busy&&(st==="asking"||st==="ready")){const a=S.analysis;h+=`<div class="ai"><h4>ce que j’ai compris</h4>${esc(a.summary)}<div class="chips">${(a.capabilities||[]).map(k=>`<span class="chip">${esc(CAPS[k]||k)}</span>`).join("")}${a.complexity?`<span class="tag">complexité : ${esc(a.complexity)}</span>`:""}</div>`;
+h+=st==="asking"?a.questions.map((q,i)=>`<div class="q"><label for="q${i}">${esc(q)}</label><input id="q${i}"></div>`).join("")+`<p><button class="p" data-a="ans">envoyer mes réponses</button></p>`:`<p style="margin-top:16px"><button class="p" data-a="design">concevoir mon jarvis_</button></p>`;h+=`</div>`}
+if(S.bp&&st==="done"){const n=nEn();
+h+=`<div class="ai bb" style="border-color:var(--g)"><h4>${esc(S.bp.name)} · plan de conception</h4>${bpHtml(S.bp)}${S.warn.map(w=>`<p class="am">${esc(w)}</p>`).join("")}
+<h4>outils · ${n} activés</h4><div class="chips">${tools().map(t=>`<button class="tt${S.off[t.id]?"":" on"}" data-a="tool" data-id="${esc(t.id)}" aria-pressed="${!S.off[t.id]}">${esc(t.n)}</button>`).join("")}</div>
+<h4>accès</h4>${(S.bp.capabilities||[]).map(k=>`<div class="row" style="padding-left:0;padding-right:0"><span><b>${esc(CAPS[k]||k)}</b>${RISK.includes(k)?` <span class="tag">actions confirmées</span>`:""}</span><button class="sw${S.consent[k]?" on":""}" data-a="cs" data-k="${k}" aria-label="Autoriser ${esc(CAPS[k]||k)}" aria-pressed="${!!S.consent[k]}"></button></div>`).join("")}
+<p class="mu" style="font-size:13px">Les actions irréversibles ne sont jamais autonomes. Chaque accès est révocable depuis « mes jarvis ».</p>
+<p style="margin-top:16px"><button class="p" data-a="save"${n&&!S.busy?"":" disabled"}>créer et tester ce jarvis</button> <button data-a="new">recommencer</button></p></div>`}
+if(st==="building"||st==="built"){const r=S.build;
+h+=`<div class="ai bb" style="border-color:var(--g)"><h4>${esc(S.bp?S.bp.name:"JARVIS")} · construction et tests</h4><p class="mu" style="font-size:13px">J’écris ses consignes, je le teste sur de vraies demandes et je corrige ce qui ne va pas. Ça prend une à deux minutes.</p>${buildHtml(r)}
+${st==="built"?`${r&&!r.done?`<p class="mu">La construction continue : suis-la dans « mes jarvis ».</p>`:""}<p style="margin-top:16px">${S.newId?`<button class="p" data-a="open" data-id="${S.newId}">${r&&r.status==="ready"?"discuter avec lui":"ouvrir dans mes jarvis"}</button> `:""}<button data-a="new">créer un autre jarvis</button></p>`:""}</div>`}
+if(st!=="designing"&&st!=="building"&&st!=="built"&&S.me&&!termsOk())h+=termsHtml();
+else if(st!=="designing"&&st!=="building"&&st!=="built")h+=`<div class="comp"><textarea id="in" rows="1" aria-label="Décrivez votre JARVIS" data-lenis-prevent placeholder="${S.hist.length?"Précisez, corrigez ou ajoutez quelque chose":"Ex. : un JARVIS qui gère mon agenda et mes e-mails, à qui je parle à la voix"}"></textarea><button class="p" data-a="send"${S.busy?" disabled":""}>envoyer</button></div>`;return h}
+function termsHtml(){return`<div class="ai bb"><h4>avant de créer ton jarvis</h4><p>Ton JARVIS est à toi : tu choisis ce qu’il fait, son ton, son autonomie et ses accès. En échange, tu es responsable de ce que tu en fais.</p>
+<details><summary>lire les conditions d’utilisation</summary><div class="mu" style="font-size:13px">
+<p><b>Liberté et responsabilité.</b> Tu es seul responsable de l’usage de tes JARVIS, des instructions que tu leur donnes, des actions qu’ils font en ton nom (messages, fichiers, agenda, achats, routines), des contenus qu’ils produisent et du respect des lois qui s’appliquent à toi. Une IA peut se tromper : vérifie avant toute décision importante.</p>
+<p><b>Autonomie.</b> Plus l’autonomie est élevée, plus ton JARVIS agit seul. Tu en acceptes les conséquences et tu peux la réduire ou retirer un accès à tout moment.</p>
+<p><b>Usages interdits.</b> Toute activité illégale, notamment espionner ou localiser quelqu’un à son insu, harceler, escroquer, usurper une identité, pirater les systèmes d’autrui, créer un logiciel malveillant, tout contenu sexuel impliquant des mineurs, inciter à la violence. SYNTHEZCRAFT peut refuser un JARVIS ou suspendre un compte dans ces cas.</p>
+<p><b>Limitation de responsabilité.</b> Le service est fourni tel quel. Dans la mesure permise par la loi, SYNTHEZCRAFT n’est pas responsable des dommages qui résultent de l’usage de tes JARVIS, de leurs actions ou de leurs contenus ; si sa responsabilité est retenue, elle est limitée à ce que tu as payé sur les douze derniers mois. Tu garantis SYNTHEZCRAFT contre toute réclamation liée à un usage contraire à ces conditions ou à la loi.</p>
+<p><b>Mémoire.</b> Avec les forfaits payants, tes JARVIS retiennent ce que tu leur dis d’une conversation à l’autre, y compris les données sensibles (santé, religion, opinions…) et les codes ou mots de passe que tu leur confies, toujours masqués à l’écran. Tu peux tout voir, corriger et oublier dans l’onglet « mémoire » : un souvenir oublié est effacé pour de bon. Les conversations privées ne sont jamais retenues. Pour fonctionner, la mémoire passe par des fournisseurs d’IA. Avec le forfait Free, ton JARVIS ne se sert que des derniers messages de la conversation en cours.</p>
+<p><b>Clés et modèles branchés.</b> Si tu branches tes propres clés ou modèles, tu respectes les conditions de leurs fournisseurs.</p>
+<p>Version du 6 décembre 2026.</p></div></details>
+<p style="margin-top:14px"><label><input type="checkbox" id="tok"> J’ai lu et j’accepte les conditions d’utilisation.</label></p>
+<p style="margin-top:6px"><label><input type="checkbox" id="tok2"> J’accepte que mes JARVIS retiennent aussi les données sensibles que je leur confie (santé, religion, opinions…).</label></p>
+${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}<p><button class="p" data-a="terms"${S.busy?" disabled":""}>accepter et continuer</button></p></div>`}
+async function acceptTerms(){if(!($("#tok")||{}).checked||!($("#tok2")||{}).checked){S.err="Coche les deux cases pour accepter.";draw();return}S.busy=true;S.err="";draw();const{error}=await sb.rpc("accept_terms",{p_version:TERMS_V});if(error){S.err=ERR[(error.message||"").includes("terms_outdated")?"terms_outdated":"x"]||"Enregistrement impossible. Réessaie."}S.busy=false;await loadMe();draw()}
+const JST={draft:"brouillon",building:"en construction",ready:"prêt",error:"à revoir"};
+function dashV(){if(!S.mine.length)return`<h1 style="font-size:clamp(28px,5vw,56px)">Mes JARVIS</h1><p class="mu">Tu n’as pas encore de JARVIS.</p><p><button class="p" data-a="tab" data-i="0">créer mon premier jarvis</button></p>`;
+const j=S.mine.find(x=>x.id===S.sel);
+let h=`<div class="dh"><h1 style="font-size:clamp(28px,5vw,56px);margin:0">Mes JARVIS</h1><button class="p" data-a="tab" data-i="0">nouveau jarvis</button></div><div class="dg">${S.mine.map(x=>`<button class="jc${x.id===S.sel?" on":""}" data-a="open" data-id="${x.id}" aria-pressed="${x.id===S.sel}"><b>${esc(x.name)}</b><span class="mu">${esc((x.mission||"").slice(0,110))}</span><span class="chips"><span class="${x.status==="ready"?"chip":"tag"}">${esc(JST[x.status]||x.status)}</span><span class="tag">${new Date(x.created_at).toLocaleDateString("fr-FR")}</span></span></button>`).join("")}</div>`;
+if(!j)return h+`<p class="mu">Choisis un JARVIS pour discuter avec lui, voir ses tests et gérer ses accès.</p>`;
+const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
+return h+`<div class="dp"><div class="dh"><h2 style="margin:0">${esc(j.name)}</h2><span class="${ready?"chip":"tag"}">${esc(JST[j.status]||j.status)}</span></div>
+<div class="tabs sub">${["discuter","tests","accès","plan","mémoire"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV][S.dtab](j,r,ready,run)}</div>`}
+function chatV(j,r,ready,run){if(!ready)return`<div class="ai"><p>${run?"Ton JARVIS est en cours de construction et de test.":"Ton JARVIS doit d’abord être construit et testé avant de pouvoir discuter."}</p>${run?DOTS:`<button class="p" data-a="build" data-id="${j.id}"${S.busy?" disabled":""}>construire et tester</button>`}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`;
+const c=S.chat[j.id]||{msgs:[]},qa=(r&&r.quick_actions)||[],ini=esc((j.name||"J").trim().charAt(0).toUpperCase()),nm=esc(j.name);
+const bot=(t,acts,k)=>`<div class="cxr cxai"><div class="cxa" aria-hidden="true">${ini}</div><div class="cxb"><span class="tx">${esc(t)}</span>${(acts||[]).map(a=>`<div class="cxact"><small>${esc(CAPS[a.capability]||a.capability)}${a.status==="needs_confirmation"?" · à confirmer":""}</small><p>${esc(a.description)}</p></div>`).join("")}${k!=null?`<button class="cxl" data-a="speak" data-k="${k}" aria-label="Écouter la réponse"><i>▶</i>écouter</button>`:""}</div></div>`;
+let la=-1,lu=-1;c.msgs.forEach((m,i)=>{if(m.r==="u")lu=i;else la=i});
+const lastA=la>=0?c.msgs[la]:null,ansT=S.chatBusy?"":lastA?lastA.t:((r&&r.welcome_message)||""),ansK=lastA?la:(r&&r.welcome_message?"w":null);
+const saidT=VO.listening?(VO.heard||VO.partial?`${VO.heard} ${VO.partial}`.trim():"Je t’écoute…"):(lu>=0&&(S.chatBusy||lu>la||lu===la-1)?`« ${c.msgs[lu].t} »`:"");
+const kb=S.kb||VO.mode==="none",hint=VO.mode==="none"?(VO.refused?"Micro refusé : écris ci-dessous.":"La dictée n’est pas disponible ici : écris ci-dessous."):VO.listening?"Parle, puis touche à nouveau pour envoyer.":"Touche l’orbe ou le micro, puis parle.";
+return`<div class="cx"><div class="cxh">${c.priv?`<span class="lock">🔒 conversation privée : rien n’est retenu</span>`:""}${c.msgs.length||c.priv?`<button class="pill" data-a="newconv" data-id="${j.id}">+ nouvelle conversation</button>`:""}${c.priv?"":`<button class="pill" data-a="newconv" data-id="${j.id}" data-p="1">🔒 conversation privée</button>`}</div>
+<div class="orbw"><div class="orbf" id="orbslot" role="button" tabindex="0" data-a="talk" aria-label="${VO.listening?"Envoyer":"Parler à "+nm}"></div>
+<div class="orbs${S.chatBusy?" think":""}" id="orbst" role="status"><i></i><span>${esc(orbLabel())}</span></div>
+<p class="orbsaid" id="orbsaid">${esc(saidT)}</p>
+<div class="orbans" id="orbans" data-lenis-prevent aria-live="polite">${S.chatBusy?DOTS:esc(ansT)}</div>
+${lastA&&!S.chatBusy&&(lastA.acts||[]).length?`<div class="orbacts">${lastA.acts.map(a=>`<div class="cxact"><small>${esc(CAPS[a.capability]||a.capability)}${a.status==="needs_confirmation"?" · à confirmer":""}</small><p>${esc(a.description)}</p></div>`).join("")}</div>`:""}</div>
+<div class="orbrow"><button class="orbmic${VO.listening?" on":""}" data-a="talk" aria-pressed="${VO.listening}" aria-label="${VO.listening?"Envoyer":"Parler à "+nm}"${S.chatBusy?" disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+<p class="orbhint">${esc(hint)}</p>
+<div class="orbrow">${ansK!=null&&!S.chatBusy?`<button class="pill" data-a="speak" data-k="${ansK}">▶ réécouter</button>`:""}<button class="pill" data-a="mute" aria-pressed="${!S.mute}">${S.mute?"voix coupée":"voix activée"}</button>${VO.mode==="none"?"":`<button class="pill" data-a="kb" aria-pressed="${!!S.kb}">écrire</button>`}${c.msgs.length?`<button class="pill" data-a="hist" aria-pressed="${!!S.histOpen}">historique (${c.msgs.length})</button>`:""}</div>
+${qa.length&&!c.msgs.length?`<div class="cxq">${qa.map(q=>`<button data-a="qa" data-t="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}
+${S.err?`<p class="er" role="alert" style="text-align:center">${esc(S.err)}</p>`:""}
+${kb?`<div class="comp cxc" style="margin-top:14px"><textarea id="ci" rows="1" aria-label="Message à ${nm}" data-lenis-prevent placeholder="Écris à ${nm}…"></textarea><button class="p" data-a="say" aria-label="Envoyer"${S.chatBusy?" disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`:""}
+${S.histOpen&&c.msgs.length?`<div class="orbh"><div class="cxt">${r&&r.welcome_message?bot(r.welcome_message,[],"w"):""}${c.msgs.map((m,i)=>m.r==="u"?`<div class="cxr cxme"><div class="cxb"><span class="tx">${esc(m.t)}</span></div></div>`:bot(m.t,m.acts,i)).join("")}</div></div>`:""}
+<p class="mu" style="font-size:12px;text-align:center">Les actions qu’il propose ne sont pas encore exécutées : la connexion à tes outils (e-mails, agenda) arrive bientôt.</p></div>`}
+function testsV(j,r,ready,run){return`<div class="ai">${buildHtml(r)}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}${run?"":`<p style="margin-top:14px"><button class="p" data-a="build" data-id="${j.id}" data-r="1"${S.busy?" disabled":""}>${r&&r.status!=="none"?"reconstruire et retester":"construire et tester"}</button></p>`}<p class="mu" style="font-size:12px">Chaque construction réécrit les consignes de ton JARVIS, le teste et corrige ce qui ne va pas.</p></div>`}
+function accessV(j){const d=S.acc[j.id];if(!d)return DOTS;
+return`<div class="ai"><h4>accès</h4><p class="mu" style="font-size:13px">Ton JARVIS n’utilise une capacité que si tu l’autorises. Les actions irréversibles attendent toujours ta confirmation.</p>${d.cons.map(c=>`<div class="row" style="padding-left:0;padding-right:0"><span><b>${esc(CAPS[c.capability]||c.capability)}</b>${RISK.includes(c.capability)?` <span class="tag">actions confirmées</span>`:""}</span><button class="sw${c.granted?" on":""}" data-a="grant" data-id="${j.id}" data-k="${esc(c.capability)}" aria-label="Autoriser ${esc(CAPS[c.capability]||c.capability)}" aria-pressed="${!!c.granted}"></button></div>`).join("")||`<p class="mu">Aucune capacité.</p>`}
+<h4 style="margin-top:18px">outils</h4><div class="chips">${d.tools.map(t=>`<button class="tt${t.enabled?" on":""}" data-a="jtool" data-id="${j.id}" data-k="${esc(t.tool_key)}" aria-pressed="${!!t.enabled}">${esc(TK[t.tool_key]||t.tool_key)}</button>`).join("")||`<span class="mu">Aucun outil.</span>`}</div>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`}
+function planJ(j){const pay=S.me&&S.me.plan_id==="payg";return`<div class="ai bb">${j.spec?bpHtml(j.spec):`<p class="mu">Pas de plan enregistré.</p>`}</div><div class="ai" style="margin-top:14px"><h4>autonomie</h4><p class="mu" style="font-size:13px">Plus elle est élevée, plus ton JARVIS agit seul, et tu es responsable de ce qu’il fait. Les actions à risque te sont toujours proposées avant d’être faites.</p><select data-a="auto" data-id="${j.id}" aria-label="Autonomie">${["faible","moyenne","élevée"].map(v=>`<option${j.autonomy===v?" selected":""}>${v}</option>`).join("")}</select></div>${pay?`<div class="ai" style="margin-top:14px"><h4>tes consignes</h4><p class="mu" style="font-size:13px">Écris toi-même comment ton JARVIS doit se comporter. Elles remplacent celles écrites par le moteur. Les règles de sécurité restent : il propose les actions, et tu confirmes les actions à risque.</p><textarea id="cu" rows="8" maxlength="6000" data-lenis-prevent style="width:100%" placeholder="Laisse vide pour garder les consignes du moteur.">${esc(j.custom_instructions||"")}</textarea><p><button class="p" data-a="instr" data-id="${j.id}">enregistrer</button></p>${S.ok?`<p style="color:var(--g)" role="status">${esc(S.ok)}</p>`:""}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`:""}<div class="ai" style="margin-top:14px;border-color:var(--er)"><h4 class="er">supprimer ce jarvis</h4><p class="mu" style="font-size:13px">Supprime ${esc(j.name)} pour de bon, avec ses conversations, ses souvenirs et ses réglages. Impossible à annuler.</p><p><button data-a="del" data-id="${j.id}" style="border-color:var(--er);color:var(--er)">supprimer ${esc(j.name)}</button></p></div>`}
+/* ===== Mémoire longue : voir, corriger, épingler, oublier (le client décide) ===== */
+const MCAT={profil:"profil",personne:"proches",projet:"projets",preference:"préférences",date:"dates",autre:"autre"};
+/* Secret : jamais affiché en clair (choix d'alpha) : les mots avec un chiffre sont masqués, sinon le dernier mot */
+const maskS=t=>{let hit=false;const w=String(t||"").split(/(\s+)/).map(x=>/\d/.test(x)?(hit=true,x.replace(/[^\s.,;!?]/g,"*")):x);if(!hit){for(let i=w.length-1;i>=0;i--)if(w[i].trim()){w[i]=w[i].replace(/[^\s.,;!?]/g,"*");break}}return w.join("")};
+async function loadMem(id){const[f,c]=await Promise.all([sb.from("memory_facts").select("id,category,statement,secret,sensitive,pinned,valid_from,valid_to,author,jarvis_id").or(`jarvis_id.eq.${id},jarvis_id.is.null`).order("pinned",{ascending:false}).order("valid_from",{ascending:false}).limit(500),sb.from("conversations").select("id,title,created_at,private").eq("jarvis_id",id).order("created_at",{ascending:false}).limit(100)]);
+S.mem[id]={facts:f.data||[],convs:c.data||[]};draw()}
+const memOff=()=>S.me&&S.me.plan_id==="free";
+function factRow(f,j){const d=new Date(f.valid_to||f.valid_from).toLocaleDateString("fr-FR");return`<div class="row" style="padding-left:0;padding-right:0;gap:10px;flex-wrap:wrap;align-items:flex-start"><span style="flex:1;min-width:200px">${f.secret?`<b>${esc(maskS(f.statement))}</b> <span class="tag">secret</span>`:esc(f.statement)}${f.sensitive?` <span class="tag">sensible</span>`:""}${f.jarvis_id?"":` <span class="chip">profil commun</span>`}${f.pinned?` <span class="chip">épinglé</span>`:""}<br><span class="mu" style="font-size:12px">${f.valid_to?"vrai jusqu’au "+d:"depuis le "+d}${f.author==="client"?" · écrit par toi":""}</span></span><span style="display:flex;gap:6px;flex-wrap:wrap">${f.valid_to?"":`<button data-a="mpin" data-id="${f.id}" data-v="${f.pinned?0:1}" aria-pressed="${!!f.pinned}">${f.pinned?"désépingler":"épingler"}</button>${f.secret?"":`<button data-a="medit" data-id="${f.id}">corriger</button>`}`}<button data-a="mforget" data-id="${f.id}">oublier</button></span></div>`}
+function memV(j){if(memOff())return`<div class="ai"><h4>mémoire longue</h4><p>Avec le forfait Free, ton JARVIS se souvient seulement des 20 derniers messages de la conversation en cours.</p><p class="mu" style="font-size:13px">Les forfaits payants lui donnent une mémoire longue : il retient ce que tu lui dis d’une conversation à l’autre, et tu gardes la main ici pour tout voir, corriger ou oublier.</p><p><button class="p" data-a="tab" data-i="2">voir les forfaits</button></p></div>`;
+const m=S.mem[j.id];if(!m)return DOTS;const act=m.facts.filter(f=>!f.valid_to),old=m.facts.filter(f=>f.valid_to),shared=!(S.me&&S.me.memory_scope==="separate");
+const groups=Object.keys(MCAT).map(k=>[k,act.filter(f=>f.category===k)]).filter(g=>g[1].length);
+return`<div class="ai"><h4>ce que ${esc(j.name)} sait de toi</h4><p class="mu" style="font-size:13px">Il retient tout seul ce que tu lui dis (y compris les données sensibles et les codes, toujours masqués ici). Tu peux tout corriger ou oublier : un souvenir oublié est vraiment effacé.</p>
+<div class="comp"><textarea id="mr" rows="1" maxlength="1000" data-lenis-prevent aria-label="Nouveau souvenir" placeholder="Retiens que…"></textarea><button class="p" data-a="mrem" data-id="${j.id}">retenir</button></div>
+<p style="margin:6px 0 0;font-size:13px"><label><input type="checkbox" id="mrs"> c’est un code ou un mot de passe (toujours masqué)</label></p>
+${groups.map(([k,fs])=>`<h4 style="margin-top:18px">${MCAT[k]} · ${fs.length}</h4>${fs.map(f=>factRow(f,j)).join("")}`).join("")||`<p class="mu" style="margin-top:14px">Aucun souvenir pour l’instant. Parle-lui, ou écris ci-dessus ce qu’il doit retenir.</p>`}
+${old.length?`<details style="margin-top:18px"><summary>ce qui n’est plus vrai · ${old.length}</summary><p class="mu" style="font-size:13px">Gardé pour répondre aux questions sur le passé (« où j’habitais avant ? »).</p>${old.map(f=>factRow(f,j)).join("")}</details>`:""}
+${S.ok?`<p style="color:var(--g)" role="status">${esc(S.ok)}</p>`:""}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>
+<div class="ai" style="margin-top:14px"><h4>conversations</h4><p class="mu" style="font-size:13px">Oublier une conversation efface ses messages et les souvenirs tirés de cette conversation. Les conversations privées ne sont jamais retenues.</p>${m.convs.map(c=>`<div class="row" style="padding-left:0;padding-right:0;gap:10px"><span>${esc(c.title||"Conversation")} <span class="mu" style="font-size:12px">${new Date(c.created_at).toLocaleDateString("fr-FR")}</span>${c.private?` <span class="tag">privée</span>`:""}</span><button data-a="mconv" data-id="${c.id}" data-j="${j.id}">oublier</button></div>`).join("")||`<p class="mu">Aucune conversation.</p>`}</div>
+<div class="ai" style="margin-top:14px"><h4>réglages</h4><div class="row" style="padding-left:0;padding-right:0"><span><b>profil commun à tous mes JARVIS</b><br><span class="mu" style="font-size:13px">Ton nom, tes proches et tes préférences sont partagés entre tes JARVIS. Désactivé : chaque JARVIS a sa propre mémoire.</span></span><button class="sw${shared?" on":""}" data-a="mscope" data-v="${shared?"separate":"shared"}" aria-label="Profil commun à tous mes JARVIS" aria-pressed="${shared}"></button></div>
+<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button data-a="mall" data-id="${j.id}">tout oublier pour ${esc(j.name)}</button>${shared?`<button data-a="mshared">oublier le profil commun</button>`:""}</p></div>`}
+async function memDo(id,p,okMsg){S.err="";S.ok="";try{const{error}=await p;if(error)throw error;S.ok=okMsg}catch(e){S.err=ERR[e&&e.code]||"Modification impossible."}await loadMem(id)}
+function planV(){const pl=S.plans.length?S.plans:FALLBACK,cur=S.quota&&S.quota.plan_id;return`<div class="plans">${pl.map(p=>`<div class="plan mc${p.id===cur?" bb":""}"><h3>${esc(p.name)}</h3><div class="pr">${priceTxt(p)}</div><span class="mu" style="font-size:13px">${p.id==="free"?"gratuit":p.id==="payg"?"sans abonnement":"par mois"}</span><ul><li>${limTxt(p)}</li></ul>${p.id===cur?`<p class="tag" style="display:inline-block">forfait actuel</p>`:p.id==="free"?"":`<p><button class="p" data-a="buy" data-p="${p.id}">choisir</button></p>`}</div>`).join("")}</div>${cur==="payg"?paygV():S.err?`<p class="er">${esc(S.err)}</p>`:""}`}
+function adminV(){const st=S.selftest;let r="";if(st&&st.wait)r=`<div class="dots"><span></span><span></span><span></span></div>`;else if(st&&st.error)r=`<p class="er">${esc(st.error)}</p>`;else if(st)r=`<p>Sortie structurée : <b class="${st.structured&&st.structured.pass?"":"er"}" style="${st.structured&&st.structured.pass?"color:var(--g)":""}">${st.structured&&st.structured.pass?"OK":"échec"}</b> · Appel d’outils : <b class="${st.tools&&st.tools.pass?"":"er"}" style="${st.tools&&st.tools.pass?"color:var(--g)":""}">${st.tools&&st.tools.pass?"OK":"échec"}</b></p>${st.structured&&st.structured.error?`<p class="mu">structuré : ${esc(st.structured.error)}</p>`:""}${st.tools&&st.tools.error?`<p class="mu">outils : ${esc(st.tools.error)}</p>`:""}`;
+return`<h2>Auto-test du cerveau</h2><p class="mu" style="max-width:600px">Vérifie la connexion au cerveau décisionnel, les réponses structurées et les appels d’outils.</p><p><button class="p" data-a="selftest">lancer l’auto-test</button></p>${r}
+<h2 style="margin-top:34px">Forfaits</h2><div class="x"><table><tr><th>Forfait</th><th>Prix</th><th>Outils</th><th>Quota (tokens/mois)</th></tr>${S.plans.map(p=>`<tr><td>${esc(p.name)}</td><td>${priceTxt(p)}</td><td>${p.tool_limit==null?"∞":p.tool_limit}</td><td>${Number(p.monthly_token_quota).toLocaleString("fr-FR")}</td></tr>`).join("")}</table></div>`}
+function appV(){const q=S.quota,pct=q&&q.quota?Math.min(100,Math.round(q.used/q.quota*100)):0;
+return`<div class="w app"><div class="top"><span class="tag">${esc((S.me&&S.me.display_name)||"connecté")}</span><span class="tag">forfait ${esc(q?q.plan_name:"—")}</span><span class="mu" style="font-size:13px">usage du mois</span><div class="qb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="mu" style="font-size:13px">${pct} %</span></div>
+<div class="tabs"><button class="${S.tab===0?"on":""}" data-a="tab" data-i="0">créer</button><button class="${S.tab===1?"on":""}" data-a="tab" data-i="1">mes jarvis</button><button class="${S.tab===2?"on":""}" data-a="tab" data-i="2">forfait</button>${S.admin?`<button class="${S.tab===3?"on":""}" data-a="tab" data-i="3">admin</button>`:""}</div>${[create,dashV,planV,adminV][S.tab]()}</div>`}
+
+/* ===== Rendu ===== */
+function draw(){const at=$("#in")?$("#in").value:"",ct=$("#ci")?$("#ci").value:"";
+$("#hb").innerHTML=S.view==="app"?`<button data-a="out">quitter</button>`:`<button data-a="auth" data-m="in">se connecter</button>`;
+if(S.view==="land"){$("#v").innerHTML=land();landfx();return}
+cancelAnimationFrame(raf);if(io)io.disconnect();
+$("#v").innerHTML=appV();
+const i=$("#in");if(i){i.value=at;i.oninput=()=>{i.style.height="auto";i.style.height=i.scrollHeight+"px"};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}}
+const os=$("#orbslot");if(os){ORB.mount(os);os.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}}}
+const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px"};ci.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();say()}}}
+if(S.tab===0&&S.hist.length)lenis?lenis.scrollTo("bottom"):scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function send(){const t=($("#in")||{}).value;if(!t||!t.trim()||S.busy)return;S.hist.push({r:"u",t:t.trim()});S.bp=null;S.analysis=null;S.stage="idle";runAnalyze()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(b.tagName==="A")e.preventDefault();
+if(a==="auth")openMod(b.dataset.m);else if(a==="submit")submit();
+else if(a==="sc")go(document.getElementById(b.dataset.t));
+else if(a==="home")lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:"smooth"})
+else if(a==="sw"){SW[+b.dataset.i]^=1;b.classList.toggle("on");b.setAttribute("aria-pressed",!!SW[+b.dataset.i]);lg()}
+else if(a==="tab"){S.tab=+b.dataset.i;S.err="";S.ok="";if(S.tab===1)await loadMine();draw()}
+else if(a==="send")send();
+else if(a==="ans"){const qs=(S.analysis&&S.analysis.questions)||[],ans=qs.map((x,i)=>({question:x,answer:(($("#q"+i)||{}).value||"").trim()||"(sans préférence)"}));ans.forEach(x=>{S.hist.push({r:"q",t:x.question});S.hist.push({r:"u",t:x.answer})});runAnalyze(ans)}
+else if(a==="design")runDesign();
+else if(a==="tool"){S.off[b.dataset.id]=!S.off[b.dataset.id];draw()}
+else if(a==="cs"){const k=b.dataset.k;S.consent[k]=!S.consent[k];draw()}
+else if(a==="save")createJarvis();
+else if(a==="new"){S.hist=[];S.analysis=null;S.bp=null;S.bpId=null;S.build=null;S.newId=null;S.stage="idle";S.err="";S.saved="";S.tab=0;draw()}
+else if(a==="open"){S.dtab=0;openJ(b.dataset.id)}
+else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel)}
+else if(a==="newconv"){S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";draw()}
+else if(a==="mrem"){const t=(($("#mr")||{}).value||"").trim();if(t.length<3){S.err="Écris au moins quelques mots.";draw()}else memDo(b.dataset.id,eng("memory_remember",{jarvis_id:b.dataset.id,statement:t,secret:!!($("#mrs")||{}).checked}),"C’est retenu.")}
+else if(a==="mpin")memDo(S.sel,eng("memory_edit",{fact_id:b.dataset.id,pinned:b.dataset.v==="1"}),b.dataset.v==="1"?"Épinglé : il s’en servira en priorité.":"Désépinglé.")
+else if(a==="medit"){const f=((S.mem[S.sel]||{}).facts||[]).find(x=>x.id===b.dataset.id);const t=f&&prompt("Corrige ce souvenir :",f.statement);if(t&&t.trim()&&t.trim()!==f.statement)memDo(S.sel,eng("memory_edit",{fact_id:f.id,statement:t.trim()}),"Souvenir corrigé.")}
+else if(a==="mforget"){if(confirm("Oublier ce souvenir ? Il sera effacé pour de bon."))memDo(S.sel,sb.from("memory_facts").delete().eq("id",b.dataset.id),"Oublié.")}
+else if(a==="mconv"){if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const c=S.chat[b.dataset.j];if(c&&c.conv===b.dataset.id)delete S.chat[b.dataset.j];memDo(b.dataset.j,sb.from("conversations").delete().eq("id",b.dataset.id),"Conversation oubliée.")}}
+else if(a==="mall"){const id=b.dataset.id;if(confirm("Tout oublier pour ce JARVIS ? Ses souvenirs, ses résumés et toutes ses conversations seront effacés pour de bon. Le profil commun n’est pas touché.")){delete S.chat[id];memDo(id,(async()=>{for(const t of ["memory_facts","memory_episodes","memory_entities","conversations"]){const{error}=await sb.from(t).delete().eq("jarvis_id",id);if(error)return{error}}return{}})(),"Tout est oublié pour ce JARVIS.")}}
+else if(a==="mshared"){if(confirm("Oublier le profil commun ? Ce que tous tes JARVIS savent de toi en commun sera effacé pour de bon."))memDo(S.sel,(async()=>{const r=await sb.from("memory_facts").delete().is("jarvis_id",null);if(r.error)return r;return sb.from("memory_entities").delete().is("jarvis_id",null)})(),"Profil commun oublié.")}
+else if(a==="mscope"){S.err="";S.ok="";const{error}=await sb.rpc("set_memory_scope",{p_scope:b.dataset.v});if(error)S.err="Modification impossible.";else{S.ok=b.dataset.v==="shared"?"Profil commun activé pour les prochains souvenirs.":"Chaque JARVIS aura sa propre mémoire pour les prochains souvenirs.";await loadMe()}draw()}
+else if(a==="build")buildJ(b.dataset.id,b.dataset.r==="1");
+else if(a==="say")say();
+else if(a==="speak"){const j=S.mine.find(x=>x.id===S.sel),c=j&&S.chat[j.id],k=b.dataset.k,t=k==="w"?((S.rep[S.sel]||{}).welcome_message||""):((c&&c.msgs[+k])||{}).t||"";orbSpeak(t,true)}
+else if(a==="talk")talk();
+else if(a==="kb"){S.kb=!S.kb;draw();const ci=$("#ci");ci&&ci.focus()}
+else if(a==="hist"){S.histOpen=!S.histOpen;draw()}
+else if(a==="mute"){S.mute=!S.mute;try{localStorage.setItem("sz_mute",S.mute?"1":"0")}catch(e){}if(S.mute)orbHush();draw()}
+else if(a==="qa")say(b.dataset.t);
+else if(a==="grant")grant(b.dataset.id,b.dataset.k);
+else if(a==="jtool")jtool(b.dataset.id,b.dataset.k);
+else if(a==="del"){if(confirm("Supprimer définitivement ce JARVIS ? Ses conversations et ses souvenirs seront effacés. Impossible à annuler.")){await sb.from("jarvis").delete().eq("id",b.dataset.id);if(S.sel===b.dataset.id)S.sel=null;await loadMine();draw()}}
+else if(a==="buy")checkout(b.dataset.p);
+else if(a==="selftest")selftest();
+else if(a==="key")saveKey(b.dataset.p);
+else if(a==="unkey"){if(confirm("Retirer cette clé ? Tes JARVIS repasseront sur nos clés pour ce fournisseur."))pg("delete_my_provider_key",{p_provider:b.dataset.p},"Clé retirée.")}
+else if(a==="lim")pg("set_my_spend_limit",{p_usd:Number(($("#lim")||{}).value)},"Plafond mis à jour.")
+else if(a==="instr")saveInstr(b.dataset.id);
+else if(a==="terms")acceptTerms();
+else if(a==="custom")addCustom();
+else if(a==="uncustom"){if(confirm("Retirer ce modèle ? Les niveaux qui l’utilisent reviennent à leur modèle par défaut."))pg("remove_my_custom_model",{p_id:b.dataset.id},"Modèle retiré.")}
+else if(a==="out"){await sb.auth.signOut()}});
+$("#mod").addEventListener("click",e=>{if(e.target.id==="mod")closeMod()});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==="auto"){sb.from("jarvis").update({autonomy:t.value}).eq("id",t.dataset.id).then(async({error})=>{S.err=error?"Enregistrement impossible.":"";S.ok=error?"":"Autonomie mise à jour.";await loadMine();draw()});return}if(t&&t.dataset&&t.dataset.a==="lvl"&&S.payg){const l=S.payg.levels.find(x=>x.level===t.dataset.l);if(t.value.startsWith("c:"))pg("set_my_level_custom",{p_level:t.dataset.l,p_id:t.value.slice(2)},"Modèle mis à jour.");else pg("set_my_level_model",{p_level:t.dataset.l,p_rate:l&&t.value===l.default_rate?null:t.value},"Modèle mis à jour.")}});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeMod()});
+
+/* ===== Orbe vocale : sphère de particules qui suit l'état du JARVIS (veille, écoute, réflexion, parole) ===== */
+const VO={mode:null,dict:null,tts:null,SR:null,rec:null,listening:false,heard:"",partial:"",speaking:false,refused:false,ac:null,an:null,buf:null,stream:null};
+try{S.mute=localStorage.getItem("sz_mute")==="1"}catch(e){}
+const orbKey=()=>VO.listening?"listen":S.chatBusy?"think":VO.speaking?"speak":"idle";
+const orbLabel=()=>({idle:"en veille",listen:"à l’écoute",think:"réfléchit",speak:"parle"})[orbKey()];
+const ORB=(()=>{const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N=innerWidth<600?1000:1600,P=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,ph:Math.random()*6.283,s:.6+Math.random()*.9})}
+let W=0,H=0,energy=0,target=0,spin=0,swirl=0,mix=0,last=0,t0=performance.now(),run=false;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};new ResizeObserver(size).observe(cv);
+function frame(now){if(!cv.isConnected){run=false;return}const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000,st=orbKey();
+let lv=0;if(VO.an&&st==="listen"){VO.an.getByteTimeDomainData(VO.buf);let m=0;for(const v of VO.buf)m=Math.max(m,Math.abs(v-128));lv=m/128}
+if(st==="speak")target=Math.max(target,.35+.45*Math.abs(Math.sin(t*7.3)*Math.sin(t*2.1+1)));
+if(st==="listen")target=Math.max(target,.12+.06*Math.sin(t*3),lv*1.6);
+energy+=(target-energy)*Math.min(1,dt*9);target*=Math.pow(.25,dt);
+spin+=dt*(st==="think"?1.6:st==="idle"?.18:.4)*(reduce?.3:1);swirl+=((st==="think"?1:0)-swirl)*Math.min(1,dt*3);mix+=((st==="think"?1:0)-mix)*Math.min(1,dt*2);
+const R=Math.min(W,H)*.33*(1+(st==="idle"?.03*Math.sin(t*1.3):0)+energy*.12);ctx.clearRect(0,0,W,H);
+const g=ctx.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,Math.min(R*1.7,W/2));g.addColorStop(0,`rgba(3,249,137,${.10+energy*.12})`);g.addColorStop(1,"rgba(3,249,137,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.globalCompositeOperation="lighter";const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(.35),stt=Math.sin(.35),cr=Math.round(3+mix*124),cg=Math.round(249-mix*2),cb=Math.round(137+mix*118);
+for(const p of P){const w=1+energy*.22*Math.sin(p.ph+t*6+p.y*5)+.025*Math.sin(p.ph+t*1.7);let x=p.x*w,y=p.y*w,z=p.z*w;
+if(swirl>.01){const a=swirl*1.4*p.y*Math.sin(t*.9),c=Math.cos(a),s=Math.sin(a),nx=x*c-z*s;z=x*s+z*c;x=nx;y*=1-swirl*.18}
+let X=x*cs-z*sn,Z=x*sn+z*cs;const Y=y*ct-Z*stt;Z=y*stt+Z*ct;const k=2.6/(2.6+Z),dp=(1-Z)/2;
+ctx.fillStyle=`rgba(${cr},${cg},${cb},${.18+dp*.75})`;ctx.beginPath();ctx.arc(W/2+X*R*k,H/2+Y*R*k,(.6+dp*1.3)*p.s*(1+energy*.5),0,6.283);ctx.fill()}
+ctx.globalCompositeOperation="source-over";requestAnimationFrame(frame)}
+return{mount(slot){if(cv.parentNode!==slot)slot.appendChild(cv);size();if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}},pulse(v){target=Math.min(1.4,target+v)}}})();
+function orbSync(){const s=$("#orbst");if(s){s.querySelector("span").textContent=orbLabel();s.classList.toggle("think",orbKey()==="think")}}
+const langOf=t=>/[àâçéèêëîïôûùüÿœ]|\b(je|tu|le|la|les|est|pour|une?)\b/i.test(t)?"fr":"en";
+async function orbSpeak(t,force){t=String(t||"").trim();if(!t||(S.mute&&!force))return;orbHush();VO.speaking=true;orbSync();
+try{if(VO.tts){await VO.tts.speak(t.slice(0,1900),{language:langOf(t)})}else if(window.speechSynthesis){await new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang=langOf(t)==="fr"?"fr-FR":"en-US";u.onend=u.onerror=res;speechSynthesis.speak(u)})}else await wait(Math.min(6000,600+t.length*45))}catch(e){}
+VO.speaking=false;orbSync()}
+function orbHush(){try{VO.tts&&VO.tts.stop&&VO.tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}VO.speaking=false}
+function orbHeard(){const s=$("#orbsaid");if(s)s.textContent=`${VO.heard} ${VO.partial}`.trim()||"Je t’écoute…";ORB.pulse(.35)}
+function orbEnd(){const t=`${VO.heard} ${VO.partial}`.trim();VO.listening=false;VO.heard=VO.partial="";if(VO.stream){VO.stream.getTracks().forEach(x=>x.stop());VO.stream=null;VO.an=null}
+if(t)say(t);else draw()}
+async function micLevel(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});VO.stream=s;VO.ac=VO.ac||new AudioContext();const an=VO.ac.createAnalyser();an.fftSize=512;VO.ac.createMediaStreamSource(s).connect(an);VO.buf=new Uint8Array(an.fftSize);VO.an=an}catch(e){}}
+function talk(){if(S.chatBusy)return;if(!VO.mode||VO.mode==="none"){S.kb=true;draw();const ci=$("#ci");ci&&ci.focus();return}
+if(VO.listening){if(VO.mode==="claude")VO.dict.stop().catch(()=>{});else VO.rec&&VO.rec.stop();return}
+orbHush();VO.heard=VO.partial="";S.err="";
+if(VO.mode==="claude"){let p;try{p=VO.dict.start()}catch(e){p=Promise.reject(e)}p.catch(e=>{if(e&&e.code==="not_granted"){VO.mode="none";VO.refused=true}VO.listening=false;draw()});return}
+const rec=new VO.SR();VO.rec=rec;rec.lang=/^fr/i.test(navigator.language||"fr")?"fr-FR":(navigator.language||"en-US");rec.interimResults=true;rec.continuous=true;
+rec.onresult=e=>{let fin="",par="";for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+" ";else par+=x[0].transcript}VO.heard=fin.trim();VO.partial=par;orbHeard()};
+rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){VO.mode="none";VO.refused=true}};
+rec.onend=()=>{if(VO.listening)orbEnd()};try{rec.start();VO.listening=true;micLevel();draw()}catch(e){VO.mode="none";draw()}}
+(async()=>{let d=null,t=null;try{if(window.claude&&window.claude.use)[d,t]=await Promise.all([window.claude.use("dictation").catch(()=>null),window.claude.use("tts").catch(()=>null)])}catch(e){}
+VO.tts=t;if(t&&t.onState)t.onState(({state})=>{if(state==="idle"&&VO.speaking){VO.speaking=false;orbSync()}});
+if(d){VO.dict=d;VO.mode="claude";d.onState(({state})=>{if(state==="listening"){if(!VO.listening){VO.listening=true;draw()}}else if(VO.listening)orbEnd()});
+d.onPartial(({text})=>{VO.partial=text;orbHeard()});d.onFinal(({text})=>{VO.heard=`${VO.heard} ${text}`.trim();VO.partial="";orbHeard()})}
+else{VO.SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;VO.mode=VO.SR?"sr":"none"}
+if(S.view==="app"&&S.dtab===0)draw()})();
+
+draw();loadPlans();
+if(sb){sb.auth.getSession().then(({data})=>{SES=data.session;route()});sb.auth.onAuthStateChange((ev,s)=>{SES=s;setTimeout(async()=>{await route();if(ev==="PASSWORD_RECOVERY")openMod("new")},0)})}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
+
+</body></html>
