@@ -17,7 +17,7 @@
 .jc.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
 .jc b{font-family:var(--d);font-size:17px;color:var(--tx)}
 .jc .mu{font-size:12px;line-height:1.5}
-.dp{border-top:1px solid var(--ln);padding-top:22px}
+.dp{border-top:0;padding-top:0}
 .tabs.sub{margin:10px 0 18px}
 .bot{align-self:flex-start;max-width:84%;border:1px solid var(--ln);background:var(--s1);padding:11px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .u{overflow-wrap:anywhere}
@@ -79,39 +79,95 @@
 .orbhint{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mu)}
 .cx .cxq{justify-content:center;margin-top:12px}
 .orbh{border-top:1px solid var(--ln);margin-top:18px}
-/* Barre latérale des conversations (historique) */
-.cxw{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
-.cxs{position:sticky;top:72px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 96px);padding:14px;border:1px solid var(--ln);border-radius:18px;background:rgba(8,16,11,.82);backdrop-filter:blur(8px);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
-.cxs .sh{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.cxs .sx{display:none;min-height:0;padding:4px 10px;border:0;background:transparent;color:var(--tx);font-size:20px}
-.cxs .nb{display:grid;grid-template-columns:1fr auto;gap:6px}
-.cxs .nb button{min-height:0;border-radius:12px;padding:10px 12px;font:600 13px system-ui,sans-serif;border:1px solid var(--g2);background:rgba(3,249,137,.08);color:var(--tx);text-align:left}
-.cxs .nb button:hover{background:rgba(3,249,137,.16)}
-.cxs .nb .np{border-color:rgba(255,193,77,.4);background:transparent;color:var(--am);text-align:center}
-.cxs input[type=search]{width:100%;min-height:0;padding:9px 12px;border-radius:12px;border:1px solid var(--ln);background:#050b07;color:var(--tx);font:400 13px system-ui,sans-serif}
-.cxs input[type=search]:focus{outline:none;border-color:var(--g2)}
-.cxs .sl{overflow:auto;margin:0 -6px;padding:0 6px;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
-.cxs .sg{margin:10px 0 4px 8px;font:600 10px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.cxs .si{position:relative;display:flex;align-items:center;border-radius:10px}
-.cxs .si>button:first-child{flex:1;min-width:0;min-height:0;display:flex;gap:8px;align-items:center;padding:9px 30px 9px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx);font:400 13.5px system-ui,sans-serif;text-align:left}
-.cxs .si>button:first-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cxs .si:hover>button:first-child{background:#0d1912}
-.cxs .si.on>button:first-child{background:#10261a;box-shadow:inset 2px 0 0 var(--g)}
-.cxs .si .lk{flex:none;font-size:11px}
-.cxs .si .dl{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;min-height:0;width:26px;height:26px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mu);font-size:15px;opacity:0;transition:opacity .15s}
-.cxs .si:hover .dl,.cxs .si .dl:focus-visible,.cxs .si.on .dl{opacity:1}
-.cxs .si .dl:hover{color:var(--er);background:rgba(255,138,122,.1)}
-.cxs .se{margin:12px 8px;font-size:13px;color:var(--mu)}
-.cxs .sf{margin:4px 2px 0;font-size:11px;line-height:1.45;color:var(--mu)}
+/* Fil du temps : historique des conversations (piste B choisie par alpha) */
+.cxw{display:grid;grid-template-columns:340px minmax(0,1fr);gap:30px;align-items:start;margin-top:10px}
+.cxs{position:sticky;top:70px;max-height:calc(100vh - 90px);display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.cxs .sh{display:none}
+.cxs .sx{min-height:0;padding:4px 10px;margin:0;border:0;background:transparent;color:var(--tx);font-size:22px}
+.cxs .fsr{display:flex;gap:10px;align-items:center;margin:4px 0 18px 30px;padding-bottom:8px;border-bottom:1px solid #18382a}
+.cxs .fsr svg{flex:none;width:15px;height:15px;stroke:var(--mu);fill:none;stroke-width:2}
+.cxs .fsr:focus-within{border-color:var(--g2)}
+.cxs .fsr input{flex:1;min-width:0;min-height:0;padding:2px 0;border:0;background:transparent;color:var(--tx);font:400 14px system-ui,sans-serif}
+.cxs .fsr input:focus{outline:none}
+.cxs .fsr input::placeholder{color:var(--mu)}
+.cxs .sl{position:relative;overflow:auto;padding:4px 6px 40px 0;overscroll-behavior:contain;-webkit-mask:linear-gradient(#000 calc(100% - 60px),transparent);mask:linear-gradient(#000 calc(100% - 60px),transparent)}
+.cxs .sl:before{content:"";position:absolute;left:11px;top:14px;bottom:0;width:1px;background:linear-gradient(var(--g),rgba(3,249,137,.06) 85%)}
+.cxs .nw{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 6px;padding-left:0}
+.cxs .nw>button{min-height:0;margin:0;border:0;background:transparent;padding:0;display:flex;align-items:center;gap:14px;color:var(--tx);font:600 15px system-ui,sans-serif;cursor:pointer}
+.cxs .nw>button i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--g);color:#02140b;font:700 17px/1 system-ui;font-style:normal;box-shadow:0 0 18px rgba(3,249,137,.5);transition:transform .2s var(--e)}
+.cxs .nw>button:hover i{transform:scale(1.12)}
+.cxs .nw .np{font:500 13px system-ui,sans-serif;color:var(--am);gap:0}
+.cxs .sg{margin:22px 0 8px 30px;font:400 13px system-ui,sans-serif;color:#5d7466}
+.cxs .si{position:relative;display:flex;align-items:flex-start;margin:0 0 14px;transition:opacity .2s}
+.cxs .si:before{content:"";position:absolute;left:12px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--g);transform:translateX(-50%);box-sizing:border-box}
+.cxs .si.pv:before{border-color:var(--am)}
+.cxs .si.on:before{background:var(--g);box-shadow:0 0 0 6px rgba(3,249,137,.15),0 0 14px var(--g)}
+.cxs .si.pv.on:before{background:var(--am);box-shadow:0 0 0 6px rgba(255,193,77,.15)}
+.cxs .si>button:first-child{flex:1;min-width:0;min-height:0;margin:0;padding:0 30px 0 30px;border:0;background:transparent;text-align:left;color:var(--tx);cursor:pointer}
+.cxs .si b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--d);font-weight:600;line-height:1.22;overflow-wrap:anywhere}
+.cxs .si small{display:block;margin-top:3px;font:400 12px system-ui,sans-serif;color:var(--mu)}
+.cxs .si[data-gr="aujourd’hui"] b{font-size:21px}
+.cxs .si[data-gr="hier"]{opacity:.8}.cxs .si[data-gr="hier"] b{font-size:18px}
+.cxs .si[data-gr="7 derniers jours"]{opacity:.62}.cxs .si[data-gr="7 derniers jours"] b{font-size:16px}
+.cxs .si[data-gr="30 derniers jours"]{opacity:.47}.cxs .si[data-gr="30 derniers jours"] b{font-size:14.5px}
+.cxs .si[data-gr="plus ancien"]{opacity:.36}.cxs .si[data-gr="plus ancien"] b{font-size:13.5px}
+.cxs .si:hover,.cxs .si:focus-within,.cxs .si.on{opacity:1}
+.cxs .si>button:first-child:focus-visible{outline:1px solid var(--g2);outline-offset:4px}
+.cxs .si .dl{position:absolute;right:0;top:0;min-height:0;width:26px;height:26px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mu);font-size:16px;opacity:0;transition:opacity .15s}
+.cxs .si:hover .dl,.cxs .si .dl:focus-visible{opacity:1}
+.cxs .si .dl:hover{color:var(--er)}
+.cxs .se{margin:14px 0 0 30px;font-size:13px;color:var(--mu)}
+.cxs .sf{margin:10px 0 0 30px;font-size:11px;line-height:1.45;color:#5d7466}
 .cxh .mo{display:none}
 .cxbk{display:none}
 #v:has(.cxs.op){z-index:1001}
-.cxs button{margin:0}
-@media(hover:none){.cxs .si .dl{opacity:1}}
+@media(hover:none){.cxs .si .dl{opacity:.7}}
 @media(max-width:900px){.cxw{display:block}.cxh .mo{display:inline-flex}
-.cxs{position:fixed;z-index:1001;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;border-radius:0 18px 18px 0;background:#06100a;transform:translateX(-105%);transition:transform .28s var(--e);padding-top:calc(14px + env(safe-area-inset-top,0px))}
-.cxs.op{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}.cxs .sx{display:block}
-.cxbk.op{display:block;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55)}}
+.cxs{position:fixed;z-index:1001;top:0;left:0;bottom:0;width:min(340px,88vw);max-height:none;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 0 14px;background:#040a06;border-right:1px solid var(--ln);transform:translateX(-105%);transition:transform .3s var(--e)}
+.cxs.op{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
+.cxs .sh{display:flex;justify-content:flex-end;margin:-6px -6px 4px 0}
+.cxbk.op{display:block;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6)}}
+@media(prefers-reduced-motion:reduce){.cxs,.cxs .nw>button i{transition:none}}
+/* Orbes des JARVIS en haut (piste A) */
+.jo{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:12px 30px;margin:6px 0 20px}
+.jo button{min-height:0;margin:0;padding:4px;border:0;background:transparent;display:grid;justify-items:center;gap:6px;color:var(--mu);cursor:pointer}
+.jo canvas{display:block;width:42px;height:42px;transition:width .3s var(--e),height .3s var(--e)}
+.jo .on canvas{width:66px;height:66px}
+.jo b{font:600 14px var(--d);color:#6f8a7b}
+.jo .on b{font-size:16px;color:var(--g)}
+.jo button:hover b{color:var(--tx)}
+.jo button:focus-visible{outline:1px solid var(--g2);outline-offset:4px;border-radius:12px}
+.jo small{font:400 11px system-ui,sans-serif;color:var(--am);margin-top:-4px}
+.jo .gh{width:40px;height:40px;border-radius:50%;border:1px dashed #2b5a42;display:grid;place-items:center;font:400 22px system-ui;color:var(--mu)}
+.jo button:hover .gh{border-color:var(--g2);color:var(--g)}
+/* Apparence par JARVIS : la couleur choisie remplace l’accent dans son espace */
+.dp .orbmic{box-shadow:0 0 0 10px color-mix(in srgb,var(--g) 13%,transparent),0 0 40px color-mix(in srgb,var(--g) 35%,transparent)}
+.dp .orbmic svg{stroke:var(--on,#02140b)}
+.cxs .nw>button i{color:var(--on,#02140b);box-shadow:0 0 18px color-mix(in srgb,var(--g) 50%,transparent)}
+.cxs .si.on:before{box-shadow:0 0 0 6px color-mix(in srgb,var(--g) 16%,transparent),0 0 14px var(--g)}
+.cxs .sl:before{background:linear-gradient(var(--g),color-mix(in srgb,var(--g) 6%,transparent) 85%)}
+.lk2{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:34px;align-items:start;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.lkp{position:sticky;top:80px;display:grid;justify-items:center;gap:6px}
+.lkp canvas{width:min(280px,70vw);height:min(280px,70vw)}
+.lkp p{margin:0;font:700 22px var(--d);color:var(--g)}
+.lko h4{margin:0 0 10px;font:600 15px var(--d);color:var(--tx)}
+.lko h4~h4{margin-top:26px}
+.lko .lsw{display:flex;flex-wrap:wrap;gap:8px}
+.lko .lsw button{min-height:0;margin:0;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:500 13px system-ui,sans-serif}
+.lko .lsw i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent)}
+.lko .lsw button[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.lko .cc{display:inline-flex;align-items:center;gap:12px;font-size:13px;color:var(--mu);cursor:pointer}
+.lko .cc input{width:44px;height:44px;min-height:0;padding:0;border:1px solid var(--ln);border-radius:50%;background:transparent;cursor:pointer;overflow:hidden}
+.lko .cc input::-webkit-color-swatch-wrapper{padding:3px}.lko .cc input::-webkit-color-swatch{border:0;border-radius:50%}
+.lko .cc+.pill{margin-left:10px}
+.lko .os{display:flex;flex-wrap:wrap;gap:10px}
+.lko .os button{min-height:0;margin:0;width:132px;display:grid;justify-items:center;gap:2px;padding:10px 8px 12px;border-radius:16px;border:1px solid var(--ln);background:transparent;color:var(--tx)}
+.lko .os canvas{width:72px;height:72px}
+.lko .os b{font:600 14px var(--d)}
+.lko .os small{font-size:11px;color:var(--mu)}
+.lko .os button[aria-pressed="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,transparent)}
+.lko .nt{margin-top:22px;font-size:12px;color:var(--mu)}
+@media(max-width:760px){.lk2{grid-template-columns:1fr}.lkp{position:static}}
 @media(prefers-reduced-motion:reduce){.orbmic.on{animation:none}}
 /* Étape 4 : actions exécutables, services connectés, journal */
 .actargs{margin:8px 0 0;white-space:pre-wrap;font:12px/1.5 var(--m);color:#e5dcc8;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px;max-height:9em;overflow:auto;overflow-wrap:anywhere}
@@ -332,7 +388,7 @@ async function route(){if(SES){await loadMe();await loadMine();if(!S.routed){S.r
 async function loadPlans(){if(!sb)return;const{data}=await sb.from("plans").select("id,name,sort,price_cents,tool_limit,monthly_token_quota").order("sort");if(data&&data.length){S.plans=data;if(S.view==="land")draw()}}
 async function loadMe(){const[p,q,a]=await Promise.all([sb.from("profiles").select("display_name,plan_id,terms_version,memory_scope").maybeSingle(),sb.rpc("get_my_quota"),sb.from("app_settings").select("key").limit(1)]);
 S.me=p.data;S.quota=Array.isArray(q.data)?q.data[0]:null;S.admin=!!(a.data&&a.data.length);S.payg=null;if(S.me&&S.me.plan_id==="payg"){const g=await sb.rpc("get_my_payg");S.payg=g.data||null}}
-async function loadMine(){const{data}=await sb.from("jarvis").select("id,name,mission,status,created_at,spec,custom_instructions,autonomy").order("created_at",{ascending:false});S.mine=data||[]}
+async function loadMine(){const{data}=await sb.from("jarvis").select("id,name,mission,status,created_at,spec,custom_instructions,autonomy,appearance").order("created_at",{ascending:false});S.mine=data||[]}
 
 /* ===== Moteur : appels sécurisés (les clés des modèles ne quittent jamais le serveur) ===== */
 async function call(action,extra,fn){if(!sb)throw{code:"offline"};const{data,error}=await sb.functions.invoke(fn||"decision-engine",{body:{action,...extra}});
@@ -454,23 +510,50 @@ function termsHtml(){return`<div class="ai bb"><h4>avant de créer ton jarvis</h
 ${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}<p><button class="p" data-a="terms"${S.busy?" disabled":""}>accepter et continuer</button></p></div>`}
 async function acceptTerms(){if(!($("#tok")||{}).checked||!($("#tok2")||{}).checked){S.err="Coche les deux cases pour accepter.";draw();return}S.busy=true;S.err="";draw();const{error}=await sb.rpc("accept_terms",{p_version:TERMS_V});if(error){S.err=ERR[(error.message||"").includes("terms_outdated")?"terms_outdated":"x"]||"Enregistrement impossible. Réessaie."}S.busy=false;await loadMe();draw()}
 const JST={draft:"brouillon",building:"en construction",ready:"prêt",error:"à revoir"};
+/* Apparence d’un JARVIS : thème (palette), couleur libre, style d’orbe ; enregistrée dans jarvis.appearance */
+const THEMES={emeraude:{n:"Émeraude",c:"#03f989",t:"#7ff7ff"},glacier:{n:"Glacier",c:"#59d8ff",t:"#d2f6ff"},aurore:{n:"Aurore",c:"#b58cff",t:"#ff9de2"},magma:{n:"Magma",c:"#ff6b3d",t:"#ffc14d"},soleil:{n:"Soleil",c:"#ffcb47",t:"#fff3c4"},sakura:{n:"Sakura",c:"#ff7eb6",t:"#ffd3e8"},argent:{n:"Argent",c:"#dfe9e6",t:"#8ff5c8"}};
+const OSTY={nuee:{n:"Nuée",d:"vivante, par défaut",k:1,z:1},poussiere:{n:"Poussière",d:"fine et dense",k:1,z:.55},cristal:{n:"Cristal",d:"peu de points, plus gros",k:3,z:2.1}};
+const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgbHex=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+const jApp=j=>{const a=(j&&j.appearance)||{},th=THEMES[a.theme]?a.theme:"emeraude",T=THEMES[th],own=/^#[0-9a-f]{6}$/i.test(a.color||"");const c=own?a.color:T.c,rgb=hexRgb(c);
+return{theme:th,own,c,t:own?rgbHex(rgb.map(v=>v+(255-v)*.55)):T.t,style:OSTY[a.style]?a.style:"nuee",rgb}};
+const jVars=j=>{const a=jApp(j),[r,g,b]=a.rgb,lum=(.2126*r+.7152*g+.0722*b)/255;return`--g:${a.c};--g2:${rgbHex(a.rgb.map(v=>v*.62))};--on:${lum>.5?"#02140b":"#f4fff9"}`};
+/* Petite orbe de particules (rangée des JARVIS, aperçus) ; seule l’orbe active tourne */
+const MINI=new WeakMap();
+function miniOrb(cv,app,spin,style){const st=OSTY[style||app.style],ctx=cv.getContext("2d"),d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+const n=Math.round(Math.min(1400,W*W*.09)/(st.k>1?2.2:1)*(st.z<1?1.8:1)),P=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.399963;P.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+const [cr,cg,cb]=app.rgb,R=Math.min(W,H)*.42,base=Math.min(1.7,Math.max(.8,W/80))*st.z,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let a0=Math.random()*6;
+const paint=()=>{ctx.clearRect(0,0,W,H);const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,R*1.3);g.addColorStop(0,`rgba(${cr},${cg},${cb},.14)`);g.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+const c=Math.cos(a0),s=Math.sin(a0),ct=Math.cos(.35),stt=Math.sin(.35);for(const p of P){let x=p[0]*c-p[2]*s,z=p[0]*s+p[2]*c;const y=p[1]*ct-z*stt;z=p[1]*stt+z*ct;const dp=(1-z)/2;
+ctx.fillStyle=`rgba(${cr},${cg},${cb},${.15+dp*.85})`;ctx.beginPath();ctx.arc(W/2+x*R,H/2+y*R,base*(.45+dp*.8),0,6.283);ctx.fill()}};
+paint();const old=MINI.get(cv);if(old)cancelAnimationFrame(old);if(spin&&!reduce){let last=performance.now();const f=now=>{if(!cv.isConnected)return;a0+=(now-last)/1000*.35;last=now;paint();MINI.set(cv,requestAnimationFrame(f))};MINI.set(cv,requestAnimationFrame(f))}}
+function mountMinis(){$$("canvas[data-mo]").forEach(c=>{const x=S.mine.find(m=>m.id===c.dataset.mo);if(x)miniOrb(c,jApp(x),x.id===S.sel)});
+const j=S.mine.find(x=>x.id===S.sel);if(!j)return;const a=jApp(j);$$("canvas[data-mp]").forEach(c=>miniOrb(c,a,true));$$("canvas[data-ms]").forEach(c=>miniOrb(c,a,false,c.dataset.ms));ORB.theme(a)}
+function lookV(j){const a=jApp(j);return`<div class="lk2"><div class="lkp"><canvas data-mp="1" aria-hidden="true"></canvas><p>${esc(j.name)}</p></div><div class="lko">
+<h4>thème</h4><div class="lsw">${Object.entries(THEMES).map(([k,t])=>`<button data-a="look" data-k="theme" data-v="${k}" aria-pressed="${!a.own&&a.theme===k}" style="--c:${t.c}"><i></i>${t.n}</button>`).join("")}</div>
+<h4>couleur libre</h4><label class="cc"><input type="color" id="lkc" value="${a.c}" aria-label="Choisir une couleur"><span>${a.own?"ta couleur":"n’importe quelle couleur"}</span></label>${a.own?`<button class="pill" data-a="look" data-k="color" data-v="">revenir au thème</button>`:""}
+<h4>orbe</h4><div class="os">${Object.entries(OSTY).map(([k,o])=>`<button data-a="look" data-k="style" data-v="${k}" aria-pressed="${a.style===k}"><canvas data-ms="${k}" aria-hidden="true"></canvas><b>${o.n}</b><small>${o.d}</small></button>`).join("")}</div>
+<p class="nt">Ton choix s’applique à l’orbe, au fil des conversations et aux boutons de ${esc(j.name)}, sur tous tes appareils.</p>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div></div>`}
+async function saveLook(j,patch){const prev=j.appearance||{},next={...prev,...patch};if(patch.theme)delete next.color;if(patch.color==="")delete next.color;j.appearance=next;S.err="";draw();
+const{error}=await sb.from("jarvis").update({appearance:next}).eq("id",j.id);if(error){j.appearance=prev;S.err="Apparence non enregistrée. Réessaie.";draw()}}
 function dashV(){if(!S.mine.length)return`<h1 style="font-size:clamp(28px,5vw,56px)">Mes JARVIS</h1><p class="mu">Tu n’as pas encore de JARVIS.</p><p><button class="p" data-a="tab" data-i="0">créer mon premier jarvis</button></p>`;
 const j=S.mine.find(x=>x.id===S.sel);
-let h=`<div class="dh"><h1 style="font-size:clamp(28px,5vw,56px);margin:0">Mes JARVIS</h1><button class="p" data-a="tab" data-i="0">nouveau jarvis</button></div><div class="dg">${S.mine.map(x=>`<button class="jc${x.id===S.sel?" on":""}" data-a="open" data-id="${x.id}" aria-pressed="${x.id===S.sel}"><b>${esc(x.name)}</b><span class="mu">${esc((x.mission||"").slice(0,110))}</span><span class="chips"><span class="${x.status==="ready"?"chip":"tag"}">${esc(JST[x.status]||x.status)}</span><span class="tag">${new Date(x.created_at).toLocaleDateString("fr-FR")}</span></span></button>`).join("")}</div>`;
-if(!j)return h+`<p class="mu">Choisis un JARVIS pour discuter avec lui, voir ses tests et gérer ses accès.</p>`;
+let h=`<div class="jo" aria-label="Tes JARVIS">${S.mine.map(x=>{const on=x.id===S.sel,a=jApp(x);return`<button class="${on?"on":""}" data-a="open" data-id="${x.id}" aria-pressed="${on}" title="${esc((x.mission||"").slice(0,140))}" style="${on?`--g:${a.c}`:""}"><canvas data-mo="${x.id}" aria-hidden="true"></canvas><b style="${on?`color:${a.c}`:""}">${esc(x.name)}</b>${x.status!=="ready"?`<small>${esc(JST[x.status]||x.status)}</small>`:""}</button>`}).join("")}<button data-a="tab" data-i="0" aria-label="Créer un nouveau JARVIS"><span class="gh" aria-hidden="true">+</span><b>créer</b></button></div>`;
+if(!j)return h+`<p class="mu" style="text-align:center">Choisis un JARVIS pour discuter avec lui, voir ses tests et gérer ses accès.</p>`;
 const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
-return h+`<div class="dp"><div class="dh"><h2 style="margin:0">${esc(j.name)}</h2><span class="${ready?"chip":"tag"}">${esc(JST[j.status]||j.status)}</span></div>
-<div class="tabs sub">${["discuter","tests","accès","plan","mémoire"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV][S.dtab](j,r,ready,run)}</div>`}
+return h+`<div class="dp" style="${jVars(j)}">
+<div class="tabs sub">${["discuter","tests","accès","plan","mémoire","apparence"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV,lookV][S.dtab](j,r,ready,run)}</div>`}
 /* Barre latérale : conversations du JARVIS, groupées par date, recherche, nouvelle, privée, oublier */
 const CGRP=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),x=new Date(d),k=(a-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5;return k<=0?"aujourd’hui":k<=1?"hier":k<=7?"7 derniers jours":k<=30?"30 derniers jours":"plus ancien"};
 function sideV(j){const L=S.convs[j.id],cur=(S.chat[j.id]||{}).conv,q=(S.cq||"").trim().toLowerCase();let h="",g="";
-if(L)for(const c of L){const ti=(c.title||"").trim()||"Conversation sans titre";const gr=CGRP(c.created_at);if(gr!==g){g=gr;h+=`<p class="sg" data-g="${gr}">${gr}</p>`}
-h+=`<div class="si${c.id===cur?" on":""}" data-t="${esc(ti.toLowerCase())}" data-gr="${gr}"${q&&!ti.toLowerCase().includes(q)?" hidden":""}><button data-a="oconv" data-id="${c.id}" data-j="${j.id}" aria-current="${c.id===cur}" title="${esc(ti)}">${c.private?`<i class="lk" aria-label="privée">🔒</i>`:""}<span>${esc(ti)}</span></button><button class="dl" data-a="dconv" data-id="${c.id}" data-j="${j.id}" aria-label="Oublier la conversation ${esc(ti)}">×</button></div>`}
-return`<div class="cxbk${S.side?" op":""}" data-a="side"></div><aside class="cxs${S.side?" op":""}" aria-label="Conversations"><div class="sh">conversations<button class="sx" data-a="side" aria-label="Fermer">×</button></div>
-<div class="nb"><button data-a="newconv" data-id="${j.id}">+ nouvelle conversation</button><button class="np" data-a="newconv" data-id="${j.id}" data-p="1" aria-label="Nouvelle conversation privée" title="Conversation privée : rien n’est retenu">🔒</button></div>
-${L&&L.length>5?`<input type="search" id="cq" placeholder="Rechercher une conversation" aria-label="Rechercher une conversation" value="${esc(S.cq||"")}">`:""}
-<div class="sl" data-lenis-prevent>${!L?DOTS:L.length?h+`<p class="se" id="cqe" hidden>Aucune conversation trouvée.</p>`:`<p class="se">Tes conversations avec ${esc(j.name)} apparaîtront ici.</p>`}</div>
-<p class="sf">🔒 Une conversation privée n’est jamais retenue dans sa mémoire.</p></aside>`}
+if(L)for(const c of L){const ti=(c.title||"").trim()||"Conversation sans titre";const gr=CGRP(c.created_at),d=new Date(c.created_at);if(gr!==g){g=gr;h+=`<p class="sg" data-g="${gr}">${gr}</p>`}
+const when=gr==="aujourd’hui"||gr==="hier"?d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("fr-FR",{weekday:gr==="7 derniers jours"?"long":undefined,day:"numeric",month:"long"});
+h+=`<div class="si${c.id===cur?" on":""}${c.private?" pv":""}" data-t="${esc(ti.toLowerCase())}" data-gr="${gr}"${q&&!ti.toLowerCase().includes(q)?" hidden":""}><button data-a="oconv" data-id="${c.id}" data-j="${j.id}" aria-current="${c.id===cur}"><b>${c.private?"🔒 ":""}${esc(ti)}</b><small>${esc(when)}</small></button><button class="dl" data-a="dconv" data-id="${c.id}" data-j="${j.id}" aria-label="Oublier la conversation ${esc(ti)}" title="Oublier">×</button></div>`}
+return`<div class="cxbk${S.side?" op":""}" data-a="side"></div><aside class="cxs${S.side?" op":""}" aria-label="Conversations avec ${esc(j.name)}"><div class="sh"><button class="sx" data-a="side" aria-label="Fermer">×</button></div>
+${L&&L.length>5?`<label class="fsr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="cq" placeholder="chercher dans vos conversations" aria-label="Chercher dans vos conversations" value="${esc(S.cq||"")}"></label>`:""}
+<div class="sl" data-lenis-prevent><div class="nw"><button data-a="newconv" data-id="${j.id}"><i aria-hidden="true">+</i>nouvelle conversation</button><button class="np" data-a="newconv" data-id="${j.id}" data-p="1" title="Rien n’est retenu dans sa mémoire">🔒 privée</button></div>
+${!L?DOTS:L.length?h+`<p class="se" id="cqe" hidden>Aucune conversation trouvée.</p>`:`<p class="se">Vos conversations avec ${esc(j.name)} s’afficheront ici.</p>`}
+<p class="sf">🔒 Une conversation privée n’est jamais retenue dans sa mémoire.</p></div></aside>`}
 function cqFilter(){const q=(S.cq||"").trim().toLowerCase();let any=false;const seen={};$$(".cxs .si").forEach(e=>{const ok=!q||e.dataset.t.includes(q);e.hidden=!ok;if(ok){any=true;seen[e.dataset.gr]=1}});$$(".cxs .sg").forEach(e=>e.hidden=!seen[e.dataset.g]);const em=$("#cqe");if(em)em.hidden=any||!q}
 async function loadConvs(id){const{data}=await sb.from("conversations").select("id,title,created_at,private").eq("jarvis_id",id).order("created_at",{ascending:false}).limit(200);S.convs[id]=data||[];return S.convs[id]}
 async function openConv(jid,cid){const L=S.convs[jid]||[],cv=L.find(x=>x.id===cid);S.side=false;S.histOpen=false;S.chat[jid]={conv:cid,priv:!!(cv&&cv.private),msgs:[],loading:true};draw();
@@ -483,7 +566,7 @@ let la=-1,lu=-1;c.msgs.forEach((m,i)=>{if(m.r==="u")lu=i;else la=i});
 const lastA=la>=0?c.msgs[la]:null,ansT=S.chatBusy?"":lastA?lastA.t:((r&&r.welcome_message)||""),ansK=lastA?la:(r&&r.welcome_message?"w":null);
 const saidT=VO.listening?(VO.heard||VO.partial?`${VO.heard} ${VO.partial}`.trim():"Je t’écoute…"):(lu>=0&&(S.chatBusy||lu>la||lu===la-1)?`« ${c.msgs[lu].t} »`:"");
 const kb=S.kb||VO.mode==="none",hint=VO.mode==="none"?(VO.refused?"Micro refusé : écris ci-dessous.":"La dictée n’est pas disponible ici : écris ci-dessous."):VO.listening?"Parle, puis touche à nouveau pour envoyer.":"Touche l’orbe ou le micro, puis parle.";
-return`<div class="cxw">${sideV(j)}<div class="cx"><div class="cxh"><button class="pill mo" data-a="side" aria-expanded="${!!S.side}">☰ conversations${S.convs[j.id]&&S.convs[j.id].length?` (${S.convs[j.id].length})`:""}</button>${c.msgs.length||c.priv?`<button class="pill mo" data-a="newconv" data-id="${j.id}">+ nouvelle</button>`:""}${c.priv?`<span class="lock">🔒 conversation privée : rien n’est retenu</span>`:""}</div>
+return`<div class="cxw">${sideV(j)}<div class="cx"><div class="cxh"><button class="pill mo" data-a="side" aria-expanded="${!!S.side}">☰ fil des conversations${S.convs[j.id]&&S.convs[j.id].length?` (${S.convs[j.id].length})`:""}</button>${c.msgs.length||c.priv?`<button class="pill mo" data-a="newconv" data-id="${j.id}">+ nouvelle</button>`:""}${c.priv?`<span class="lock">🔒 conversation privée : rien n’est retenu</span>`:""}</div>
 <div class="orbw"><div class="orbf" id="orbslot" role="button" tabindex="0" data-a="talk" aria-label="${VO.listening?"Envoyer":"Parler à "+nm}"></div>
 <div class="orbs${S.chatBusy?" think":""}" id="orbst" role="status"><i></i><span>${esc(orbLabel())}</span></div>
 <p class="orbsaid" id="orbsaid">${esc(saidT)}</p>
@@ -539,6 +622,7 @@ $("#v").dataset.land="";
 cancelAnimationFrame(raf);if(io)io.disconnect();
 $("#v").innerHTML=appV();
 const i=$("#in");if(i){i.value=at;i.oninput=()=>{i.style.height="auto";i.style.height=i.scrollHeight+"px"};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}}
+mountMinis();const lkc=$("#lkc");if(lkc){const j=S.mine.find(x=>x.id===S.sel);lkc.oninput=()=>{if(!j)return;const t={...j,appearance:{...(j.appearance||{}),color:lkc.value}};$(".dp").setAttribute("style",jVars(t));$$("canvas[data-mp]").forEach(c=>miniOrb(c,jApp(t),true))};lkc.onchange=()=>j&&saveLook(j,{color:lkc.value})}
 const cq=$("#cq");if(cq){cq.oninput=()=>{S.cq=cq.value;cqFilter()};cqFilter()}
 const os=$("#orbslot");if(os){ORB.mount(os);os.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}}}
 const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px"};ci.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();say()}}}
@@ -561,6 +645,7 @@ else if(a==="open"){S.dtab=0;openJ(b.dataset.id)}
 else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel)}
 else if(a==="newconv"){S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";S.side=false;S.histOpen=false;draw()}
 else if(a==="side"){S.side=!S.side;draw()}
+else if(a==="look"){const j=S.mine.find(x=>x.id===S.sel);if(j)saveLook(j,{[b.dataset.k]:b.dataset.v})}
 else if(a==="oconv"){if((S.chat[b.dataset.j]||{}).conv===b.dataset.id&&!S.side)return;S.err="";openConv(b.dataset.j,b.dataset.id)}
 else if(a==="dconv"){const jid=b.dataset.j,cid=b.dataset.id;if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const{error}=await sb.from("conversations").delete().eq("id",cid);if(error){S.err="Impossible d’oublier cette conversation.";draw();return}S.convs[jid]=(S.convs[jid]||[]).filter(x=>x.id!==cid);if(S.mem[jid])S.mem[jid].convs=(S.mem[jid].convs||[]).filter(x=>x.id!==cid);if((S.chat[jid]||{}).conv===cid)S.chat[jid]={msgs:[]};draw()}}
 else if(a==="mrem"){const t=(($("#mr")||{}).value||"").trim();if(t.length<3){S.err="Écris au moins quelques mots.";draw()}else memDo(b.dataset.id,eng("memory_remember",{jarvis_id:b.dataset.id,statement:t,secret:!!($("#mrs")||{}).checked}),"C’est retenu.")}
@@ -625,8 +710,8 @@ try{S.mute=localStorage.getItem("sz_mute")==="1"}catch(e){}
 const orbKey=()=>VO.listening?"listen":S.chatBusy?"think":VO.speaking?"speak":"idle";
 const orbLabel=()=>({idle:"en veille",listen:"à l’écoute",think:"réfléchit",speak:"parle"})[orbKey()];
 const ORB=(()=>{const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const N=innerWidth<600?1000:1600,P=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,ph:Math.random()*6.283,s:.6+Math.random()*.9})}
-let W=0,H=0,energy=0,target=0,spin=0,swirl=0,mix=0,last=0,t0=performance.now(),run=false;
+const N=innerWidth<600?1000:1600,P=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({i,x:Math.cos(a)*r,y,z:Math.sin(a)*r,ph:Math.random()*6.283,s:.6+Math.random()*.9})}
+let W=0,H=0,energy=0,target=0,spin=0,swirl=0,mix=0,last=0,t0=performance.now(),run=false,OC=[3,249,137],OT=[127,247,255],OK=1,OZ=1;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};new ResizeObserver(size).observe(cv);
 function frame(now){if(!cv.isConnected){run=false;return}const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000,st=orbKey();
 let lv=0;if(VO.an&&st==="listen"){VO.an.getByteTimeDomainData(VO.buf);let m=0;for(const v of VO.buf)m=Math.max(m,Math.abs(v-128));lv=m/128}
@@ -635,14 +720,14 @@ if(st==="listen")target=Math.max(target,.12+.06*Math.sin(t*3),lv*1.6);
 energy+=(target-energy)*Math.min(1,dt*9);target*=Math.pow(.25,dt);
 spin+=dt*(st==="think"?1.6:st==="idle"?.18:.4)*(reduce?.3:1);swirl+=((st==="think"?1:0)-swirl)*Math.min(1,dt*3);mix+=((st==="think"?1:0)-mix)*Math.min(1,dt*2);
 const R=Math.min(W,H)*.33*(1+(st==="idle"?.03*Math.sin(t*1.3):0)+energy*.12);ctx.clearRect(0,0,W,H);
-const g=ctx.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,Math.min(R*1.7,W/2));g.addColorStop(0,`rgba(3,249,137,${.10+energy*.12})`);g.addColorStop(1,"rgba(3,249,137,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-ctx.globalCompositeOperation="lighter";const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(.35),stt=Math.sin(.35),cr=Math.round(3+mix*124),cg=Math.round(249-mix*2),cb=Math.round(137+mix*118);
-for(const p of P){const w=1+energy*.22*Math.sin(p.ph+t*6+p.y*5)+.025*Math.sin(p.ph+t*1.7);let x=p.x*w,y=p.y*w,z=p.z*w;
+const g=ctx.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,Math.min(R*1.7,W/2));g.addColorStop(0,`rgba(${OC},${.10+energy*.12})`);g.addColorStop(1,`rgba(${OC},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.globalCompositeOperation="lighter";const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(.35),stt=Math.sin(.35),cr=Math.round(OC[0]+mix*(OT[0]-OC[0])),cg=Math.round(OC[1]+mix*(OT[1]-OC[1])),cb=Math.round(OC[2]+mix*(OT[2]-OC[2]));
+for(const p of P){if(OK>1&&p.i%OK)continue;const w=1+energy*.22*Math.sin(p.ph+t*6+p.y*5)+.025*Math.sin(p.ph+t*1.7);let x=p.x*w,y=p.y*w,z=p.z*w;
 if(swirl>.01){const a=swirl*1.4*p.y*Math.sin(t*.9),c=Math.cos(a),s=Math.sin(a),nx=x*c-z*s;z=x*s+z*c;x=nx;y*=1-swirl*.18}
 let X=x*cs-z*sn,Z=x*sn+z*cs;const Y=y*ct-Z*stt;Z=y*stt+Z*ct;const k=2.6/(2.6+Z),dp=(1-Z)/2;
-ctx.fillStyle=`rgba(${cr},${cg},${cb},${.18+dp*.75})`;ctx.beginPath();ctx.arc(W/2+X*R*k,H/2+Y*R*k,(.6+dp*1.3)*p.s*(1+energy*.5),0,6.283);ctx.fill()}
+ctx.fillStyle=`rgba(${cr},${cg},${cb},${.18+dp*.75})`;ctx.beginPath();ctx.arc(W/2+X*R*k,H/2+Y*R*k,(.6+dp*1.3)*p.s*OZ*(1+energy*.5),0,6.283);ctx.fill()}
 ctx.globalCompositeOperation="source-over";requestAnimationFrame(frame)}
-return{mount(slot){if(cv.parentNode!==slot)slot.appendChild(cv);size();if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}},pulse(v){target=Math.min(1.4,target+v)}}})();
+return{mount(slot){if(cv.parentNode!==slot)slot.appendChild(cv);size();if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}},pulse(v){target=Math.min(1.4,target+v)},theme(a){OC=a.rgb;OT=hexRgb(a.t);const st=OSTY[a.style]||OSTY.nuee;OK=st.k;OZ=st.z}}})();
 function orbSync(){const s=$("#orbst");if(s){s.querySelector("span").textContent=orbLabel();s.classList.toggle("think",orbKey()==="think")}}
 const langOf=t=>/[àâçéèêëîïôûùüÿœ]|\b(je|tu|le|la|les|est|pour|une?)\b/i.test(t)?"fr":"en";
 async function orbSpeak(t,force){t=String(t||"").trim();if(!t||(S.mute&&!force))return;orbHush();VO.speaking=true;orbSync();
