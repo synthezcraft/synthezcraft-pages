@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<title>Maquette : visage de particules — SYNTHEZCRAFT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Syne:wght@500..800&family=Manrope:wght@400..700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020403;--s1:#08100b;--ln:#143022;--g:#03f989;--tx:#e8efe6;--mu:#84948a;--k:"Martian Mono",ui-monospace,Menlo,monospace;--m:"Manrope",system-ui,sans-serif;--d:"Syne","Manrope",sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#06130c 0%,var(--bg) 62%);color:var(--tx);font:400 15px/1.6 var(--m);display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:20px 26px;gap:16px;flex-wrap:wrap}
+header a{color:var(--g);text-decoration:none;font:500 13px var(--k)}
+header p{margin:0;color:var(--mu);font-size:13px;max-width:56ch}
+.stage{position:relative;flex:1;min-height:440px;display:grid;place-items:center}
+#c{width:min(86vw,560px);height:min(86vw,560px);display:block;cursor:pointer}
+#name{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:700 15px var(--d);letter-spacing:.24em;color:var(--g);opacity:.85}
+#st{font:500 12px var(--k);color:var(--mu);letter-spacing:.06em;display:flex;align-items:center;gap:8px;justify-content:center;margin-top:-10px}
+#st i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+#said{min-height:3.2em;max-width:600px;margin:10px auto 0;text-align:center;color:var(--tx);font:400 17px/1.55 var(--m);padding:0 20px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:20px 20px 34px}
+nav button{min-height:40px;padding:0 16px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:500 13px var(--m);border-radius:999px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--g);color:var(--g)}
+nav button.p{background:var(--g);border-color:var(--g);color:#02140b;font-weight:700}
+nav button:focus-visible,#c:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+</style></head>
+<body>
+<header><a href="./">← SYNTHEZCRAFT</a><p>Maquette : l'orbe du JARVIS se transforme en visage quand il t'écoute ou te parle, puis redevient une orbe au repos. Clique sur l'orbe ou sur les boutons.</p></header>
+<div class="stage"><div><div style="position:relative"><div id="name">ATLAS</div><canvas id="c" tabindex="0" aria-label="Orbe du JARVIS, cliquer pour l'entendre parler"></canvas></div>
+<div id="st"><i></i><span>en veille</span></div><div id="said" aria-live="polite"></div></div></div>
+<nav>
+<button data-s="idle" aria-pressed="true">veille</button>
+<button data-s="listen" aria-pressed="false">écoute</button>
+<button data-s="think" aria-pressed="false">réflexion</button>
+<button data-s="speak" aria-pressed="false">parole</button>
+<button class="p" id="talk">fais-le parler</button>
+</nav>
+<script>
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const C=[3,249,137],T=[127,247,255];
+const LABEL={idle:"en veille",listen:"je t'écoute",think:"je réfléchis",speak:"je parle"};
+let W=0,H=0;const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};new ResizeObserver(size).observe(cv);size();
+
+// Sphère de particules (comme l'orbe du site)
+const N=innerWidth<600?1100:1700,P=[];
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,ph:Math.random()*6.283,s:.6+Math.random()*.9,f:null,d:Math.random()})}
+
+// Traits du visage : chaque particule choisie reçoit une place sur un œil ou sur une lèvre.
+// Coordonnées en unités du rayon, vues de face (x vers la droite, y vers le bas).
+const feats=[];
+const take=(n,fn)=>{for(let k=0;k<n;k++)feats.push(fn(k/n,k))};
+// Yeux : deux capsules lumineuses pleines (une présence, pas un visage humain)
+for(const side of[-1,1])take(95,(u,k)=>({kind:"eye",side,a:k*2.399963,rr:Math.sqrt((k+.5)/95)}));
+// Bouche : une onde sonore, qui vibre avec la voix
+take(120,(u)=>({kind:"mouth",u:u*2-1}));
+// On confie chaque trait à la particule la plus proche sur l'avant de la sphère (le passage paraît naturel).
+{const used=new Set(),front=P.map((p,i)=>i).filter(i=>P[i].z<-.15);
+ for(const f of feats){const gx=f.kind==="eye"?f.side*.3:f.u*.26,gy=f.kind==="eye"?-.14:.3;let best=-1,bd=1e9;
+  for(const i of front){if(used.has(i))continue;const p=P[i],dd=(p.x-gx)**2+(p.y-gy)**2;if(dd<bd){bd=dd;best=i}}
+  if(best<0)break;used.add(best);P[best].f=f}}
+
+// État et animation
+let state="idle",face=0,energy=0,target=0,spin=0,swirl=0,mix=0,blink=1,nextBlink=2,look=[0,0],lookT=[0,0],mouse=null,last=performance.now(),t0=last,speakEnv=0;
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]});
+cv.addEventListener("pointerleave",()=>mouse=null);
+
+function featPos(f,t){
+  if(f.kind==="eye"){
+    const ex=f.side*.3+look[0]*.06,ey=-.14+look[1]*.05;
+    const open=Math.max(.05,blink)*(state==="listen"?1.1:1)*(state==="think"?.75:1);
+    const rx=.07,ry=.12*open,rr=f.rr;
+    // capsule : ellipse étirée, bords pleins
+    return[ex+Math.cos(f.a)*rx*rr,ey+Math.sin(f.a)*ry*rr];
+  }
+  const u=f.u,taper=Math.cos(u*Math.PI/2);
+  const smile=state==="speak"?.012:.035; // léger sourire : les bords plus hauts que le centre
+  const amp=state==="speak"?.02+energy*.075:state==="listen"?.008:.003;
+  const wave=Math.sin(u*9+t*13)*.6+Math.sin(u*17-t*21)*.4;
+  return[u*.26,.3-smile*u*u+wave*amp*taper];
+}
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000;
+  // Enveloppe de voix simulée (sur le site : le vrai volume du son joué)
+  if(state==="speak"){const syl=Math.abs(Math.sin(t*9.5+Math.sin(t*2.3)*2))*(.55+.45*Math.abs(Math.sin(t*1.7)));speakEnv=Math.max(speakEnv*.8,syl);target=Math.max(target,.25+.75*speakEnv)}
+  if(state==="listen")target=Math.max(target,.12+.06*Math.sin(t*3));
+  energy+=(target-energy)*Math.min(1,dt*12);target*=Math.pow(.2,dt);
+  const want=state==="listen"||state==="speak"||state==="think"?1:0;
+  face+=(want-face)*Math.min(1,dt*(want?2.2:1.6));
+  spin+=dt*(state==="think"?1.2:state==="idle"?.18:.06)*(reduce?.3:1)*(1-face*.9);
+  swirl+=((state==="think"?1:0)-swirl)*Math.min(1,dt*3);mix+=((state==="think"?1:0)-mix)*Math.min(1,dt*2);
+  // clignement
+  nextBlink-=dt;if(nextBlink<0){blink=Math.max(0,blink-dt*14);if(blink===0)nextBlink=2.5+Math.random()*3.5}else blink=Math.min(1,blink+dt*9);
+  // regard : la souris, sinon de petits mouvements ; en réflexion, il regarde en haut
+  if(state==="think")lookT=[.5*Math.sin(t*.7),-.9];
+  else if(mouse)lookT=[Math.max(-1,Math.min(1,mouse[0]*2.4)),Math.max(-1,Math.min(1,mouse[1]*2.4))];
+  else if(Math.random()<dt*.6)lookT=[(Math.random()-.5)*1.2,(Math.random()-.5)*.6];
+  look[0]+=(lookT[0]-look[0])*Math.min(1,dt*6);look[1]+=(lookT[1]-look[1])*Math.min(1,dt*6);
+
+  const R=Math.min(W,H)*.36*(1+(state==="idle"?.03*Math.sin(t*1.3):0)+energy*.05);
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,Math.min(R*1.7,W/2));g.addColorStop(0,`rgba(${C},${.09+energy*.1})`);g.addColorStop(1,`rgba(${C},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation="lighter";
+  const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(.35*(1-face)),stt=Math.sin(.35*(1-face));
+  const cr=Math.round(C[0]+mix*(T[0]-C[0])),cg=Math.round(C[1]+mix*(T[1]-C[1])),cb=Math.round(C[2]+mix*(T[2]-C[2]));
+  for(const p of P){
+    const w=1+energy*.12*Math.sin(p.ph+t*6+p.y*5)*(p.f?0:1)+.025*Math.sin(p.ph+t*1.7);
+    let x=p.x*w,y=p.y*w,z=p.z*w;
+    if(swirl>.01&&!p.f){const a=swirl*1.4*p.y*Math.sin(t*.9),c=Math.cos(a),s=Math.sin(a),nx=x*c-z*s;z=x*s+z*c;x=nx}
+    let X=x*cs-z*sn,Z=x*sn+z*cs;const Y0=y*ct-Z*stt;Z=y*stt+Z*ct;let Y=Y0;
+    const k=2.6/(2.6+Z);let sx=W/2+X*R*k,sy=H/2+Y*R*k,dp=(1-Z)/2,al=.16+dp*.7,rad=(.6+dp*1.3)*p.s;
+    if(p.f){
+      // passage progressif, chaque particule à son rythme
+      const fl=Math.max(0,Math.min(1,face*1.35-p.d*.35)),e=fl*fl*(3-2*fl);
+      if(e>0){const [fx,fy]=featPos(p.f,t);sx+=(W/2+fx*R-sx)*e;sy+=(H/2+fy*R-sy)*e;al+=(.95-al)*e;rad+=(1.55*p.s-rad)*e}
+    }else if(face>0){al*=1-face*.6} // le reste de l'orbe s'efface un peu derrière le visage
+    ctx.fillStyle=`rgba(${cr},${cg},${cb},${al})`;ctx.beginPath();ctx.arc(sx,sy,rad*(1+energy*.25),0,6.283);ctx.fill();
+  }
+  ctx.globalCompositeOperation="source-over";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const btns=[...document.querySelectorAll("nav [data-s]")],said=document.getElementById("said"),stl=document.querySelector("#st span");
+function setState(s){state=s;btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));stl.textContent=LABEL[s]}
+btns.forEach(b=>b.onclick=()=>{speechSynthesis&&speechSynthesis.cancel();clearTimeout(timer);setState(b.dataset.s);said.textContent=""});
+const LINE="Bonjour, je suis Atlas. J'ai regardé ta journée : ta matinée est libre, c'est le bon moment pour avancer sur ton projet. On s'y met ?";
+let timer=0;
+function talkDemo(){speechSynthesis&&speechSynthesis.cancel();clearTimeout(timer);setState("listen");said.textContent="";
+  timer=setTimeout(()=>{setState("think");timer=setTimeout(()=>{setState("speak");said.textContent=LINE;
+    const end=()=>{if(state==="speak"){setState("idle")}};
+    if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(LINE);u.lang="fr-FR";const fr=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(fr)u.voice=fr;u.onend=u.onerror=end;speechSynthesis.speak(u);timer=setTimeout(end,14000)}
+    else timer=setTimeout(end,7000)},1300)},1500)}
+document.getElementById("talk").onclick=talkDemo;cv.onclick=talkDemo;cv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talkDemo()}};
+</script>
+</body></html>
