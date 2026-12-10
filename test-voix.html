@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<title>Test des voix — SYNTHEZCRAFT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Oxanium:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020403;--s1:#08100b;--ln:#143022;--g:#03f989;--tx:#e8efe6;--mu:#84948a;--er:#ff8a7a;--m:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;--d:"Oxanium","Martian Mono",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 14px/1.7 var(--m)}
+main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 var(--d);margin:0 0 14px}
+p{color:var(--mu);margin:0 0 14px;max-width:68ch}
+a{color:var(--g)}
+textarea{width:100%;min-height:110px;padding:14px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 15px/1.6 var(--m);resize:vertical}
+textarea:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.vs{display:grid;gap:10px;margin:22px 0}
+.v{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 16px;border:1px solid var(--ln);background:var(--s1)}
+.v b{font:700 17px var(--d);letter-spacing:.02em}
+.v small{display:block;color:var(--mu);font-size:12px}
+.v .st{grid-column:1/-1;font-size:12px;color:var(--mu);min-height:1em}
+.v .st.er{color:var(--er)}
+.bar{grid-column:1/-1;height:3px;background:var(--ln)}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+button{min-height:42px;padding:0 18px;border:1px solid var(--g);background:transparent;color:var(--g);font:600 13px var(--m);cursor:pointer}
+button.p{background:var(--g);color:#02140b}
+button:disabled{opacity:.45;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select{min-height:42px;max-width:100%;padding:0 10px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 13px var(--m)}
+h2{font:700 20px var(--d);margin:34px 0 8px}
+.note{font-size:12px}
+</style></head>
+<body><main>
+<a href="./">← SYNTHEZCRAFT</a>
+<h1>Test des voix</h1>
+<p>Tape une phrase, puis écoute-la avec chaque voix. Les voix Piper tournent entièrement dans ton navigateur : le texte ne part sur aucun serveur. Chaque voix se télécharge une seule fois (28 à 76 Mo), puis elle est gardée sur ton appareil et marche même sans internet.</p>
+<textarea id="t" aria-label="Phrase à faire lire">Bonjour, je suis ton JARVIS. J'ai regardé ton agenda : ta matinée est libre, c'est le bon moment pour avancer sur ton projet. On s'y met ?</textarea>
+
+<h2>Voix Piper (gratuites, open source)</h2>
+<p class="note">La première écoute d'une voix prend du temps : téléchargement, puis préparation. Les suivantes sont beaucoup plus rapides. Ordinateur conseillé pour le test.</p>
+<div class="vs" id="vs"></div>
+
+<h2>Voix du navigateur (pour comparer)</h2>
+<p class="note">Ce sont les voix déjà installées sur ton appareil. Elles changent d'un appareil à l'autre.</p>
+<div class="row"><select id="bv" aria-label="Voix du navigateur"></select><button id="bb">écouter</button></div>
+<p class="note" id="bs"></p>
+</main>
+<script type="importmap">{"imports":{"onnxruntime-web/wasm":"./vendor/ort/ort.wasm.min.js"}}</script>
+<script type="module">
+const VOICES=[
+ ["fr_FR-siwis-medium","Siwis","voix féminine, qualité moyenne",63],
+ ["fr_FR-siwis-low","Siwis légère","même voix, plus légère et plus rapide",28],
+ ["fr_FR-tom-medium","Tom","voix masculine, qualité moyenne",63],
+ ["fr_FR-upmc-medium","UPMC","qualité moyenne",76],
+ ["fr_FR-mls-medium","MLS","qualité moyenne",76],
+ ["fr_FR-gilles-low","Gilles","voix masculine, légère",63],
+ ["fr_FR-mls_1840-low","MLS 1840","légère",63],
+];
+const $=s=>document.querySelector(s);
+$("#vs").innerHTML=VOICES.map(([id,n,d,mb])=>`<div class="v" data-id="${id}"><div><b>${n}</b><small>${d} · ${mb} Mo au premier essai</small></div><button class="p">écouter</button><div class="bar"><i></i></div><div class="st" role="status"></div></div>`).join("");
+let lib=null,busy=false,audio=null;
+const load=async()=>lib??=await import("./vendor/piper/piper-tts-web.js");
+document.querySelectorAll(".v button").forEach(b=>b.onclick=async()=>{
+  if(busy)return;const box=b.closest(".v"),id=box.dataset.id,st=box.querySelector(".st"),bar=box.querySelector(".bar i");
+  const text=$("#t").value.trim();if(!text){st.textContent="Écris d'abord une phrase.";return}
+  busy=true;document.querySelectorAll(".v button").forEach(x=>x.disabled=true);st.className="st";st.textContent="Chargement du moteur…";
+  try{
+    const tts=await load();const t0=performance.now();
+    const stored=await tts.stored().catch(()=>[]);
+    st.textContent=stored.includes(id)?"Préparation de la voix…":"Téléchargement de la voix…";
+    const wav=await tts.predict({text,voiceId:id},p=>{if(p&&p.total){bar.style.width=Math.round(p.loaded*100/p.total)+"%";if(p.loaded>=p.total)st.textContent="Préparation de la voix…"}});
+    bar.style.width="100%";const s=((performance.now()-t0)/1000).toFixed(1);
+    if(audio)audio.pause();audio=new Audio(URL.createObjectURL(wav));await audio.play();
+    st.textContent=`Prêt en ${s} s${stored.includes(id)?"":" (téléchargement compris)"}.`;
+  }catch(e){console.error(e);st.className="st er";st.textContent="Cette voix n'a pas pu être lue : "+(e&&e.message?e.message:e)+". Essaie sur un ordinateur avec Chrome ou Edge."}
+  busy=false;document.querySelectorAll(".v button").forEach(x=>x.disabled=false);
+});
+const fill=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));$("#bv").innerHTML=vs.length?vs.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join(""):"<option>aucune voix française trouvée</option>";$("#bv").dataset.n=vs.length};
+if("speechSynthesis" in window){fill();speechSynthesis.onvoiceschanged=fill}else $("#bs").textContent="Ton navigateur n'a pas de voix intégrée.";
+$("#bb").onclick=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)),u=new SpeechSynthesisUtterance($("#t").value);if(vs.length)u.voice=vs[+$("#bv").value]||vs[0];u.lang="fr-FR";speechSynthesis.cancel();speechSynthesis.speak(u)};
+</script>
+</body></html>
