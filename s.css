@@ -1,5 +1,5 @@
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}.lenis.lenis-smooth iframe{pointer-events:none}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#020403;--s1:#08100b;--s2:#0c1a12;--ln:#143022;--g:#03f989;--g2:#0a9d5c;--tx:#e8efe6;--mu:#84948a;--er:#ff8a7a;--am:#ffc14d;--e:cubic-bezier(.22,1,.36,1);--m:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--d:"Oxanium","Martian Mono",ui-sans-serif,system-ui,sans-serif}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#020403;--s1:#08100b;--s2:#0c1a12;--ln:#143022;--g:#03f989;--g2:#0a9d5c;--tx:#e8efe6;--mu:#84948a;--er:#ff8a7a;--am:#ffc14d;--e:cubic-bezier(.22,1,.36,1);--m:"Manrope",ui-sans-serif,system-ui,sans-serif;--k:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--d:"Syne","Manrope",ui-sans-serif,system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 14px/1.7 var(--m);font-stretch:100%;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:150;background:var(--bg)}
@@ -56,7 +56,7 @@ section{padding:110px 0;border-top:1px solid var(--ln);position:relative}
 .sheet{border:1px solid var(--ln);background:rgba(10,16,12,.9);padding:22px;min-height:440px}
 #psvg{width:100%;height:auto;display:block}
 #psvg rect{fill:#08100b;stroke:var(--ln);stroke-width:1}#psvg rect.k{stroke:var(--g)}
-#psvg text{fill:var(--tx);font:10px var(--m);text-anchor:middle;stroke:none}#psvg .cap{fill:var(--mu);font-size:9px}
+#psvg text{fill:var(--tx);font:10px var(--k);text-anchor:middle;stroke:none}#psvg .cap{fill:var(--mu);font-size:9px}
 .dl{stroke:var(--g2);stroke-width:1;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s var(--e) forwards;animation-delay:calc(var(--c)*.22s)}
 @keyframes dr{to{stroke-dashoffset:0}}
 .dd{display:grid;grid-template-columns:120px 1fr;gap:6px 16px;margin:18px 0 0;font-size:13px}.dd dt{color:var(--mu)}.dd dd{margin:0}
