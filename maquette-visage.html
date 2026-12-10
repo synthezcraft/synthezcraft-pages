@@ -47,7 +47,7 @@ const sm=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t
 // Repères de chaque visage (en fraction de l'image) : bouche, menton, largeur du visage
 const FACES={
   homme:{slit:.5,x0:.435,x1:.578,lip:.534,chin:.635,fl:.36,fr:.66,cy:.45},
-  femme:{slit:.51,x0:.447,x1:.574,lip:.538,chin:.615,fl:.37,fr:.65,cy:.45},
+  femme:{slit:.568,x0:.435,x1:.566,lip:.6,chin:.658,fl:.343,fr:.67,cy:.5},
 };
 function decode(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const n=u.length/5,dv=new DataView(u.buffer),X=new Float32Array(n),Y=new Float32Array(n),B=new Float32Array(n);
   for(let i=0;i<n;i++){X[i]=dv.getUint16(i*2,true)/65535;Y[i]=dv.getUint16(n*2+i*2,true)/65535;B[i]=u[n*4+i]/255}return{n,X,Y,B}}
@@ -60,7 +60,7 @@ function setFace(name){who=name;const D=DATA[name],F=FACES[name],order=[...Array
   // les particules du haut de l'orbe vont vers le haut du visage
   const byY=[...Array(N).keys()].sort((a,b)=>P[a].oy-P[b].oy);
   for(let k=0;k<N;k++){const p=P[byY[k]],j=order[k],x=D.X[j],y=D.Y[j];p.fx=x;p.fy=y;p.fb=D.B[j];
-    const half=(F.fr-F.fl)/2,cx=(F.fl+F.fr)/2,wx=1-sm(.55,1,Math.abs(x-cx)/half);
+    const half=(F.fr-F.fl)/2,cx=(F.fl+F.fr)/2,wx=1-sm(.25,.8,Math.abs(x-cx)/half);
     const wy=y>F.slit+.004?(y<F.chin?1:1-sm(F.chin,F.chin+.05,y)):0;p.jaw=wx*wy;
     p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;
     const dd=Math.hypot((x-cx)/.33,(y-F.cy)/.45);p.depth=Math.max(0,1-dd)}
