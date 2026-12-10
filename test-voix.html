@@ -32,6 +32,7 @@ h2{font:700 20px var(--d);margin:34px 0 8px}
 <body><main>
 <a href="./">← SYNTHEZCRAFT</a>
 <h1>Test des voix</h1>
+<p class="note" id="ver">Version 3 de la page (voix rechargée à chaque changement).</p>
 <p>Tape une phrase, puis écoute-la avec chaque voix. Les voix Piper tournent entièrement dans ton navigateur : le texte ne part sur aucun serveur. Chaque voix se télécharge une seule fois (28 à 76 Mo), puis elle est gardée sur ton appareil et marche même sans internet.</p>
 <textarea id="t" aria-label="Phrase à faire lire">Bonjour, je suis ton JARVIS. J'ai regardé ton agenda : ta matinée est libre, c'est le bon moment pour avancer sur ton projet. On s'y met ?</textarea>
 
@@ -72,7 +73,7 @@ document.querySelectorAll(".v button").forEach(b=>b.onclick=async()=>{
     const wav=await tts.predict({text,voiceId:id},p=>{if(p&&p.total){bar.style.width=Math.round(p.loaded*100/p.total)+"%";if(p.loaded>=p.total)st.textContent="Préparation de la voix…"}});
     bar.style.width="100%";const s=((performance.now()-t0)/1000).toFixed(1);
     if(audio)audio.pause();audio=new Audio(URL.createObjectURL(wav));await audio.play();
-    st.textContent=`Prêt en ${s} s${stored.includes(id)?"":" (téléchargement compris)"}.`;
+    const used=tts.TtsSession&&tts.TtsSession._instance?tts.TtsSession._instance.voiceId:"?";st.textContent=`Prêt en ${s} s${stored.includes(id)?"":" (téléchargement compris)"}. Voix utilisée : ${used}.`;
   }catch(e){console.error(e);lastId=null;st.className="st er";st.textContent="Cette voix n'a pas pu être lue : "+(e&&e.message?e.message:e)+". Essaie sur un ordinateur avec Chrome ou Edge."}
   busy=false;document.querySelectorAll(".v button").forEach(x=>x.disabled=false);
 });
