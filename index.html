@@ -79,6 +79,39 @@
 .orbhint{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mu)}
 .cx .cxq{justify-content:center;margin-top:12px}
 .orbh{border-top:1px solid var(--ln);margin-top:18px}
+/* Barre latérale des conversations (historique) */
+.cxw{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
+.cxs{position:sticky;top:72px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 96px);padding:14px;border:1px solid var(--ln);border-radius:18px;background:rgba(8,16,11,.82);backdrop-filter:blur(8px);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.cxs .sh{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.cxs .sx{display:none;min-height:0;padding:4px 10px;border:0;background:transparent;color:var(--tx);font-size:20px}
+.cxs .nb{display:grid;grid-template-columns:1fr auto;gap:6px}
+.cxs .nb button{min-height:0;border-radius:12px;padding:10px 12px;font:600 13px system-ui,sans-serif;border:1px solid var(--g2);background:rgba(3,249,137,.08);color:var(--tx);text-align:left}
+.cxs .nb button:hover{background:rgba(3,249,137,.16)}
+.cxs .nb .np{border-color:rgba(255,193,77,.4);background:transparent;color:var(--am);text-align:center}
+.cxs input[type=search]{width:100%;min-height:0;padding:9px 12px;border-radius:12px;border:1px solid var(--ln);background:#050b07;color:var(--tx);font:400 13px system-ui,sans-serif}
+.cxs input[type=search]:focus{outline:none;border-color:var(--g2)}
+.cxs .sl{overflow:auto;margin:0 -6px;padding:0 6px;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
+.cxs .sg{margin:10px 0 4px 8px;font:600 10px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.cxs .si{position:relative;display:flex;align-items:center;border-radius:10px}
+.cxs .si>button:first-child{flex:1;min-width:0;min-height:0;display:flex;gap:8px;align-items:center;padding:9px 30px 9px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx);font:400 13.5px system-ui,sans-serif;text-align:left}
+.cxs .si>button:first-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxs .si:hover>button:first-child{background:#0d1912}
+.cxs .si.on>button:first-child{background:#10261a;box-shadow:inset 2px 0 0 var(--g)}
+.cxs .si .lk{flex:none;font-size:11px}
+.cxs .si .dl{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;min-height:0;width:26px;height:26px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mu);font-size:15px;opacity:0;transition:opacity .15s}
+.cxs .si:hover .dl,.cxs .si .dl:focus-visible,.cxs .si.on .dl{opacity:1}
+.cxs .si .dl:hover{color:var(--er);background:rgba(255,138,122,.1)}
+.cxs .se{margin:12px 8px;font-size:13px;color:var(--mu)}
+.cxs .sf{margin:4px 2px 0;font-size:11px;line-height:1.45;color:var(--mu)}
+.cxh .mo{display:none}
+.cxbk{display:none}
+#v:has(.cxs.op){z-index:1001}
+.cxs button{margin:0}
+@media(hover:none){.cxs .si .dl{opacity:1}}
+@media(max-width:900px){.cxw{display:block}.cxh .mo{display:inline-flex}
+.cxs{position:fixed;z-index:1001;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;border-radius:0 18px 18px 0;background:#06100a;transform:translateX(-105%);transition:transform .28s var(--e);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.cxs.op{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}.cxs .sx{display:block}
+.cxbk.op{display:block;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55)}}
 @media(prefers-reduced-motion:reduce){.orbmic.on{animation:none}}
 /* Étape 4 : actions exécutables, services connectés, journal */
 .actargs{margin:8px 0 0;white-space:pre-wrap;font:12px/1.5 var(--m);color:#e5dcc8;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px;max-height:9em;overflow:auto;overflow-wrap:anywhere}
@@ -147,7 +180,7 @@ const RISK=["mail","files","buy","cal","auto"];
 const TL2={web:["Recherche Web","Lecture de pages"],mail:["Rédaction de messages","Envoi de messages","Lecture de la boîte"],cal:["Lecture de l’agenda","Création d’événements"],files:["Lecture de fichiers","Classement","Suppression"],auto:["Routines planifiées","Rappels"],buy:["Comparateur de prix","Paiement"],voice:["Écoute","Synthèse vocale"]};
 const TERMS_V="2026-12-06";const termsOk=()=>!!(S.me&&S.me.terms_version===TERMS_V);
 const ERR={terms_required:"Accepte d’abord les conditions d’utilisation.",terms_outdated:"Les conditions ont changé : recharge la page.",request_refused:"Je ne peux pas concevoir ce JARVIS : il servirait à une activité illégale ou à nuire à quelqu’un.",daily_cap_reached:"Limite d’appels du jour atteinte pour ton forfait. Réessaie demain ou passe au forfait supérieur.",quota_exceeded:"Quota mensuel atteint pour ton forfait.",rate_limited:"Le cerveau est très sollicité. Réessaie dans quelques secondes.",decision_not_configured:"Le cerveau n’est pas encore configuré.",provider_auth:"Le cerveau est momentanément indisponible.",invalid_model_output:"Réponse invalide : réessaie.",decision_disabled:"Le cerveau est désactivé pour le moment.",unauthorized:"Session expirée : reconnecte-toi.",forbidden:"Accès réservé aux administrateurs.",billing_not_configured:"Le paiement n’est pas encore disponible.",offline:"Service indisponible."};
-let SES=null,S={mem:{},bpId:null,build:null,newId:null,sel:null,dtab:0,rep:{},acc:{},chat:{},chatBusy:false,routed:false,view:"land",tab:0,plans:[],me:null,quota:null,admin:false,hist:[],analysis:null,bp:null,warn:[],stage:"idle",busy:false,err:"",off:{},consent:{},mine:[],open:{},selftest:null,saved:""};
+let SES=null,S={mem:{},convs:{},cq:"",side:false,bpId:null,build:null,newId:null,sel:null,dtab:0,rep:{},acc:{},chat:{},chatBusy:false,routed:false,view:"land",tab:0,plans:[],me:null,quota:null,admin:false,hist:[],analysis:null,bp:null,warn:[],stage:"idle",busy:false,err:"",off:{},consent:{},mine:[],open:{},selftest:null,saved:""};
 let M={mode:"up"};
 
 
@@ -330,13 +363,13 @@ await buildLoop(id,false,rep=>{S.build=rep;S.rep[id]=rep;draw()})}catch(e){fail(
 S.busy=false;S.stage=S.newId?"built":"done";await loadMine();draw()}
 /* Tableau de bord : un JARVIS ouvert, ses tests, sa discussion, ses accès */
 async function openJ(id){S.sel=id;S.err="";S.tab=1;draw();
-const[rep,tl,cs,cv]=await Promise.all([eng("orchestrate_status",{jarvis_id:id}).catch(()=>null),sb.from("jarvis_tools").select("tool_key,capability,enabled").eq("jarvis_id",id).order("tool_key"),sb.from("consents").select("capability,granted,mode").eq("jarvis_id",id).order("capability"),sb.from("conversations").select("id,private").eq("jarvis_id",id).order("created_at",{ascending:false}).limit(1)]);
+const[rep,tl,cs,cv]=await Promise.all([eng("orchestrate_status",{jarvis_id:id}).catch(()=>null),sb.from("jarvis_tools").select("tool_key,capability,enabled").eq("jarvis_id",id).order("tool_key"),sb.from("consents").select("capability,granted,mode").eq("jarvis_id",id).order("capability"),loadConvs(id).catch(()=>(S.convs[id]=[]))]);
 if(rep)S.rep[id]=rep;S.acc[id]={tools:tl.data||[],cons:cs.data||[],log:[]};loadLog(id);loadSvc();
-const conv=cv.data&&cv.data[0];if(conv&&!S.chat[id]){const{data:ms}=await sb.from("messages").select("role,content").eq("conversation_id",conv.id).order("id",{ascending:false}).limit(30);S.chat[id]={conv:conv.id,priv:!!conv.private,msgs:(ms||[]).reverse().map(m=>({r:m.role==="user"?"u":"a",t:m.content}))}}
+const conv=cv&&cv[0];if(conv&&!S.chat[id]){const{data:ms}=await sb.from("messages").select("role,content").eq("conversation_id",conv.id).order("id",{ascending:false}).limit(200);S.chat[id]={conv:conv.id,priv:!!conv.private,msgs:(ms||[]).reverse().map(m=>({r:m.role==="user"?"u":"a",t:m.content}))}}
 draw();if(rep&&!rep.done&&!S.busy)buildJ(id,false)}
 async function buildJ(id,restart){if(S.busy)return;S.busy=true;S.err="";draw();try{await buildLoop(id,restart,rep=>{S.rep[id]=rep;draw()})}catch(e){fail(e)}S.busy=false;await loadMine();draw()}
 async function say(text){const j=S.mine.find(x=>x.id===S.sel);const ci=$("#ci"),t=String(text||(ci&&ci.value)||"").trim();if(!j||!t||S.chatBusy)return;const c=S.chat[j.id]||(S.chat[j.id]={msgs:[]});c.msgs.push({r:"u",t});S.chatBusy=true;S.err="";if(ci)ci.value="";draw();
-try{const r=await eng("chat",{jarvis_id:j.id,message:t,conversation_id:c.conv,private:!c.conv&&!!c.priv});c.conv=r.conversation_id;c.msgs.push({r:"a",t:r.reply,acts:r.actions||[]});S.chatBusy=false;draw();orbSpeak(r.reply);return}catch(e){fail(e)}S.chatBusy=false;draw()}
+try{const r=await eng("chat",{jarvis_id:j.id,message:t,conversation_id:c.conv,private:!c.conv&&!!c.priv});if(r.conversation_id&&!c.conv&&S.convs[j.id]&&!S.convs[j.id].some(x=>x.id===r.conversation_id))S.convs[j.id].unshift({id:r.conversation_id,title:t.slice(0,60),created_at:new Date().toISOString(),private:!!c.priv});c.conv=r.conversation_id;c.msgs.push({r:"a",t:r.reply,acts:r.actions||[]});S.chatBusy=false;draw();orbSpeak(r.reply);return}catch(e){fail(e)}S.chatBusy=false;draw()}
 async function grant(id,k){const d=S.acc[id],c=d&&d.cons.find(x=>x.capability===k);if(!c)return;c.granted=!c.granted;draw();
 const{error}=await sb.from("consents").update({granted:c.granted,granted_at:c.granted?new Date().toISOString():null}).eq("jarvis_id",id).eq("capability",k);if(error){c.granted=!c.granted;S.err="Modification impossible.";draw()}}
 async function jtool(id,k){const d=S.acc[id],t=d&&d.tools.find(x=>x.tool_key===k);if(!t)return;t.enabled=!t.enabled;draw();
@@ -428,6 +461,21 @@ if(!j)return h+`<p class="mu">Choisis un JARVIS pour discuter avec lui, voir ses
 const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
 return h+`<div class="dp"><div class="dh"><h2 style="margin:0">${esc(j.name)}</h2><span class="${ready?"chip":"tag"}">${esc(JST[j.status]||j.status)}</span></div>
 <div class="tabs sub">${["discuter","tests","accès","plan","mémoire"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV][S.dtab](j,r,ready,run)}</div>`}
+/* Barre latérale : conversations du JARVIS, groupées par date, recherche, nouvelle, privée, oublier */
+const CGRP=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),x=new Date(d),k=(a-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5;return k<=0?"aujourd’hui":k<=1?"hier":k<=7?"7 derniers jours":k<=30?"30 derniers jours":"plus ancien"};
+function sideV(j){const L=S.convs[j.id],cur=(S.chat[j.id]||{}).conv,q=(S.cq||"").trim().toLowerCase();let h="",g="";
+if(L)for(const c of L){const ti=(c.title||"").trim()||"Conversation sans titre";const gr=CGRP(c.created_at);if(gr!==g){g=gr;h+=`<p class="sg" data-g="${gr}">${gr}</p>`}
+h+=`<div class="si${c.id===cur?" on":""}" data-t="${esc(ti.toLowerCase())}" data-gr="${gr}"${q&&!ti.toLowerCase().includes(q)?" hidden":""}><button data-a="oconv" data-id="${c.id}" data-j="${j.id}" aria-current="${c.id===cur}" title="${esc(ti)}">${c.private?`<i class="lk" aria-label="privée">🔒</i>`:""}<span>${esc(ti)}</span></button><button class="dl" data-a="dconv" data-id="${c.id}" data-j="${j.id}" aria-label="Oublier la conversation ${esc(ti)}">×</button></div>`}
+return`<div class="cxbk${S.side?" op":""}" data-a="side"></div><aside class="cxs${S.side?" op":""}" aria-label="Conversations"><div class="sh">conversations<button class="sx" data-a="side" aria-label="Fermer">×</button></div>
+<div class="nb"><button data-a="newconv" data-id="${j.id}">+ nouvelle conversation</button><button class="np" data-a="newconv" data-id="${j.id}" data-p="1" aria-label="Nouvelle conversation privée" title="Conversation privée : rien n’est retenu">🔒</button></div>
+${L&&L.length>5?`<input type="search" id="cq" placeholder="Rechercher une conversation" aria-label="Rechercher une conversation" value="${esc(S.cq||"")}">`:""}
+<div class="sl" data-lenis-prevent>${!L?DOTS:L.length?h+`<p class="se" id="cqe" hidden>Aucune conversation trouvée.</p>`:`<p class="se">Tes conversations avec ${esc(j.name)} apparaîtront ici.</p>`}</div>
+<p class="sf">🔒 Une conversation privée n’est jamais retenue dans sa mémoire.</p></aside>`}
+function cqFilter(){const q=(S.cq||"").trim().toLowerCase();let any=false;const seen={};$$(".cxs .si").forEach(e=>{const ok=!q||e.dataset.t.includes(q);e.hidden=!ok;if(ok){any=true;seen[e.dataset.gr]=1}});$$(".cxs .sg").forEach(e=>e.hidden=!seen[e.dataset.g]);const em=$("#cqe");if(em)em.hidden=any||!q}
+async function loadConvs(id){const{data}=await sb.from("conversations").select("id,title,created_at,private").eq("jarvis_id",id).order("created_at",{ascending:false}).limit(200);S.convs[id]=data||[];return S.convs[id]}
+async function openConv(jid,cid){const L=S.convs[jid]||[],cv=L.find(x=>x.id===cid);S.side=false;S.histOpen=false;S.chat[jid]={conv:cid,priv:!!(cv&&cv.private),msgs:[],loading:true};draw();
+const{data:ms,error}=await sb.from("messages").select("role,content").eq("conversation_id",cid).order("id",{ascending:false}).limit(200);if(error){S.err="Conversation impossible à charger.";draw();return}
+if((S.chat[jid]||{}).conv!==cid)return;S.chat[jid]={conv:cid,priv:!!(cv&&cv.private),msgs:(ms||[]).reverse().map(m=>({r:m.role==="user"?"u":"a",t:m.content}))};draw()}
 function chatV(j,r,ready,run){if(!ready)return`<div class="ai"><p>${run?"Ton JARVIS est en cours de construction et de test.":"Ton JARVIS doit d’abord être construit et testé avant de pouvoir discuter."}</p>${run?DOTS:`<button class="p" data-a="build" data-id="${j.id}"${S.busy?" disabled":""}>construire et tester</button>`}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`;
 const c=S.chat[j.id]||{msgs:[]},qa=(r&&r.quick_actions)||[],ini=esc((j.name||"J").trim().charAt(0).toUpperCase()),nm=esc(j.name);
 const bot=(t,acts,k)=>`<div class="cxr cxai"><div class="cxa" aria-hidden="true">${ini}</div><div class="cxb"><span class="tx">${esc(t)}</span>${(acts||[]).map(actCard).join("")}${k!=null?`<button class="cxl" data-a="speak" data-k="${k}" aria-label="Écouter la réponse"><i>▶</i>écouter</button>`:""}</div></div>`;
@@ -435,11 +483,11 @@ let la=-1,lu=-1;c.msgs.forEach((m,i)=>{if(m.r==="u")lu=i;else la=i});
 const lastA=la>=0?c.msgs[la]:null,ansT=S.chatBusy?"":lastA?lastA.t:((r&&r.welcome_message)||""),ansK=lastA?la:(r&&r.welcome_message?"w":null);
 const saidT=VO.listening?(VO.heard||VO.partial?`${VO.heard} ${VO.partial}`.trim():"Je t’écoute…"):(lu>=0&&(S.chatBusy||lu>la||lu===la-1)?`« ${c.msgs[lu].t} »`:"");
 const kb=S.kb||VO.mode==="none",hint=VO.mode==="none"?(VO.refused?"Micro refusé : écris ci-dessous.":"La dictée n’est pas disponible ici : écris ci-dessous."):VO.listening?"Parle, puis touche à nouveau pour envoyer.":"Touche l’orbe ou le micro, puis parle.";
-return`<div class="cx"><div class="cxh">${c.priv?`<span class="lock">🔒 conversation privée : rien n’est retenu</span>`:""}${c.msgs.length||c.priv?`<button class="pill" data-a="newconv" data-id="${j.id}">+ nouvelle conversation</button>`:""}${c.priv?"":`<button class="pill" data-a="newconv" data-id="${j.id}" data-p="1">🔒 conversation privée</button>`}</div>
+return`<div class="cxw">${sideV(j)}<div class="cx"><div class="cxh"><button class="pill mo" data-a="side" aria-expanded="${!!S.side}">☰ conversations${S.convs[j.id]&&S.convs[j.id].length?` (${S.convs[j.id].length})`:""}</button>${c.msgs.length||c.priv?`<button class="pill mo" data-a="newconv" data-id="${j.id}">+ nouvelle</button>`:""}${c.priv?`<span class="lock">🔒 conversation privée : rien n’est retenu</span>`:""}</div>
 <div class="orbw"><div class="orbf" id="orbslot" role="button" tabindex="0" data-a="talk" aria-label="${VO.listening?"Envoyer":"Parler à "+nm}"></div>
 <div class="orbs${S.chatBusy?" think":""}" id="orbst" role="status"><i></i><span>${esc(orbLabel())}</span></div>
 <p class="orbsaid" id="orbsaid">${esc(saidT)}</p>
-<div class="orbans" id="orbans" data-lenis-prevent aria-live="polite">${S.chatBusy?DOTS:esc(ansT)}</div>
+<div class="orbans" id="orbans" data-lenis-prevent aria-live="polite">${S.chatBusy||c.loading?DOTS:esc(ansT)}</div>
 ${lastA&&!S.chatBusy&&(lastA.acts||[]).length?`<div class="orbacts">${lastA.acts.map(actCard).join("")}</div>`:""}</div>
 <div class="orbrow"><button class="orbmic${VO.listening?" on":""}" data-a="talk" aria-pressed="${VO.listening}" aria-label="${VO.listening?"Envoyer":"Parler à "+nm}"${S.chatBusy?" disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
 <p class="orbhint">${esc(hint)}</p>
@@ -448,7 +496,7 @@ ${qa.length&&!c.msgs.length?`<div class="cxq">${qa.map(q=>`<button data-a="qa" d
 ${S.err?`<p class="er" role="alert" style="text-align:center">${esc(S.err)}</p>`:""}
 ${kb?`<div class="comp cxc" style="margin-top:14px"><textarea id="ci" rows="1" aria-label="Message à ${nm}" data-lenis-prevent placeholder="Écris à ${nm}…"></textarea><button class="p" data-a="say" aria-label="Envoyer"${S.chatBusy?" disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`:""}
 ${S.histOpen&&c.msgs.length?`<div class="orbh"><div class="cxt">${r&&r.welcome_message?bot(r.welcome_message,[],"w"):""}${c.msgs.map((m,i)=>m.r==="u"?`<div class="cxr cxme"><div class="cxb"><span class="tx">${esc(m.t)}</span></div></div>`:bot(m.t,m.acts,i)).join("")}</div></div>`:""}
-<p class="mu" style="font-size:12px;text-align:center">${S.svc&&S.svc.ready?"Les actions à risque (envoyer, créer, supprimer, payer) attendent toujours ta confirmation. Connecte tes services dans « accès ».":"Les actions qu’il propose ne sont pas encore exécutées : la connexion à tes outils (e-mails, agenda) arrive bientôt."}</p></div>`}
+<p class="mu" style="font-size:12px;text-align:center">${S.svc&&S.svc.ready?"Les actions à risque (envoyer, créer, supprimer, payer) attendent toujours ta confirmation. Connecte tes services dans « accès ».":"Les actions qu’il propose ne sont pas encore exécutées : la connexion à tes outils (e-mails, agenda) arrive bientôt."}</p></div></div>`}
 function testsV(j,r,ready,run){return`<div class="ai">${buildHtml(r)}${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}${run?"":`<p style="margin-top:14px"><button class="p" data-a="build" data-id="${j.id}" data-r="1"${S.busy?" disabled":""}>${r&&r.status!=="none"?"reconstruire et retester":"construire et tester"}</button></p>`}<p class="mu" style="font-size:12px">Chaque construction réécrit les consignes de ton JARVIS, le teste et corrige ce qui ne va pas.</p></div>`}
 function accessV(j){const d=S.acc[j.id];if(!d)return DOTS;
 return`<div class="ai"><h4>accès</h4><p class="mu" style="font-size:13px">Ton JARVIS n’utilise une capacité que si tu l’autorises. Les actions irréversibles attendent toujours ta confirmation.</p>${d.cons.map(c=>`<div class="row" style="padding-left:0;padding-right:0"><span><b>${esc(CAPS[c.capability]||c.capability)}</b>${RISK.includes(c.capability)?` <span class="tag">actions confirmées</span>`:""}</span><button class="sw${c.granted?" on":""}" data-a="grant" data-id="${j.id}" data-k="${esc(c.capability)}" aria-label="Autoriser ${esc(CAPS[c.capability]||c.capability)}" aria-pressed="${!!c.granted}"></button></div>`).join("")||`<p class="mu">Aucune capacité.</p>`}
@@ -491,6 +539,7 @@ $("#v").dataset.land="";
 cancelAnimationFrame(raf);if(io)io.disconnect();
 $("#v").innerHTML=appV();
 const i=$("#in");if(i){i.value=at;i.oninput=()=>{i.style.height="auto";i.style.height=i.scrollHeight+"px"};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}}
+const cq=$("#cq");if(cq){cq.oninput=()=>{S.cq=cq.value;cqFilter()};cqFilter()}
 const os=$("#orbslot");if(os){ORB.mount(os);os.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}}}
 const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px"};ci.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();say()}}}
 if(S.tab===0&&S.hist.length)lenis?lenis.scrollTo("bottom"):scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
@@ -510,13 +559,16 @@ else if(a==="save")createJarvis();
 else if(a==="new"){S.hist=[];S.analysis=null;S.bp=null;S.bpId=null;S.build=null;S.newId=null;S.stage="idle";S.err="";S.saved="";S.tab=0;draw()}
 else if(a==="open"){S.dtab=0;openJ(b.dataset.id)}
 else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel)}
-else if(a==="newconv"){S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";draw()}
+else if(a==="newconv"){S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";S.side=false;S.histOpen=false;draw()}
+else if(a==="side"){S.side=!S.side;draw()}
+else if(a==="oconv"){if((S.chat[b.dataset.j]||{}).conv===b.dataset.id&&!S.side)return;S.err="";openConv(b.dataset.j,b.dataset.id)}
+else if(a==="dconv"){const jid=b.dataset.j,cid=b.dataset.id;if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const{error}=await sb.from("conversations").delete().eq("id",cid);if(error){S.err="Impossible d’oublier cette conversation.";draw();return}S.convs[jid]=(S.convs[jid]||[]).filter(x=>x.id!==cid);if(S.mem[jid])S.mem[jid].convs=(S.mem[jid].convs||[]).filter(x=>x.id!==cid);if((S.chat[jid]||{}).conv===cid)S.chat[jid]={msgs:[]};draw()}}
 else if(a==="mrem"){const t=(($("#mr")||{}).value||"").trim();if(t.length<3){S.err="Écris au moins quelques mots.";draw()}else memDo(b.dataset.id,eng("memory_remember",{jarvis_id:b.dataset.id,statement:t,secret:!!($("#mrs")||{}).checked}),"C’est retenu.")}
 else if(a==="mpin")memDo(S.sel,eng("memory_edit",{fact_id:b.dataset.id,pinned:b.dataset.v==="1"}),b.dataset.v==="1"?"Épinglé : il s’en servira en priorité.":"Désépinglé.")
 else if(a==="medit"){const f=((S.mem[S.sel]||{}).facts||[]).find(x=>x.id===b.dataset.id);const t=f&&prompt("Corrige ce souvenir :",f.statement);if(t&&t.trim()&&t.trim()!==f.statement)memDo(S.sel,eng("memory_edit",{fact_id:f.id,statement:t.trim()}),"Souvenir corrigé.")}
 else if(a==="mforget"){if(confirm("Oublier ce souvenir ? Il sera effacé pour de bon."))memDo(S.sel,sb.from("memory_facts").delete().eq("id",b.dataset.id),"Oublié.")}
-else if(a==="mconv"){if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const c=S.chat[b.dataset.j];if(c&&c.conv===b.dataset.id)delete S.chat[b.dataset.j];memDo(b.dataset.j,sb.from("conversations").delete().eq("id",b.dataset.id),"Conversation oubliée.")}}
-else if(a==="mall"){const id=b.dataset.id;if(confirm("Tout oublier pour ce JARVIS ? Ses souvenirs, ses résumés et toutes ses conversations seront effacés pour de bon. Le profil commun n’est pas touché.")){delete S.chat[id];memDo(id,(async()=>{for(const t of ["memory_facts","memory_episodes","memory_entities","conversations"]){const{error}=await sb.from(t).delete().eq("jarvis_id",id);if(error)return{error}}return{}})(),"Tout est oublié pour ce JARVIS.")}}
+else if(a==="mconv"){if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const c=S.chat[b.dataset.j];if(c&&c.conv===b.dataset.id)delete S.chat[b.dataset.j];if(S.convs[b.dataset.j])S.convs[b.dataset.j]=S.convs[b.dataset.j].filter(x=>x.id!==b.dataset.id);memDo(b.dataset.j,sb.from("conversations").delete().eq("id",b.dataset.id),"Conversation oubliée.")}}
+else if(a==="mall"){const id=b.dataset.id;if(confirm("Tout oublier pour ce JARVIS ? Ses souvenirs, ses résumés et toutes ses conversations seront effacés pour de bon. Le profil commun n’est pas touché.")){delete S.chat[id];S.convs[id]=[];memDo(id,(async()=>{for(const t of ["memory_facts","memory_episodes","memory_entities","conversations"]){const{error}=await sb.from(t).delete().eq("jarvis_id",id);if(error)return{error}}return{}})(),"Tout est oublié pour ce JARVIS.")}}
 else if(a==="mshared"){if(confirm("Oublier le profil commun ? Ce que tous tes JARVIS savent de toi en commun sera effacé pour de bon."))memDo(S.sel,(async()=>{const r=await sb.from("memory_facts").delete().is("jarvis_id",null);if(r.error)return r;return sb.from("memory_entities").delete().is("jarvis_id",null)})(),"Profil commun oublié.")}
 else if(a==="mscope"){S.err="";S.ok="";const{error}=await sb.rpc("set_memory_scope",{p_scope:b.dataset.v});if(error)S.err="Modification impossible.";else{S.ok=b.dataset.v==="shared"?"Profil commun activé pour les prochains souvenirs.":"Chaque JARVIS aura sa propre mémoire pour les prochains souvenirs.";await loadMe()}draw()}
 else if(a==="build")buildJ(b.dataset.id,b.dataset.r==="1");
@@ -546,7 +598,7 @@ else if(a==="uncustom"){if(confirm("Retirer ce modèle ? Les niveaux qui l’uti
 else if(a==="out"){await sb.auth.signOut()}});
 $("#mod").addEventListener("click",e=>{if(e.target.id==="mod")closeMod()});
 document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==="auto"){sb.from("jarvis").update({autonomy:t.value}).eq("id",t.dataset.id).then(async({error})=>{S.err=error?"Enregistrement impossible.":"";S.ok=error?"":"Autonomie mise à jour.";await loadMine();draw()});return}if(t&&t.dataset&&t.dataset.a==="lvl"&&S.payg){const l=S.payg.levels.find(x=>x.level===t.dataset.l);if(t.value.startsWith("c:"))pg("set_my_level_custom",{p_level:t.dataset.l,p_id:t.value.slice(2)},"Modèle mis à jour.");else pg("set_my_level_model",{p_level:t.dataset.l,p_rate:l&&t.value===l.default_rate?null:t.value},"Modèle mis à jour.")}});
-addEventListener("keydown",e=>{if(e.key==="Escape")closeMod()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.side){S.side=false;draw();return}closeMod()}});
 
 /* ===== Étape 4 : actions exécutées pour de vrai (Composio), services connectés, journal ===== */
 const TKN={gmail:"Gmail",googlecalendar:"Google Agenda"},TKOF={mail:"gmail",cal:"googlecalendar"};
