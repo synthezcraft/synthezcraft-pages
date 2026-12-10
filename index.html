@@ -146,9 +146,22 @@
 .cxs .nw>button i{color:var(--on,#02140b);box-shadow:0 0 18px color-mix(in srgb,var(--g) 50%,transparent)}
 .cxs .si.on:before{box-shadow:0 0 0 6px color-mix(in srgb,var(--g) 16%,transparent),0 0 14px var(--g)}
 .cxs .sl:before{background:linear-gradient(var(--g),color-mix(in srgb,var(--g) 6%,transparent) 85%)}
-.lk2{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:34px;align-items:start;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
-.lkp{position:sticky;top:80px;display:grid;justify-items:center;gap:6px}
-.lkp canvas{width:min(280px,70vw);height:min(280px,70vw)}
+.lk2{display:grid;gap:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.jo .jw{position:relative}
+.jo .pb{position:absolute;z-index:1;top:-2px;right:-12px;width:30px;height:30px;min-height:0;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(6px);cursor:pointer;transition:transform .2s var(--e),border-color .2s}
+.jo .pb svg{width:14px;height:14px;fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round}
+.jo .pb:hover,.jo .pb[aria-expanded="true"]{transform:scale(1.1) rotate(-8deg);border-color:var(--g)}
+.jo .pb:focus-visible{outline:1px solid var(--g);outline-offset:3px}
+.lkbk{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.35)}
+.lkd{position:fixed;z-index:1001;top:0;right:0;bottom:0;width:min(440px,100vw);overflow:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 24px 30px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-left:1px solid var(--ln);box-shadow:-24px 0 60px rgba(0,0,0,.45);animation:lkin .32s var(--e)}
+@keyframes lkin{from{transform:translateX(40px);opacity:0}}
+.lkd .lkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lkd .lkh b{font:700 18px var(--d);color:var(--tx)}
+.lkd .lkh button{min-height:0;margin:0;padding:2px 10px;border:0;background:transparent;color:var(--tx);font-size:24px;cursor:pointer}
+body.lite .lkbk{background:rgba(20,40,30,.18)}
+@media(prefers-reduced-motion:reduce){.lkd{animation:none}}
+.lkp{display:grid;justify-items:center;gap:4px}
+.lkp canvas{width:170px;height:170px}
 .lkp p{margin:0;font:700 22px var(--d);color:var(--g)}
 .lko h4{margin:0 0 10px;font:600 15px var(--d);color:var(--tx)}
 .lko h4~h4{margin-top:26px}
@@ -161,13 +174,13 @@
 .lko .cc input::-webkit-color-swatch-wrapper{padding:3px}.lko .cc input::-webkit-color-swatch{border:0;border-radius:50%}
 .lko .cc+.pill{margin-left:10px}
 .lko .os{display:flex;flex-wrap:wrap;gap:10px}
-.lko .os button{min-height:0;margin:0;width:132px;display:grid;justify-items:center;gap:2px;padding:10px 8px 12px;border-radius:16px;border:1px solid var(--ln);background:transparent;color:var(--tx)}
+.lko .os button{min-height:0;margin:0;width:118px;display:grid;justify-items:center;gap:2px;padding:10px 8px 12px;border-radius:16px;border:1px solid var(--ln);background:transparent;color:var(--tx)}
 .lko .os canvas{width:72px;height:72px}
 .lko .os b{font:600 14px var(--d)}
 .lko .os small{font-size:11px;color:var(--mu)}
 .lko .os button[aria-pressed="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,transparent)}
 .lko .nt{margin-top:22px;font-size:12px;color:var(--mu)}
-@media(max-width:760px){.lk2{grid-template-columns:1fr}.lkp{position:static}}
+
 .lko .lmd{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--ln)}
 .lko .lmd button{min-height:0;margin:0;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:500 13px system-ui,sans-serif}
 .lko .lmd button[aria-pressed="true"]{background:var(--g);color:var(--on,#02140b)}
@@ -243,7 +256,7 @@ aurore(dt,L,A){cx.globalCompositeOperation=L?"multiply":"lighter";const cols=[A,
 magma(dt,L){const g=cx.createLinearGradient(0,H,0,H*.55);g.addColorStop(0,L?"rgba(255,110,50,.18)":"rgba(255,80,20,.16)");g.addColorStop(1,"rgba(255,80,20,0)");cx.fillStyle=g;cx.fillRect(0,H*.55,W,H*.45);cx.globalCompositeOperation=L?"source-over":"lighter";
 for(const p of P){p.y-=p.v*dt;p.sw+=dt*1.6;p.f+=dt*9;p.x+=Math.sin(p.sw)*18*dt;if(p.y<-10){p.y=H+10;p.x=R()*W}const life=Math.max(0,Math.min(1,p.y/H)),fl=.6+.4*Math.sin(p.f),a=(.25+life*.75)*fl;
 cx.fillStyle=L?`rgba(220,80,20,${a*.25})`:`rgba(255,120,40,${a*.22})`;cx.beginPath();cx.arc(p.x,p.y,p.r*3.2,0,6.283);cx.fill();cx.fillStyle=L?`rgba(200,60,10,${a*.9})`:`rgba(255,${180+life*60|0},90,${a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}},
-soleil(dt,L){const ox=W*.92,oy=-H*.08,Rr=Math.hypot(W,H)*1.1;cx.globalCompositeOperation=L?"source-over":"lighter";for(let i=0;i<14;i++){const a0=Math.PI*.5+i*(Math.PI*.6/14)+Math.sin(t*.08)*.15+t*.012,w=.035+.02*Math.sin(t*.3+i);const g=cx.createRadialGradient(ox,oy,0,ox,oy,Rr);g.addColorStop(0,L?"rgba(255,190,40,.13)":"rgba(255,205,80,.09)");g.addColorStop(1,"rgba(255,205,80,0)");cx.fillStyle=g;cx.beginPath();cx.moveTo(ox,oy);cx.arc(ox,oy,Rr,a0,a0+w);cx.closePath();cx.fill()}
+soleil(dt,L){const ox=W*.92,oy=-H*.08,Rr=Math.hypot(W,H)*1.1;cx.globalCompositeOperation=L?"source-over":"lighter";for(let i=0;L&&i<14;i++){const a0=Math.PI*.5+i*(Math.PI*.6/14)+Math.sin(t*.08)*.15+t*.012,w=.035+.02*Math.sin(t*.3+i);const g=cx.createRadialGradient(ox,oy,0,ox,oy,Rr);g.addColorStop(0,L?"rgba(255,190,40,.13)":"rgba(255,205,80,.09)");g.addColorStop(1,"rgba(255,205,80,0)");cx.fillStyle=g;cx.beginPath();cx.moveTo(ox,oy);cx.arc(ox,oy,Rr,a0,a0+w);cx.closePath();cx.fill()}
 const s=cx.createRadialGradient(ox,oy,0,ox,oy,H*.5);s.addColorStop(0,L?"rgba(255,200,60,.35)":"rgba(255,215,110,.28)");s.addColorStop(1,"rgba(255,215,110,0)");cx.fillStyle=s;cx.fillRect(0,0,W,H);
 for(const p of P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.ph+=dt*2;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;const a=.35+.45*Math.sin(p.ph);cx.fillStyle=L?`rgba(190,130,0,${a*.6})`:`rgba(255,226,140,${a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}},
 sakura(dt,L){for(const p of P){p.y+=p.v*dt;p.sw+=dt*1.1;p.x+=Math.sin(p.sw)*30*dt+10*dt;p.rot+=p.vr*dt;p.fl+=p.vf*dt;if(p.y>H+20){p.y=-20;p.x=R()*W}if(p.x>W+20)p.x=-20;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,Math.abs(Math.cos(p.fl))*.8+.2);
@@ -588,16 +601,17 @@ function lookV(j){const a=jApp(j);return`<div class="lk2"><div class="lkp"><canv
 <h4>thème</h4><div class="lsw">${Object.entries(THEMES).map(([k,t])=>`<button data-a="look" data-k="theme" data-v="${k}" aria-pressed="${!a.own&&a.theme===k}" style="--c:${t.c}"><i></i>${t.n}</button>`).join("")}</div>
 <h4>couleur libre</h4><label class="cc"><input type="color" id="lkc" value="${a.c}" aria-label="Choisir une couleur"><span>${a.own?"ta couleur":"n’importe quelle couleur"}</span></label>${a.own?`<button class="pill" data-a="look" data-k="color" data-v="">revenir au thème</button>`:""}
 <h4>orbe</h4><div class="os">${Object.entries(OSTY).map(([k,o])=>`<button data-a="look" data-k="style" data-v="${k}" aria-pressed="${a.style===k}"><canvas data-ms="${k}" aria-hidden="true"></canvas><b>${o.n}</b><small>${o.d}</small></button>`).join("")}</div>
-<p class="nt">Ton choix s’applique à l’orbe, au décor animé du fond, au fil des conversations et aux boutons de ${esc(j.name)}, sur tous tes appareils.</p>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div></div>`}
+<p class="nt">Chaque choix s’enregistre tout de suite et s’applique à l’orbe, au décor du fond et aux boutons de ${esc(j.name)}, sur tous tes appareils.</p>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div></div>`}
 async function saveLook(j,patch){const prev=j.appearance||{},next={...prev,...patch};if(patch.theme)delete next.color;if(patch.color==="")delete next.color;j.appearance=next;S.err="";draw();
 const{error}=await sb.from("jarvis").update({appearance:next}).eq("id",j.id);if(error){j.appearance=prev;S.err="Apparence non enregistrée. Réessaie.";draw()}}
 function dashV(){if(!S.mine.length)return`<h1 style="font-size:clamp(28px,5vw,56px)">Mes JARVIS</h1><p class="mu">Tu n’as pas encore de JARVIS.</p><p><button class="p" data-a="tab" data-i="0">créer mon premier jarvis</button></p>`;
 const j=S.mine.find(x=>x.id===S.sel);
-let h=`<div class="jo" aria-label="Tes JARVIS">${S.mine.map(x=>{const on=x.id===S.sel,a=jApp(x);return`<button class="${on?"on":""}" data-a="open" data-id="${x.id}" aria-pressed="${on}" title="${esc((x.mission||"").slice(0,140))}" style="${on?`--g:${a.lite?rgbHex(a.drgb):a.c}`:""}"><canvas data-mo="${x.id}" aria-hidden="true"></canvas><b style="${on?`color:${a.lite?rgbHex(a.drgb):a.c}`:""}">${esc(x.name)}</b>${x.status!=="ready"?`<small>${esc(JST[x.status]||x.status)}</small>`:""}</button>`}).join("")}<button data-a="tab" data-i="0" aria-label="Créer un nouveau JARVIS"><span class="gh" aria-hidden="true">+</span><b>créer</b></button></div>`;
+let h=`<div class="jo" aria-label="Tes JARVIS">${S.mine.map(x=>{const on=x.id===S.sel,a=jApp(x);return`<div class="jw" style="${on?`--g:${a.lite?rgbHex(a.drgb):a.c}`:""}">${on?`<button class="pb" data-a="look" data-k="open" aria-label="Changer l’apparence de ${esc(x.name)}" title="Apparence" aria-expanded="${!!S.look}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/></svg></button>`:""}<button class="${on?"on":""}" data-a="open" data-id="${x.id}" aria-pressed="${on}" title="${esc((x.mission||"").slice(0,140))}" style="${on?`--g:${a.lite?rgbHex(a.drgb):a.c}`:""}"><canvas data-mo="${x.id}" aria-hidden="true"></canvas><b style="${on?`color:${a.lite?rgbHex(a.drgb):a.c}`:""}">${esc(x.name)}</b>${x.status!=="ready"?`<small>${esc(JST[x.status]||x.status)}</small>`:""}</button></div>`}).join("")}<button data-a="tab" data-i="0" aria-label="Créer un nouveau JARVIS"><span class="gh" aria-hidden="true">+</span><b>créer</b></button></div>`;
 if(!j)return h+`<p class="mu" style="text-align:center">Choisis un JARVIS pour discuter avec lui, voir ses tests et gérer ses accès.</p>`;
 const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
 return h+`<div class="dp" style="${jVars(j)}">
-<div class="tabs sub">${["discuter","tests","accès","plan","mémoire","apparence"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV,lookV][S.dtab](j,r,ready,run)}</div>`}
+<div class="tabs sub">${["discuter","tests","accès","plan","mémoire"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV][Math.min(S.dtab,4)](j,r,ready,run)}
+${S.look?`<div class="lkbk" data-a="lookx"></div><aside class="lkd" style="${jVars(j)}" role="dialog" aria-modal="true" aria-label="Apparence de ${esc(j.name)}"><div class="lkh"><b>apparence de ${esc(j.name)}</b><button data-a="lookx" aria-label="Fermer">×</button></div>${lookV(j)}</aside>`:""}</div>`}
 /* Barre latérale : conversations du JARVIS, groupées par date, recherche, nouvelle, privée, oublier */
 const CGRP=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),x=new Date(d),k=(a-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5;return k<=0?"aujourd’hui":k<=1?"hier":k<=7?"7 derniers jours":k<=30?"30 derniers jours":"plus ancien"};
 function sideV(j){const L=S.convs[j.id],cur=(S.chat[j.id]||{}).conv,q=(S.cq||"").trim().toLowerCase();let h="",g="";
@@ -672,12 +686,13 @@ return`<div class="w app"><div class="top"><span class="tag">${esc((S.me&&S.me.d
 /* ===== Rendu ===== */
 function draw(){const at=$("#in")?$("#in").value:"",ct=$("#ci")?$("#ci").value:"";
 $("#hb").innerHTML=S.view==="app"?`<button data-a="out">quitter</button>`:`<button data-a="auth" data-m="in">se connecter</button>`;
-if(S.view==="land"){SKY.set(null);document.body.classList.toggle("lite",false);const v=$("#v");if(v.dataset.land==="1"){/* accueil déjà affiché : on ne met à jour que les forfaits, sans relancer les animations du début */const t=document.createElement("div");t.innerHTML=land();const nw=t.querySelector(".tilts"),od=v.querySelector(".tilts");if(nw&&od&&nw.innerHTML!==od.innerHTML)od.innerHTML=nw.innerHTML;return}v.innerHTML=land();v.dataset.land="1";landfx();return}
+if(S.view==="land"){S.look=false;$$("body>.lkd,body>.lkbk").forEach(e=>e.parentNode.removeChild(e));SKY.set(null);document.body.classList.toggle("lite",false);const v=$("#v");if(v.dataset.land==="1"){/* accueil déjà affiché : on ne met à jour que les forfaits, sans relancer les animations du début */const t=document.createElement("div");t.innerHTML=land();const nw=t.querySelector(".tilts"),od=v.querySelector(".tilts");if(nw&&od&&nw.innerHTML!==od.innerHTML)od.innerHTML=nw.innerHTML;return}v.innerHTML=land();v.dataset.land="1";landfx();return}
 $("#v").dataset.land="";
 cancelAnimationFrame(raf);if(io)io.disconnect();
 $("#v").innerHTML=appV();
 const i=$("#in");if(i){i.value=at;i.oninput=()=>{i.style.height="auto";i.style.height=i.scrollHeight+"px"};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}}
-mountMinis();const lkc=$("#lkc");if(lkc){const j=S.mine.find(x=>x.id===S.sel);lkc.oninput=()=>{if(!j)return;const t={...j,appearance:{...(j.appearance||{}),color:lkc.value}};$(".dp").setAttribute("style",jVars(t));$$("canvas[data-mp]").forEach(c=>miniOrb(c,jApp(t),true))};lkc.onchange=()=>j&&saveLook(j,{color:lkc.value})}
+$$("body>.lkd,body>.lkbk").forEach(e=>e.parentNode.removeChild(e));$$("#v .lkbk,#v .lkd").forEach(e=>document.body.appendChild(e));
+mountMinis();const lkc=$("#lkc");if(lkc){const j=S.mine.find(x=>x.id===S.sel);lkc.oninput=()=>{if(!j)return;const t={...j,appearance:{...(j.appearance||{}),color:lkc.value}};$(".dp").setAttribute("style",jVars(t));const lk=$(".lkd");if(lk)lk.setAttribute("style",jVars(t));$$("canvas[data-mp]").forEach(c=>miniOrb(c,jApp(t),true))};lkc.onchange=()=>j&&saveLook(j,{color:lkc.value})}
 const cq=$("#cq");if(cq){cq.oninput=()=>{S.cq=cq.value;cqFilter()};cqFilter()}
 const os=$("#orbslot");if(os){ORB.mount(os);os.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}}}
 const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px"};ci.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();say()}}}
@@ -696,10 +711,12 @@ else if(a==="tool"){S.off[b.dataset.id]=!S.off[b.dataset.id];draw()}
 else if(a==="cs"){const k=b.dataset.k;S.consent[k]=!S.consent[k];draw()}
 else if(a==="save")createJarvis();
 else if(a==="new"){S.hist=[];S.analysis=null;S.bp=null;S.bpId=null;S.build=null;S.newId=null;S.stage="idle";S.err="";S.saved="";S.tab=0;draw()}
-else if(a==="open"){S.dtab=0;openJ(b.dataset.id)}
+else if(a==="open"){S.dtab=0;S.look=false;openJ(b.dataset.id)}
 else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel)}
 else if(a==="newconv"){S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";S.side=false;S.histOpen=false;draw()}
 else if(a==="side"){S.side=!S.side;draw()}
+else if(a==="look"&&b.dataset.k==="open"){S.look=!S.look;S.err="";draw()}
+else if(a==="lookx"){S.look=false;draw()}
 else if(a==="look"){const j=S.mine.find(x=>x.id===S.sel);if(j)saveLook(j,{[b.dataset.k]:b.dataset.v})}
 else if(a==="oconv"){if((S.chat[b.dataset.j]||{}).conv===b.dataset.id&&!S.side)return;S.err="";openConv(b.dataset.j,b.dataset.id)}
 else if(a==="dconv"){const jid=b.dataset.j,cid=b.dataset.id;if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const{error}=await sb.from("conversations").delete().eq("id",cid);if(error){S.err="Impossible d’oublier cette conversation.";draw();return}S.convs[jid]=(S.convs[jid]||[]).filter(x=>x.id!==cid);if(S.mem[jid])S.mem[jid].convs=(S.mem[jid].convs||[]).filter(x=>x.id!==cid);if((S.chat[jid]||{}).conv===cid)S.chat[jid]={msgs:[]};draw()}}
@@ -738,7 +755,7 @@ else if(a==="uncustom"){if(confirm("Retirer ce modèle ? Les niveaux qui l’uti
 else if(a==="out"){await sb.auth.signOut()}});
 $("#mod").addEventListener("click",e=>{if(e.target.id==="mod")closeMod()});
 document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==="auto"){sb.from("jarvis").update({autonomy:t.value}).eq("id",t.dataset.id).then(async({error})=>{S.err=error?"Enregistrement impossible.":"";S.ok=error?"":"Autonomie mise à jour.";await loadMine();draw()});return}if(t&&t.dataset&&t.dataset.a==="lvl"&&S.payg){const l=S.payg.levels.find(x=>x.level===t.dataset.l);if(t.value.startsWith("c:"))pg("set_my_level_custom",{p_level:t.dataset.l,p_id:t.value.slice(2)},"Modèle mis à jour.");else pg("set_my_level_model",{p_level:t.dataset.l,p_rate:l&&t.value===l.default_rate?null:t.value},"Modèle mis à jour.")}});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.side){S.side=false;draw();return}closeMod()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(S.look){S.look=false;draw();return}if(S.side){S.side=false;draw();return}closeMod()}});
 
 /* ===== Étape 4 : actions exécutées pour de vrai (Composio), services connectés, journal ===== */
 const TKN={gmail:"Gmail",googlecalendar:"Google Agenda"},TKOF={mail:"gmail",cal:"googlecalendar"};
