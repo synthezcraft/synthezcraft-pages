@@ -57,7 +57,7 @@ const VOICES=[
 ];
 const $=s=>document.querySelector(s);
 $("#vs").innerHTML=VOICES.map(([id,n,d,mb])=>`<div class="v" data-id="${id}"><div><b>${n}</b><small>${d} · ${mb} Mo au premier essai</small></div><button class="p">écouter</button><div class="bar"><i></i></div><div class="st" role="status"></div></div>`).join("");
-let lib=null,busy=false,audio=null;
+let lib=null,busy=false,audio=null,lastId=null;
 const load=async()=>lib??=await import("./vendor/piper/piper-tts-web.js");
 document.querySelectorAll(".v button").forEach(b=>b.onclick=async()=>{
   if(busy)return;const box=b.closest(".v"),id=box.dataset.id,st=box.querySelector(".st"),bar=box.querySelector(".bar i");
@@ -67,11 +67,13 @@ document.querySelectorAll(".v button").forEach(b=>b.onclick=async()=>{
     const tts=await load();const t0=performance.now();
     const stored=await tts.stored().catch(()=>[]);
     st.textContent=stored.includes(id)?"Préparation de la voix…":"Téléchargement de la voix…";
+    /* le moteur garde une seule session et ne recharge pas la voix quand on en change : on repart de zéro pour chaque voix */
+    if(lastId!==id&&tts.TtsSession)tts.TtsSession._instance=null;lastId=id;
     const wav=await tts.predict({text,voiceId:id},p=>{if(p&&p.total){bar.style.width=Math.round(p.loaded*100/p.total)+"%";if(p.loaded>=p.total)st.textContent="Préparation de la voix…"}});
     bar.style.width="100%";const s=((performance.now()-t0)/1000).toFixed(1);
     if(audio)audio.pause();audio=new Audio(URL.createObjectURL(wav));await audio.play();
     st.textContent=`Prêt en ${s} s${stored.includes(id)?"":" (téléchargement compris)"}.`;
-  }catch(e){console.error(e);st.className="st er";st.textContent="Cette voix n'a pas pu être lue : "+(e&&e.message?e.message:e)+". Essaie sur un ordinateur avec Chrome ou Edge."}
+  }catch(e){console.error(e);lastId=null;st.className="st er";st.textContent="Cette voix n'a pas pu être lue : "+(e&&e.message?e.message:e)+". Essaie sur un ordinateur avec Chrome ou Edge."}
   busy=false;document.querySelectorAll(".v button").forEach(x=>x.disabled=false);
 });
 const fill=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));$("#bv").innerHTML=vs.length?vs.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join(""):"<option>aucune voix française trouvée</option>";$("#bv").dataset.n=vs.length};
