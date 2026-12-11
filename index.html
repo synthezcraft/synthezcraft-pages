@@ -196,6 +196,34 @@ body.lite .lkbk{background:rgba(20,40,30,.18)}
 .lko .os small{font-size:11px;color:var(--mu)}
 .lko .os button[aria-pressed="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,transparent)}
 .lko .nt{margin-top:22px;font-size:12px;color:var(--mu)}
+.lktb{display:flex;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:999px;margin:6px 0 20px}
+.lktb button{flex:1;min-height:0;margin:0;padding:8px 10px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:600 14px var(--d)}
+.lktb button[aria-selected="true"]{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
+.pso .nt0{margin:-4px 0 12px;font-size:13px;color:var(--mu)}
+.pso .pcar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pso .pcar button{min-height:0;margin:0;display:grid;gap:2px;text-align:left;padding:11px 12px;border:1px solid var(--ln);border-radius:16px;background:transparent;color:var(--tx)}
+.pso .pcar b{font:700 15px var(--d)}.pso .pcar small{font-size:12px;color:var(--mu);line-height:1.35}
+.pso .pcar button[aria-pressed="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,transparent)}.pso .pcar button[aria-pressed="true"] b{color:var(--g)}
+.pso .psl{display:grid;gap:12px}.pso .psl label{display:grid;gap:2px}
+.pso .pn{font:600 14px var(--d);color:var(--tx)}
+.pso .pe{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.pso input[type=range]{appearance:none;width:100%;height:28px;min-height:0;margin:0;padding:0;border:0;background:transparent}
+.pso input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--g) var(--p,50%),var(--ln) var(--p,50%))}
+.pso input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--ln)}.pso input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--g)}
+.pso input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.pso input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.pso .lmd button{font-size:13px}
+.pso textarea{width:100%;min-height:84px;resize:vertical;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:transparent;color:var(--tx);font:400 14px/1.5 var(--m)}
+.pso .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pso .pill{min-height:0;margin:0;border-radius:999px;padding:8px 14px;font:500 13px var(--m);border:1px solid var(--ln);background:transparent;color:var(--tx)}.pso .pp{border-color:var(--g);color:var(--g)}
+.pso .pfi{margin-top:12px;padding:12px 14px;border-left:2px solid var(--g);background:color-mix(in srgb,var(--g) 5%,transparent);border-radius:0 14px 14px 0;font-size:14px}.pso .pfi p{margin:0 0 4px}.pso .pfi .nt0{margin:6px 0 0;font-size:12px}
+.pso .psw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.pso .psw button{flex:none;min-height:0;margin:0;width:52px;height:30px;border-radius:999px;border:1px solid var(--ln);background:transparent;position:relative;padding:0}
+.pso .psw button::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .25s var(--e)}
+.pso .psw button[aria-checked="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}.pso .psw button[aria-checked="true"]::after{transform:translateX(22px);background:var(--g)}
+.pso .pln{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pso .pln li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--ln);border-radius:14px;font-size:14px}
+.pso .pln li span{flex:1}.pso .pln time{display:block;font:400 11px var(--k);color:var(--mu)}.pso .pln button{min-height:0;margin:0;border:0;background:transparent;color:var(--mu);font-size:18px;padding:0 2px}
+.pso .poff{opacity:.45}
+@media(prefers-reduced-motion:reduce){.pso .psw button::after{transition:none}}
 
 .lko .lmd{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--ln)}
 .lko .lmd button{min-height:0;margin:0;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:500 13px var(--m)}
@@ -476,7 +504,7 @@ async function route(){if(SES){await loadMe();await loadMine();if(!S.routed){S.r
 async function loadPlans(){if(!sb)return;const{data}=await sb.from("plans").select("id,name,sort,price_cents,tool_limit,monthly_token_quota").order("sort");if(data&&data.length){S.plans=data;if(S.view==="land")draw()}}
 async function loadMe(){const[p,q,a]=await Promise.all([sb.from("profiles").select("display_name,plan_id,terms_version,memory_scope").maybeSingle(),sb.rpc("get_my_quota"),sb.from("app_settings").select("key").limit(1)]);
 S.me=p.data;S.quota=Array.isArray(q.data)?q.data[0]:null;S.admin=!!(a.data&&a.data.length);S.payg=null;if(S.me&&S.me.plan_id==="payg"){const g=await sb.rpc("get_my_payg");S.payg=g.data||null}}
-async function loadMine(){const{data}=await sb.from("jarvis").select("id,name,mission,status,created_at,spec,custom_instructions,autonomy,appearance").order("created_at",{ascending:false});S.mine=data||[]}
+async function loadMine(){const{data}=await sb.from("jarvis").select("id,name,mission,status,created_at,spec,custom_instructions,autonomy,appearance,personality").order("created_at",{ascending:false});S.mine=data||[]}
 
 /* ===== Moteur : appels sécurisés (les clés des modèles ne quittent jamais le serveur) ===== */
 async function call(action,extra,fn){if(!sb)throw{code:"offline"};const{data,error}=await sb.functions.invoke(fn||"decision-engine",{body:{action,...extra}});
@@ -649,6 +677,23 @@ function lookV(j){const a=jApp(j);return`<div class="lk2"><div class="lkp"><canv
 <h4>couleur libre</h4><label class="cc"><input type="color" id="lkc" value="${a.c}" aria-label="Choisir une couleur"><span>${a.own?"ta couleur":"n’importe quelle couleur"}</span></label>${a.own?`<button class="pill" data-a="look" data-k="color" data-v="">revenir au thème</button>`:""}
 <h4>orbe</h4><div class="os">${Object.entries(OSTY).map(([k,o])=>`<button data-a="look" data-k="style" data-v="${k}" aria-pressed="${a.style===k}"><canvas data-ms="${k}" aria-hidden="true"></canvas><b>${o.n}</b><small>${o.d}</small></button>`).join("")}</div>
 <p class="nt">Chaque choix s’enregistre tout de suite et s’applique à l’orbe, au décor du fond et aux boutons de ${esc(j.name)}, sur tous tes appareils.</p>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div></div>`}
+const PCAR={stratege:["Stratège","Voit trois coups d’avance, pense plan et priorités.",{h:25,i:35,f:70,c:40,l:60}],complice:["Complice","Comme un pote qui te connaît par cœur.",{h:70,i:60,f:55,c:85,l:45}],mentor:["Mentor","Te pousse à grandir, pose les bonnes questions.",{h:20,i:20,f:60,c:70,l:65}],brasdroit:["Bras droit","Efficace, va droit au but, zéro blabla.",{h:10,i:30,f:80,c:30,l:25}],provoc:["Provocateur","Te bouscule et assume ses opinions.",{h:55,i:80,f:95,c:35,l:45}],zen:["Zen","Calme, posé, prend du recul avec toi.",{h:20,i:15,f:40,c:80,l:55}]};
+const PSL=[["h","humour","sérieux","blagueur"],["i","ironie","premier degré","ironique"],["f","franchise","diplomate","cash"],["c","chaleur","pro","chaleureux"],["l","longueur","bref","détaillé"]];
+const PLANG=[["soigne","soigné"],["naturel","naturel"],["cru","cru, gros mots ok"]];
+function persoV(j){const p=(j.personality&&typeof j.personality==="object")?j.personality:{},v=p.v||(PCAR[p.car]?PCAR[p.car][2]:{h:50,i:50,f:50,c:50,l:50}),evo=p.evolve!==false,ln=Array.isArray(p.learned)?p.learned:[],set=!!(p.car||p.v||p.lang||p.free||(p.sheet&&p.sheet.length));
+return`<div class="lko pso"><h4>caractère</h4><p class="nt0">Le point de départ. Tout le reste l’ajuste.</p><div class="pcar">${Object.entries(PCAR).map(([k,c])=>`<button data-a="pcar" data-v="${k}" aria-pressed="${p.car===k}"><b>${c[0]}</b><small>${c[1]}</small></button>`).join("")}</div>
+<h4>réglages fins</h4><div class="psl">${PSL.map(([k,n,a,b])=>`<label><span class="pn">${n}</span><input type="range" min="0" max="100" data-pk="${k}" value="${v[k]??50}" style="--p:${v[k]??50}%" aria-label="${n} : de ${a} à ${b}"><span class="pe" aria-hidden="true"><span>${a}</span><span>${b}</span></span></label>`).join("")}</div>
+<p class="pn" style="margin:16px 0 6px">langage</p><div class="lmd">${PLANG.map(([k,n])=>`<button data-a="plang" data-v="${k}" aria-pressed="${(p.lang||"naturel")===k}">${n}</button>`).join("")}</div>
+<h4>avec tes mots</h4><p class="nt0">Décris ${esc(j.name)} comme tu le présenterais à un ami. Ça passe avant les curseurs.</p><textarea id="pfree" maxlength="400" placeholder="Ex. : un grand frère qui a déjà monté trois boîtes, cash mais jamais méchant, fan de métaphores de foot.">${esc(p.free||"")}</textarea>
+<div class="prow"><button class="pill pp" data-a="psheet"${S.psBusy?" disabled":""}>${S.psBusy?"rédaction…":"transformer en fiche"}</button>${p.sheet&&p.sheet.length?`<button class="pill" data-a="pnosheet">effacer la fiche</button>`:""}</div>
+${p.sheet&&p.sheet.length?`<div class="pfi">${p.sheet.map(l=>`<p>${esc(l)}</p>`).join("")}<p class="nt0">Rédigée à partir de ton texte. Modifie le texte et relance pour la changer.</p></div>`:""}
+<h4>évolue avec moi</h4><div class="psw"><p class="nt0" style="margin:0">${esc(j.name)} affine sa façon de te parler au fil de vos échanges.</p><button role="switch" data-a="pevo" aria-checked="${evo}" aria-label="Évolue avec moi"></button></div>
+<div class="${evo?"":"poff"}">${ln.length?`<ul class="pln">${ln.map((x,i)=>`<li><span>${esc(x.t||"")}${x.at?`<time>${esc(x.at)}</time>`:""}</span><button data-a="plx" data-i="${i}" aria-label="Effacer cet ajustement">×</button></li>`).join("")}</ul>`:`<p class="nt0">Rien pour l’instant. Ce que ${esc(j.name)} ajuste s’affichera ici.</p>`}
+<p class="nt">Il ajuste seulement sa manière de parler, jamais ses règles ni ce qu’il a le droit de faire. Chaque ajustement s’affiche ici et tu peux l’effacer.${S.me&&S.me.plan_id==="free"?" L’évolution demande la mémoire longue, incluse à partir du forfait Starter.":""}</p></div>
+${set?`<p style="margin-top:20px"><button class="pill" data-a="preset">revenir à la personnalité de départ</button></p>`:`<p class="nt">Tant que tu ne changes rien, ${esc(j.name)} garde la personnalité décidée à sa création.</p>`}
+<p class="nt">Chaque choix s’enregistre tout de suite et compte dès le prochain message.</p>${S.err?`<p class="er" role="alert">${esc(S.err)}</p>`:""}</div>`}
+async function savePerso(j,next){const prev=j.personality||{};j.personality=next;S.err="";draw();const{error}=await sb.from("jarvis").update({personality:next}).eq("id",j.id);if(error){j.personality=prev;S.err="Personnalité non enregistrée. Réessaie.";draw()}}
+const curP=j=>(j.personality&&typeof j.personality==="object")?{...j.personality}:{};
 async function saveLook(j,patch){const prev=j.appearance||{},next={...prev,...patch};if(patch.theme)delete next.color;if(patch.color==="")delete next.color;if(patch.font==="")delete next.font;j.appearance=next;S.err="";draw();
 const{error}=await sb.from("jarvis").update({appearance:next}).eq("id",j.id);if(error){j.appearance=prev;S.err="Apparence non enregistrée. Réessaie.";draw()}}
 function dashV(){if(!S.mine.length)return`<h1 style="font-size:clamp(28px,5vw,56px)">Mes JARVIS</h1><p class="mu">Tu n’as pas encore de JARVIS.</p><p><button class="p" data-a="tab" data-i="0">créer mon premier jarvis</button></p>`;
@@ -658,7 +703,7 @@ if(!j)return h+`<p class="mu" style="text-align:center">Choisis un JARVIS pour d
 const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
 return h+`<div class="dp" style="${jVars(j)}">
 <div class="tabs sub">${["discuter","tests","accès","plan","mémoire"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV][Math.min(S.dtab,4)](j,r,ready,run)}
-${S.look?`<div class="lkbk" data-a="lookx"></div><aside class="lkd" style="${jVars(j)}" role="dialog" aria-modal="true" aria-label="Apparence de ${esc(j.name)}"><div class="lkh"><b>apparence de ${esc(j.name)}</b><button data-a="lookx" aria-label="Fermer">×</button></div>${lookV(j)}</aside>`:""}</div>`}
+${S.look?`<div class="lkbk" data-a="lookx"></div><aside class="lkd" style="${jVars(j)}" role="dialog" aria-modal="true" aria-label="Réglages de ${esc(j.name)}"><div class="lkh"><b>${esc(j.name)}</b><button data-a="lookx" aria-label="Fermer">×</button></div><div class="lktb" role="tablist"><button role="tab" data-a="lktab" data-v="app" aria-selected="${S.lkTab!=="perso"}">apparence</button><button role="tab" data-a="lktab" data-v="perso" aria-selected="${S.lkTab==="perso"}">personnalité</button></div>${S.lkTab==="perso"?persoV(j):lookV(j)}</aside>`:""}</div>`}
 /* Barre latérale : conversations du JARVIS, groupées par date, recherche, nouvelle, privée, oublier */
 const CGRP=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),x=new Date(d),k=(a-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5;return k<=0?"aujourd’hui":k<=1?"hier":k<=7?"7 derniers jours":k<=30?"30 derniers jours":"plus ancien"};
 /* ===== Conversations privées : coffre chiffré (AES-GCM) + verrou serveur 15 min =====
@@ -793,7 +838,7 @@ cancelAnimationFrame(raf);if(io)io.disconnect();
 $("#v").innerHTML=appV();
 const i=$("#in");if(i){i.value=at;i.oninput=()=>{i.style.height="auto";i.style.height=i.scrollHeight+"px"};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}}
 $$("body>.lkd,body>.lkbk").forEach(e=>e.parentNode.removeChild(e));$$("#v .lkbk,#v .lkd").forEach(e=>document.body.appendChild(e));
-mountMinis();const lkc=$("#lkc");if(lkc){const j=S.mine.find(x=>x.id===S.sel);lkc.oninput=()=>{if(!j)return;const t={...j,appearance:{...(j.appearance||{}),color:lkc.value}};$(".dp").setAttribute("style",jVars(t));const lk=$(".lkd");if(lk)lk.setAttribute("style",jVars(t));$$("canvas[data-mp]").forEach(c=>miniOrb(c,jApp(t),true))};lkc.onchange=()=>j&&saveLook(j,{color:lkc.value})}
+mountMinis();$$("input[data-pk]").forEach(r=>{r.oninput=()=>r.style.setProperty("--p",r.value+"%");r.onchange=()=>{const j=S.mine.find(x=>x.id===S.sel);if(!j)return;const p=curP(j);p.v={...(p.v||(PCAR[p.car]?PCAR[p.car][2]:{h:50,i:50,f:50,c:50,l:50})),[r.dataset.pk]:+r.value};savePerso(j,p)}});const pf=$("#pfree");if(pf){const j=S.mine.find(x=>x.id===S.sel);pf.onchange=()=>{if(!j)return;const p=curP(j),t=pf.value.trim();if((p.free||"")===t)return;p.free=t;if(!t)delete p.sheet;j.personality=p;sb.from("jarvis").update({personality:p}).eq("id",j.id)}}const lkc=$("#lkc");if(lkc){const j=S.mine.find(x=>x.id===S.sel);lkc.oninput=()=>{if(!j)return;const t={...j,appearance:{...(j.appearance||{}),color:lkc.value}};$(".dp").setAttribute("style",jVars(t));const lk=$(".lkd");if(lk)lk.setAttribute("style",jVars(t));$$("canvas[data-mp]").forEach(c=>miniOrb(c,jApp(t),true))};lkc.onchange=()=>j&&saveLook(j,{color:lkc.value})}
 const cq=$("#cq");if(cq){cq.oninput=()=>{S.cq=cq.value;cqFilter()};cqFilter()}
 const os=$("#orbslot");if(os){ORB.mount(os);os.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}}}
 const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px"};ci.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();say()}}}
@@ -823,6 +868,14 @@ else if(a==="pvcopy"){try{await navigator.clipboard.writeText(PV.rc);b.textConte
 else if(a==="pvdl"){const u=URL.createObjectURL(new Blob(["Code de secours SYNTHEZCRAFT (conversations privées)\n\n"+PV.rc+"\n"],{type:"text/plain"})),l=document.createElement("a");l.href=u;l.download="code-de-secours-synthezcraft.txt";l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 else if(a==="look"&&b.dataset.k==="open"){S.look=!S.look;S.err="";draw()}
 else if(a==="lookx"){S.look=false;draw()}
+else if(a==="lktab"){S.lkTab=b.dataset.v;S.err="";draw()}
+else if(a==="pcar"){const j=S.mine.find(x=>x.id===S.sel);if(j){const p=curP(j);p.car=b.dataset.v;p.v={...PCAR[p.car][2]};savePerso(j,p)}}
+else if(a==="plang"){const j=S.mine.find(x=>x.id===S.sel);if(j){const p=curP(j);p.lang=b.dataset.v;savePerso(j,p)}}
+else if(a==="pevo"){const j=S.mine.find(x=>x.id===S.sel);if(j){const p=curP(j);p.evolve=p.evolve===false;savePerso(j,p)}}
+else if(a==="plx"){const j=S.mine.find(x=>x.id===S.sel);if(j){const p=curP(j);p.learned=(p.learned||[]).filter((x,i)=>i!==+b.dataset.i);savePerso(j,p)}}
+else if(a==="pnosheet"){const j=S.mine.find(x=>x.id===S.sel);if(j){const p=curP(j);delete p.sheet;savePerso(j,p)}}
+else if(a==="preset"){const j=S.mine.find(x=>x.id===S.sel);if(j)savePerso(j,{})}
+else if(a==="psheet"){const j=S.mine.find(x=>x.id===S.sel),t=($("#pfree")||{}).value||"";if(j&&!S.psBusy){if(t.trim().length<3){S.err="Écris d’abord quelques mots sur la personnalité voulue.";draw()}else{S.psBusy=true;S.err="";draw();eng("personality_sheet",{jarvis_id:j.id,text:t.trim()}).then(r=>{j.personality={...curP(j),free:t.trim(),sheet:r.sheet}}).catch(e=>{S.err=e&&e.code==="usage_limit_reached"?ERR.usage_limit_reached||"Limite atteinte.":"La fiche n’a pas pu être rédigée. Réessaie."}).finally(()=>{S.psBusy=false;draw()})}}}
 else if(a==="look"){const j=S.mine.find(x=>x.id===S.sel);if(j)saveLook(j,{[b.dataset.k]:b.dataset.v})}
 else if(a==="oconv"){if((S.chat[b.dataset.j]||{}).conv===b.dataset.id&&!S.side)return;S.err="";openConv(b.dataset.j,b.dataset.id)}
 else if(a==="dconv"){const jid=b.dataset.j,cid=b.dataset.id;if(confirm("Oublier cette conversation ? Ses messages et les souvenirs tirés d’elle seront effacés pour de bon.")){const{error}=await sb.from("conversations").delete().eq("id",cid);if(error){S.err="Impossible d’oublier cette conversation.";draw();return}S.convs[jid]=(S.convs[jid]||[]).filter(x=>x.id!==cid);if(S.mem[jid])S.mem[jid].convs=(S.mem[jid].convs||[]).filter(x=>x.id!==cid);if((S.chat[jid]||{}).conv===cid)S.chat[jid]={msgs:[]};draw()}}
