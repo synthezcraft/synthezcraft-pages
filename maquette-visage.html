@@ -71,7 +71,7 @@ function setFace(name){who=name;const D=DATA[name],F=FACES[name],order=[...Array
   for(let k=0;k<N;k++){const p=P[byY[k]],j=order[k],x=D.X[j],y=D.Y[j];p.fx=x;p.fy=y;p.fb=D.B[j];p.vm=F.vis&&j>=M0?j-M0:-1;
     const half=(F.fr-F.fl)/2,cx=(F.fl+F.fr)/2,wx=1-sm(.25,.8,Math.abs(x-cx)/half);
     const wy=y>F.slit+.004?(y<F.chin?1:1-sm(F.chin,F.chin+.05,y)):0;p.jaw=wx*wy;
-    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;if(F.vis){p.jaw=0;p.up=0}
+    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;if(F.vis){p.jaw=0;p.up=0;p.chin=p.vm<0?(1-sm(.06,.15,Math.abs(x-.52)))*sm(.69,.71,y)*(1-sm(.74,.8,y)):0}else p.chin=0;
     const dd=Math.hypot((x-cx)/.33,(y-F.cy)/.45);p.depth=Math.max(0,1-dd)}
   document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===name));document.getElementById("vis").hidden=!F.vis}
 setFace("homme");
@@ -96,13 +96,20 @@ function track(text){const L=[...text],b=i=>(L[i]||"").toLowerCase().normalize("
     out.push({i,t,a,o});t+=d;pa=a;po=o;
     for(let s=1;s<=skip;s++){out.push({i:i+s,t,a,o});}i+=skip}
   out.push({i:L.length,t,a:0,o:0});out.end=t;return out}
-let trk=null,trkT0=0,pose="auto",va=0,vo=0;
+let trk=null,trkT0=0,pose="auto",va=0,vo=0,vav=0,vov=0,nod=0;
+// chaque point de la bouche suit avec son propre petit retard : le mouvement ondule au lieu de glisser d'un bloc
+const MV=FACEPTS.femmeA?VA.n:0,LA=new Float32Array(MV),LO=new Float32Array(MV),LR=new Float32Array(MV).map(()=>9+12*Math.random());
 function sayTrack(text){trk=track(text);trkT0=performance.now()}
 function syncTo(ci){if(!trk)return;const e=trk.find(x=>x.i>=ci);if(e)trkT0=performance.now()-e.t}
+function trackAt(tc){let lo=0,hi=trk.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(trk[m].t<=tc)lo=m;else hi=m-1}return trk[lo]}
+const hash=n=>{const x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
+// Cible de la bouche : moyenne sur une petite fenêtre (la bouche anticipe le son suivant et garde un peu du précédent),
+// avec une ouverture qui varie d'une syllabe à l'autre, comme une vraie voix.
 function visTarget(now){if(pose!=="auto")return pose==="a"?[1,0]:pose==="o"?[0,1]:[0,0];
   if(state!=="speak")return[0,0];
   if(!trk)sayTrack(LINE);let tc=now-trkT0;if(tc>trk.end){if(speaking)return[0,0];trkT0=now;tc=0}
-  let lo=0,hi=trk.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(trk[m].t<=tc)lo=m;else hi=m-1}const e=trk[lo];return[e.a,e.o]}
+  let sa=0,so=0;for(const[d,w]of[[-90,.12],[-45,.22],[0,.3],[45,.22],[95,.14]]){const e=trackAt(tc+d);sa+=e.a*w;so+=e.o*w}
+  const g=.72+.42*hash(Math.floor(tc/170));return[sa*g,so*g]}
 let speaking=false;
 let state="idle",face=0,energy=0,target=0,spin=0,mix=0,look=[0,0],lookT=[0,0],mouse=null,last=performance.now(),t0=last,speakEnv=0;
 cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]});
@@ -110,7 +117,7 @@ cv.addEventListener("pointerleave",()=>mouse=null);
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000;
   if(state==="speak"){const syl=Math.abs(Math.sin(t*9.5+Math.sin(t*2.3)*2))*(.55+.45*Math.abs(Math.sin(t*1.7)));speakEnv=Math.max(speakEnv*.8,syl);target=Math.max(target,.15+.85*speakEnv)}
-  {const[ta,to]=visTarget(now),k=Math.min(1,dt*22);va+=(ta-va)*k;vo+=(to-vo)*k;if(state==="speak"&&FACES[who].vis)target=Math.max(target,.2+.8*Math.max(va,vo))}
+  {const[ta,to]=visTarget(now),K=170,D=2*Math.sqrt(K)*.72;for(let s=0;s<2;s++){const h2=dt/2;vav+=((ta-va)*K-vav*D)*h2;va+=vav*h2;vov+=((to-vo)*K-vov*D)*h2;vo+=vov*h2}va=Math.max(-.08,Math.min(1.25,va));vo=Math.max(-.08,Math.min(1.25,vo));nod+=((va*.8+vo*.5)-nod)*Math.min(1,dt*4);if(state==="speak"&&FACES[who].vis)target=Math.max(target,.2+.8*Math.max(va,vo))}
   energy+=(target-energy)*Math.min(1,dt*14);target*=Math.pow(.15,dt);
   const want=state==="idle"?0:1;face+=(want-face)*Math.min(1,dt*(want?1.5:1.2));
   spin+=dt*.2*(reduce?.3:1)*(1-face);mix+=((state==="think"?1:0)-mix)*Math.min(1,dt*2);
@@ -128,7 +135,9 @@ function frame(now){
     let al=aO*(1-e),x=ax,y=ay,rad=p.orb?2.2:.8;
     if(e>0){
       let fx=p.fx,fy=p.fy,fb=p.fb;
-      if(p.vm>=0&&(va>.003||vo>.003)){const k=p.vm,w=Math.max(0,1-va-vo);fx=fx*w+VA.X[k]*va+VO.X[k]*vo;fy=fy*w+VA.Y[k]*va+VO.Y[k]*vo;fb=fb*w+VA.B[k]*va+VO.B[k]*vo}
+      if(p.vm>=0){const k=p.vm,r=Math.min(1,dt*LR[k]);LA[k]+=(va-LA[k])*r;LO[k]+=(vo-LO[k])*r;const a=LA[k],o=LO[k];if(Math.abs(a)>.002||Math.abs(o)>.002){const w=1-a-o;fx=fx*w+VA.X[k]*a+VO.X[k]*o;fy=fy*w+VA.Y[k]*a+VO.Y[k]*o;fb=Math.max(0,Math.min(1,fb*w+VA.B[k]*a+VO.B[k]*o))}}
+      if(p.chin)fy+=Math.max(0,LA.length?va*.75+vo*.45:0)*.011*p.chin;
+      if(FACES[who].vis)fy+=nod*.0035*(.4+p.depth);
       fy+=open*.042*p.jaw;fy-=open*.007*p.up;
       fx+=look[0]*.025*p.depth;fy+=look[1]*.015*p.depth;
       if(mix>.01){fx+=mix*.0025*Math.sin(t*4+p.ph*3);fy+=mix*.0025*Math.cos(t*3.6+p.ph*2)}
