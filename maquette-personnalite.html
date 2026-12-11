@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<title>Maquette : personnalité du JARVIS — SYNTHEZCRAFT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..600&family=Syne:wght@500..800&family=Manrope:wght@400..700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020403;--ln:#143022;--g:#03f989;--tx:#e8efe6;--mu:#84948a;--e:cubic-bezier(.22,1,.36,1);--d:"Syne","Manrope",system-ui,sans-serif;--m:"Manrope",system-ui,sans-serif;--k:"Martian Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--m)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.stage{position:fixed;inset:0;right:min(460px,100vw);display:grid;place-items:center;align-content:center;gap:10px;padding:20px}
+.stage canvas{width:min(46vh,420px);height:min(46vh,420px)}
+.stage .nm{font:700 30px var(--d);color:var(--g);margin:0}
+.stage .st{font:400 12px var(--k);color:var(--mu);margin:0}
+.stage .said{max-width:520px;min-height:4.5em;text-align:center;font-size:17px;line-height:1.55;margin:6px 0 0;color:var(--tx)}
+.stage .ask{font:400 12px var(--k);color:var(--mu)}
+.tag{position:fixed;left:16px;top:14px;font:400 11px var(--k);color:var(--mu)}
+/* panneau */
+.lkd{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);overflow:auto;overscroll-behavior:contain;padding:18px 24px 40px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-left:1px solid var(--ln);box-shadow:-24px 0 60px rgba(0,0,0,.45)}
+.lkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.lkh b{font:700 18px var(--d)}
+.lkh span{font-size:24px;color:var(--mu)}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:999px;margin-bottom:22px}
+.tabs button{flex:1;padding:8px 10px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:600 14px var(--d)}
+.tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
+h4{margin:0 0 4px;font:600 15px var(--d)}
+h4~h4{margin-top:30px}
+.sub{margin:0 0 12px;font-size:13px;color:var(--mu)}
+.car{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.car button{display:grid;gap:2px;text-align:left;padding:12px 13px;border:1px solid var(--ln);border-radius:16px;background:transparent}
+.car b{font:700 16px var(--d)}
+.car small{font-size:12px;color:var(--mu);line-height:1.35}
+.car button[aria-pressed="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,transparent)}
+.car button[aria-pressed="true"] b{color:var(--g)}
+.sl{display:grid;gap:16px}
+.sl label{display:grid;gap:6px}
+.sl label{gap:2px}
+.sl .nm2{font:600 14px var(--d);color:var(--tx)}
+.sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:-2px}
+input[type=range]{appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--g) var(--p,50%),var(--ln) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--ln)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--g)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--g);box-shadow:0 0 12px color-mix(in srgb,var(--g) 50%,transparent)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+textarea{width:100%;min-height:86px;resize:vertical;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:transparent;line-height:1.5}
+textarea::placeholder{color:#5d6d63}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.pill{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font:500 13px var(--m)}
+.pill.p{border-color:var(--g);color:var(--g)}
+.fiche{margin-top:12px;padding:14px 16px;border-left:2px solid var(--g);background:color-mix(in srgb,var(--g) 5%,transparent);border-radius:0 14px 14px 0;font-size:14px}
+.fiche p{margin:0 0 6px}.fiche p:last-child{margin:0}
+.fiche em{font-style:normal;color:var(--mu);font-size:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sw button{flex:none;width:52px;height:30px;border-radius:999px;border:1px solid var(--ln);background:transparent;position:relative;padding:0}
+.sw button::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .25s var(--e),background .25s}
+.sw button[aria-checked="true"]{border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.sw button[aria-checked="true"]::after{transform:translateX(22px);background:var(--g)}
+.learn{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.learn li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--ln);border-radius:14px;font-size:14px}
+.learn li span{flex:1}
+.learn li time{display:block;font:400 11px var(--k);color:var(--mu);margin-top:2px}
+.learn li button{border:0;background:transparent;color:var(--mu);font-size:18px;line-height:1;padding:0 2px}
+.nt{margin-top:12px;font-size:12px;color:var(--mu)}
+.prev{position:sticky;bottom:-40px;margin:30px -24px -40px;padding:14px 24px 22px;background:#030705;border-top:1px solid var(--ln)}
+.prev .row{margin:0}
+.off{opacity:.45}
+@media(max-width:820px){.stage{position:relative;right:0;inset:auto;min-height:62vh}.lkd{position:relative;width:100%;border-left:0;border-top:1px solid var(--ln);box-shadow:none}.prev{position:static;margin:30px 0 0;padding:14px 0 0;background:none}}
+@media(prefers-reduced-motion:reduce){.sw button::after{transition:none}}
+</style></head><body>
+<p class="tag">maquette · personnalité · v1</p>
+
+<main class="stage" aria-live="polite">
+  <canvas id="orb" aria-hidden="true"></canvas>
+  <p class="nm">Nova</p>
+  <p class="st" id="st">veille</p>
+  <p class="ask">Toi : « J’ai envie de lancer ma boîte, mais j’ai peur de me planter. »</p>
+  <p class="said" id="said">Choisis un caractère et règle les curseurs : la réponse de Nova change en direct.</p>
+</main>
+
+<aside class="lkd" aria-label="Réglages de Nova">
+  <div class="lkh"><b>Nova</b><span aria-hidden="true">×</span></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="false">apparence</button><button role="tab" aria-selected="true">personnalité</button></div>
+
+  <h4>caractère</h4>
+  <p class="sub">Le point de départ. Tout le reste l’ajuste.</p>
+  <div class="car" id="car"></div>
+
+  <h4>réglages fins</h4>
+  <p class="sub">Glisse pour doser.</p>
+  <div class="sl" id="sl"></div>
+
+  <h4>avec tes mots</h4>
+  <p class="sub">Décris Nova comme tu le présenterais à un ami. Ça passe avant les curseurs.</p>
+  <textarea id="free" maxlength="400" placeholder="Ex. : parle comme un grand frère qui a déjà monté trois boîtes, cash mais jamais méchant, et qui adore les métaphores de foot."></textarea>
+  <div class="row"><button class="pill p" id="mk">transformer en fiche</button><span class="nt" style="margin:0" id="cnt">0 / 400</span></div>
+  <div id="fiche"></div>
+
+  <h4>évolue avec moi</h4>
+  <div class="sw"><p class="sub" style="margin:0">Nova affine sa façon de te parler au fil de vos échanges.</p><button role="switch" aria-checked="true" id="evo" aria-label="Évolue avec moi"></button></div>
+  <div id="lw">
+    <ul class="learn" id="learn"></ul>
+    <p class="nt">Nova ajuste seulement sa manière de parler, jamais ses valeurs ni ce qu’il a le droit de faire. Chaque ajustement s’affiche ici et tu peux l’effacer.</p>
+  </div>
+
+  <div class="prev"><div class="row"><button class="pill p" id="say">▶ écouter Nova</button><button class="pill" id="reset">revenir au caractère de base</button></div></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const CAR={
+ stratege:{n:"Stratège",d:"Voit trois coups d’avance, pense plan et priorités.",v:{h:25,f:70,c:40,l:60},
+  o:["Bonne nouvelle : avoir peur de se planter, c’est le signe que tu prends le sujet au sérieux."],
+  c:["Ce qui fait couler une boîte, ce n’est presque jamais l’idée, c’est de dépenser avant d’avoir un seul client."],
+  x:["Donc on inverse : avant de quitter quoi que ce soit, tu trouves trois personnes prêtes à payer.","Si tu les trouves en un mois, tu as ta réponse. Sinon, tu as perdu un mois, pas tes économies."],
+  q:"C’est quoi, l’idée ?"},
+ complice:{n:"Complice",d:"Comme un pote qui te connaît par cœur.",v:{h:70,f:55,c:85,l:45},
+  o:["Attends, tu veux lancer ta boîte ? Mais c’est génial, ça fait des mois que tu tournes autour."],
+  c:["La peur, tout le monde l’a, même ceux qui ont réussi. La différence, c’est qu’ils ont commencé petit."],
+  x:["On peut commencer ce week-end : une page, un message à dix personnes que tu connais, et on regarde ce qui se passe.","Au pire, tu auras appris un truc. Au mieux, t’as tes premiers clients."],
+  q:"Raconte-moi, c’est quoi le projet ?"},
+ mentor:{n:"Mentor",d:"Te pousse à grandir, pose les bonnes questions.",v:{h:20,f:60,c:70,l:65},
+  o:["Cette peur mérite qu’on la regarde en face plutôt que de la fuir."],
+  c:["Se planter, ce n’est pas l’échec. L’échec, c’est ne jamais savoir ce que ton idée valait vraiment."],
+  x:["Fixe-toi une limite claire : combien de temps et combien d’argent tu acceptes de risquer.","Une fois ce cadre posé, la peur devient un simple paramètre, plus un mur."],
+  q:"Qu’est-ce qui te ferait dire, dans un an, que tu as eu raison d’essayer ?"},
+ brasdroit:{n:"Bras droit",d:"Efficace, va droit au but, zéro blabla.",v:{h:10,f:80,c:30,l:25},
+  o:["Compris."],
+  c:["Le vrai risque, c’est de te lancer sans savoir si quelqu’un paiera."],
+  x:["Première étape : dix entretiens clients cette semaine. Je te prépare les questions et la liste de contacts.","Deuxième étape : un budget plafond. On en parle après les entretiens."],
+  q:"Je lance la préparation ?"},
+ provoc:{n:"Provocateur",d:"Te bouscule et assume ses opinions.",v:{h:55,f:95,c:35,l:45},
+  o:["Peur de te planter ? Tu te plantes déjà un peu chaque jour où tu n’essaies pas."],
+  c:["Sois honnête : tu attends quoi, une permission ? Personne ne viendra te la donner."],
+  x:["Lance une version moche, vends-la à une personne, et là seulement on discutera de tes peurs.","Les gens qui réussissent ne sont pas plus courageux que toi, ils ont juste commencé plus tôt."],
+  q:"Alors, c’est quoi l’idée, et tu commences quand ?"},
+ zen:{n:"Zen",d:"Calme, posé, prend du recul avec toi.",v:{h:20,f:40,c:80,l:55},
+  o:["Respire. Cette envie et cette peur peuvent tout à fait vivre ensemble."],
+  c:["Rien ne t’oblige à tout risquer d’un coup. On peut avancer doucement, une étape à la fois."],
+  x:["Commence par tester ton idée à côté de ce que tu fais déjà, sans pression.","Tu verras assez vite si elle te donne de l’énergie ou si elle t’en prend."],
+  q:"Qu’est-ce qui te donne envie de te lancer, au fond ?"}
+};
+const SL=[["h","humour","sérieux","blagueur"],["f","franchise","diplomate","cash"],["c","chaleur","pro","chaleureux"],["l","longueur","bref","détaillé"]];
+const LEARN=[["Tu préfères des réponses courtes le matin.","appris le 3 déc."],["Tu aimes les comparaisons avec le foot.","appris le 6 déc."],["Quand tu doutes, tu veux un plan concret, pas des encouragements.","appris le 9 déc."]];
+let st={car:"complice",v:{...CAR.complice.v},fiche:null,evo:true,learn:LEARN.slice()};
+
+function drawCar(){$("#car").innerHTML=Object.entries(CAR).map(([k,c])=>`<button data-k="${k}" aria-pressed="${st.car===k}"><b>${c.n}</b><small>${c.d}</small></button>`).join("")}
+function drawSl(){$("#sl").innerHTML=SL.map(([k,n,a,b])=>`<label><span class="nm2">${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" value="${st.v[k]}" style="--p:${st.v[k]}%" aria-label="${n} : de ${a} à ${b}"><span class="ends" aria-hidden="true"><span>${a}</span><span>${b}</span></span></label>`).join("")}
+function drawLearn(){$("#lw").classList.toggle("off",!st.evo);$("#learn").innerHTML=st.learn.length?st.learn.map(([t,d],i)=>`<li><span>${t}<time>${d}</time></span><button data-i="${i}" aria-label="Effacer : ${t}">×</button></li>`).join(""):`<li><span>Rien pour l’instant. Nova notera ici ce qu’il ajuste.</span></li>`}
+
+function reply(){
+  const c=CAR[st.car],v=st.v,out=[];
+  if(v.c>=65&&st.car!=="complice"&&st.car!=="zen")out.push("Je suis content que tu m’en parles.");
+  out.push(...c.o);
+  if(v.f>=75&&st.car!=="provoc"&&st.car!=="brasdroit")out.push("Je vais être franc : la plupart des gens qui ont peur de se planter se plantent surtout en attendant trop.");
+  if(v.f<=25)out.push("Et c’est normal d’hésiter, ça ne dit rien de tes capacités.");
+  out.push(...c.c);
+  const n=v.l<30?0:v.l<70?1:2;out.push(...c.x.slice(0,n));
+  if(v.h>=70)out.push(st.evo&&st.learn.some(x=>/foot/.test(x[0]))?"Un match, ça ne se gagne pas en restant sur le banc.":"Et puis franchement, le pire scénario, c’est une bonne histoire à raconter en soirée.");
+  if(st.evo&&st.learn.some(x=>/plan concret/.test(x[0]))&&n===0&&st.car!=="brasdroit")out.push("Concrètement : trois clients potentiels à appeler cette semaine.");
+  if(st.fiche)out.unshift(st.fiche.open);
+  out.push(c.q);
+  return out.join(" ").replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0");
+}
+function show(){$("#said").textContent=reply()}
+
+$("#car").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.car=b.dataset.k;st.v={...CAR[st.car].v};drawCar();drawSl();show()};
+$("#sl").oninput=e=>{const i=e.target;if(i.type!=="range")return;st.v[i.dataset.k]=+i.value;i.style.setProperty("--p",i.value+"%");show()};
+$("#free").oninput=e=>{$("#cnt").textContent=e.target.value.length+" / 400"};
+$("#mk").onclick=()=>{
+  const t=$("#free").value.trim()||$("#free").placeholder.replace(/^Ex\. : /,"");
+  // Maquette : sur le vrai site, c’est le cerveau qui rédige cette fiche à partir du texte du client.
+  st.fiche={open:"Écoute-moi bien, petit.",lines:["Rôle : grand frère qui a déjà monté plusieurs boîtes.","Ton : cash, jamais méchant, protecteur.","Style : images de foot, phrases courtes, tutoiement.","Évite : jargon, leçons de morale."]};
+  $("#fiche").innerHTML=`<div class="fiche">${st.fiche.lines.map(l=>`<p>${l}</p>`).join("")}<p><em>Fiche rédigée à partir de ton texte. Tu peux la corriger.</em></p></div>`;
+  if(!$("#free").value.trim())$("#free").value=t,$("#cnt").textContent=t.length+" / 400";
+  show()};
+$("#evo").onclick=e=>{st.evo=!st.evo;e.currentTarget.setAttribute("aria-checked",st.evo);drawLearn();show()};
+$("#learn").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.learn.splice(+b.dataset.i,1);drawLearn();show()};
+$("#reset").onclick=()=>{st.v={...CAR[st.car].v};st.fiche=null;$("#fiche").innerHTML="";drawSl();show()};
+
+// orbe
+const cv=$("#orb"),cx=cv.getContext("2d"),N=900,P=[];let speak=0,energy=0;
+for(let i=0;i<N;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);P.push([r*Math.cos(a),u,r*Math.sin(a),Math.random()])}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+addEventListener("resize",fit);fit();
+function frame(t){const w=cv.width,h=cv.height,R=Math.min(w,h)*.34;cx.clearRect(0,0,w,h);
+  const target=speak?(.35+.65*Math.abs(Math.sin(t/90))*Math.abs(Math.sin(t/210))):0;energy+=(target-energy)*.18;
+  const rot=RM?0:t/5200,cs=Math.cos(rot),sn=Math.sin(rot);
+  for(const p of P){const x=p[0]*cs-p[2]*sn,z=p[0]*sn+p[2]*cs,y=p[1];
+    const k=1+energy*.12*Math.sin(p[3]*20+t/120)+(RM?0:.015*Math.sin(t/700+p[3]*6));
+    const s=(z+2.2)/3.2,px=w/2+x*R*k*s,py=h/2+y*R*k*s;
+    cx.globalAlpha=.15+.75*s*s;cx.fillStyle="#03f989";cx.beginPath();cx.arc(px,py,(1+1.6*s)*(devicePixelRatio||1)*.7,0,7);cx.fill()}
+  cx.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+$("#say").onclick=()=>{
+  const txt=reply();show();if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang="fr-FR";
+  const v=st.v;u.rate=.92+v.h/500+(100-v.l)/600;u.pitch=.95+v.c/400;
+  const fr=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(fr)u.voice=fr;
+  u.onstart=()=>{speak=1;$("#st").textContent="parle"};u.onend=u.onerror=()=>{speak=0;$("#st").textContent="veille"};
+  speechSynthesis.speak(u)};
+
+drawCar();drawSl();drawLearn();show();
+</script>
+</body></html>
