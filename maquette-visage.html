@@ -18,6 +18,7 @@ header p{margin:0;color:var(--mu);font-size:13px;max-width:56ch}
 #st i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
 #said{min-height:3.2em;max-width:600px;margin:10px auto 0;text-align:center;color:var(--tx);font:400 17px/1.55 var(--m);padding:0 20px}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:20px 20px 34px}
+#vis{padding-top:0;margin-top:-18px}#vis[hidden]{display:none}
 nav button{min-height:40px;padding:0 16px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:500 13px var(--m);border-radius:999px;cursor:pointer}
 nav button[aria-pressed=true]{border-color:var(--g);color:var(--g)}
 nav button.p{background:var(--g);border-color:var(--g);color:#02140b;font-weight:700}
@@ -37,6 +38,12 @@ nav button:focus-visible,#c:focus-visible{outline:2px solid var(--g);outline-off
 <button data-f="homme" aria-pressed="true">homme</button>
 <button data-f="femme" aria-pressed="false">femme</button>
 </nav>
+<nav id="vis" hidden aria-label="Bouche"><span style="align-self:center;color:var(--mu);font:500 12px var(--k)">bouche</span>
+<button data-v="auto" aria-pressed="true">suit la voix</button>
+<button data-v="n" aria-pressed="false">neutre</button>
+<button data-v="a" aria-pressed="false">« a »</button>
+<button data-v="o" aria-pressed="false">« o »</button>
+</nav>
 <script src="img/visage/points.js"></script>
 <script>
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,11 +54,13 @@ const sm=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t
 // Repères de chaque visage (en fraction de l'image) : bouche, menton, largeur du visage
 const FACES={
   homme:{slit:.5,x0:.435,x1:.578,lip:.534,chin:.635,fl:.36,fr:.66,cy:.45},
-  femme:{slit:.568,x0:.435,x1:.566,lip:.6,chin:.658,fl:.343,fr:.67,cy:.5},
+  femme:{slit:.6,x0:.43,x1:.6,lip:.62,chin:.68,fl:.33,fr:.67,cy:.5,vis:1},
 };
 function decode(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const n=u.length/5,dv=new DataView(u.buffer),X=new Float32Array(n),Y=new Float32Array(n),B=new Float32Array(n);
   for(let i=0;i<n;i++){X[i]=dv.getUint16(i*2,true)/65535;Y[i]=dv.getUint16(n*2+i*2,true)/65535;B[i]=u[n*4+i]/255}return{n,X,Y,B}}
 const DATA={homme:decode(FACEPTS.homme),femme:decode(FACEPTS.femme)};
+// Formes de bouche de la femme : le point k de la bouche a une place en « a » et une en « o »
+const VA=decode(FACEPTS.femmeA),VO=decode(FACEPTS.femmeO),M0=FACEPTS.femmeM0;
 const N=DATA.homme.n,P=[];
 for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({ox:Math.cos(a)*r,oy:y,oz:Math.sin(a)*r,ph:Math.random()*6.283,orb:Math.random()<1/14,d:Math.random(),fx:0,fy:0,fb:0,jaw:0,up:0})}
 // visage choisi : chaque particule reçoit sa place (dans un ordre mélangé, pour un passage vivant)
@@ -59,20 +68,49 @@ let who="homme";
 function setFace(name){who=name;const D=DATA[name],F=FACES[name],order=[...Array(N).keys()].sort((a,b)=>D.Y[a]-D.Y[b]);
   // les particules du haut de l'orbe vont vers le haut du visage
   const byY=[...Array(N).keys()].sort((a,b)=>P[a].oy-P[b].oy);
-  for(let k=0;k<N;k++){const p=P[byY[k]],j=order[k],x=D.X[j],y=D.Y[j];p.fx=x;p.fy=y;p.fb=D.B[j];
+  for(let k=0;k<N;k++){const p=P[byY[k]],j=order[k],x=D.X[j],y=D.Y[j];p.fx=x;p.fy=y;p.fb=D.B[j];p.vm=F.vis&&j>=M0?j-M0:-1;
     const half=(F.fr-F.fl)/2,cx=(F.fl+F.fr)/2,wx=1-sm(.25,.8,Math.abs(x-cx)/half);
     const wy=y>F.slit+.004?(y<F.chin?1:1-sm(F.chin,F.chin+.05,y)):0;p.jaw=wx*wy;
-    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;
+    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;if(F.vis){p.jaw=0;p.up=0}
     const dd=Math.hypot((x-cx)/.33,(y-F.cy)/.45);p.depth=Math.max(0,1-dd)}
-  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===name))}
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===name));document.getElementById("vis").hidden=!F.vis}
 setFace("homme");
 
+// Le texte dit devient une suite de formes de bouche : « a » (a, è, an…), « o » (o, ou, u, eau…), fermée (m, b, p, pauses).
+function track(text){const L=[...text],b=i=>(L[i]||"").toLowerCase().normalize("NFD")[0]||"",out=[];let t=0,pa=0,po=0;
+  for(let i=0;i<L.length;i++){const c=b(i),n1=b(i+1),n2=b(i+2);let a,o,d=55,skip=0;
+    if(c==="o"||c==="u"||c==="w"){a=0;o=c==="o"&&n1==="u"?1:c==="u"?.8:1;d=95;if(c==="o"&&(n1==="u"||n1==="n"||n1==="m"))skip=1}
+    else if(c==="a"&&n1==="u"){a=0;o=.9;d=95;skip=1}
+    else if(c==="e"&&n1==="a"&&n2==="u"){a=0;o=.9;d=95;skip=2}
+    else if(c==="e"&&n1==="u"){a=.1;o=.7;d=90;skip=1}
+    else if(c==="a"){a=1;o=0;d=100;if(n1==="n"||n1==="m"){a=.8;skip=1}}
+    else if(c==="e"){if(!/[a-z]/.test(n1)&&i>0&&/[a-z]/.test(b(i-1))){a=pa*.4;o=po*.4;d=30}else{a=.55;o=0;d=85}}
+    else if(c==="i"||c==="y"){a=.45;o=0;d=80}
+    else if("mbp".includes(c)){a=0;o=0;d=70}
+    else if(c==="f"||c==="v"){a=.12;o=0;d=60}
+    else if(c===" "){a=pa*.5;o=po*.5;d=45}
+    else if(",;:".includes(c)){a=0;o=0;d=230}
+    else if(".!?…".includes(c)){a=0;o=0;d=380}
+    else if(/[a-z]/.test(c)){a=pa*.55;o=po*.55;d=55}
+    else{a=pa*.5;o=po*.5;d=40}
+    out.push({i,t,a,o});t+=d;pa=a;po=o;
+    for(let s=1;s<=skip;s++){out.push({i:i+s,t,a,o});}i+=skip}
+  out.push({i:L.length,t,a:0,o:0});out.end=t;return out}
+let trk=null,trkT0=0,pose="auto",va=0,vo=0;
+function sayTrack(text){trk=track(text);trkT0=performance.now()}
+function syncTo(ci){if(!trk)return;const e=trk.find(x=>x.i>=ci);if(e)trkT0=performance.now()-e.t}
+function visTarget(now){if(pose!=="auto")return pose==="a"?[1,0]:pose==="o"?[0,1]:[0,0];
+  if(state!=="speak")return[0,0];
+  if(!trk)sayTrack(LINE);let tc=now-trkT0;if(tc>trk.end){if(speaking)return[0,0];trkT0=now;tc=0}
+  let lo=0,hi=trk.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(trk[m].t<=tc)lo=m;else hi=m-1}const e=trk[lo];return[e.a,e.o]}
+let speaking=false;
 let state="idle",face=0,energy=0,target=0,spin=0,mix=0,look=[0,0],lookT=[0,0],mouse=null,last=performance.now(),t0=last,speakEnv=0;
 cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]});
 cv.addEventListener("pointerleave",()=>mouse=null);
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-t0)/1000;
   if(state==="speak"){const syl=Math.abs(Math.sin(t*9.5+Math.sin(t*2.3)*2))*(.55+.45*Math.abs(Math.sin(t*1.7)));speakEnv=Math.max(speakEnv*.8,syl);target=Math.max(target,.15+.85*speakEnv)}
+  {const[ta,to]=visTarget(now),k=Math.min(1,dt*22);va+=(ta-va)*k;vo+=(to-vo)*k;if(state==="speak"&&FACES[who].vis)target=Math.max(target,.2+.8*Math.max(va,vo))}
   energy+=(target-energy)*Math.min(1,dt*14);target*=Math.pow(.15,dt);
   const want=state==="idle"?0:1;face+=(want-face)*Math.min(1,dt*(want?1.5:1.2));
   spin+=dt*.2*(reduce?.3:1)*(1-face);mix+=((state==="think"?1:0)-mix)*Math.min(1,dt*2);
@@ -89,13 +127,14 @@ function frame(now){
     if(e<1){const w=1+.025*Math.sin(p.ph+t*1.7);let x=p.ox*w,z=p.oz*w,y=p.oy*w;let X=x*cs-z*sn,Z=x*sn+z*cs;const Y=y*c3-Z*s3;Z=y*s3+Z*c3;const k=2.6/(2.6+Z);ax=W/2+X*R*k;ay=H/2+Y*R*k;aO=p.orb?.25+(1-Z)/2*.75:0}
     let al=aO*(1-e),x=ax,y=ay,rad=p.orb?2.2:.8;
     if(e>0){
-      let fx=p.fx,fy=p.fy;
+      let fx=p.fx,fy=p.fy,fb=p.fb;
+      if(p.vm>=0&&(va>.003||vo>.003)){const k=p.vm,w=Math.max(0,1-va-vo);fx=fx*w+VA.X[k]*va+VO.X[k]*vo;fy=fy*w+VA.Y[k]*va+VO.Y[k]*vo;fb=fb*w+VA.B[k]*va+VO.B[k]*vo}
       fy+=open*.042*p.jaw;fy-=open*.007*p.up;
       fx+=look[0]*.025*p.depth;fy+=look[1]*.015*p.depth;
       if(mix>.01){fx+=mix*.0025*Math.sin(t*4+p.ph*3);fy+=mix*.0025*Math.cos(t*3.6+p.ph*2)}
       const tw=.75+.25*Math.sin(t*2+p.ph*5);
       const bx=W/2+(fx-.5)*S,by=H/2+(fy-.5)*S;
-      x=ax+(bx-ax)*e;y=ay+(by-ay)*e;al+=Math.min(1,(.12+p.fb*.95)*tw)*e;rad=rad+(.5+p.fb*.9-rad)*e;
+      x=ax+(bx-ax)*e;y=ay+(by-ay)*e;al+=Math.min(1,(.12+fb*.95)*tw)*e;rad=rad+(.5+fb*.9-rad)*e;
     }
     if(al<.02)continue;
     ctx.fillStyle=`rgba(${cr},${cg},${cb},${Math.min(1,al)})`;ctx.fillRect(x-rad/2,y-rad/2,rad,rad);
@@ -108,12 +147,13 @@ const btns=[...document.querySelectorAll("nav [data-s]")],said=document.getEleme
 function setState(s){state=s;btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));stl.textContent=LABEL[s]}
 btns.forEach(b=>b.onclick=()=>{speechSynthesis&&speechSynthesis.cancel();clearTimeout(timer);setState(b.dataset.s);said.textContent=""});
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>setFace(b.dataset.f));
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{pose=b.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(pose!=="auto"&&state==="idle")setState("listen")});
 const LINE="Bonjour, je suis Atlas. J'ai regardé ta journée : ta matinée est libre, c'est le bon moment pour avancer sur ton projet. On s'y met ?";
 let timer=0;
 function talkDemo(){speechSynthesis&&speechSynthesis.cancel();clearTimeout(timer);setState("listen");said.textContent="";
-  timer=setTimeout(()=>{setState("think");timer=setTimeout(()=>{setState("speak");said.textContent=LINE;
-    const end=()=>{if(state==="speak")setState("idle")};
-    if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(LINE);u.lang="fr-FR";const fr=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(fr)u.voice=fr;u.onend=u.onerror=end;speechSynthesis.speak(u);timer=setTimeout(end,14000)}
+  timer=setTimeout(()=>{setState("think");timer=setTimeout(()=>{setState("speak");said.textContent=LINE;sayTrack(LINE);speaking=true;
+    const end=()=>{speaking=false;if(state==="speak")setState("idle")};
+    if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(LINE);u.lang="fr-FR";const fr=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(fr)u.voice=fr;u.onend=u.onerror=end;u.onstart=()=>sayTrack(LINE);u.onboundary=e=>syncTo(e.charIndex);speechSynthesis.speak(u);timer=setTimeout(end,14000)}
     else timer=setTimeout(end,7000)},1300)},1500)}
 document.getElementById("talk").onclick=talkDemo;cv.onclick=talkDemo;cv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talkDemo()}};
 </script>
