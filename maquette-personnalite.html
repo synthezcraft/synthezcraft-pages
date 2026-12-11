@@ -68,10 +68,14 @@ textarea::placeholder{color:#5d6d63}
 .prev{position:sticky;bottom:-40px;margin:30px -24px -40px;padding:14px 24px 22px;background:#030705;border-top:1px solid var(--ln)}
 .prev .row{margin:0}
 .off{opacity:.45}
+.nm2{font:600 14px var(--d);color:var(--tx)}
+.lmd{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;border:1px solid var(--ln)}
+.lmd button{padding:7px 14px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:500 13px var(--m)}
+.lmd button[aria-pressed="true"]{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
 @media(max-width:820px){.stage{position:relative;right:0;inset:auto;min-height:62vh}.lkd{position:relative;width:100%;border-left:0;border-top:1px solid var(--ln);box-shadow:none}.prev{position:static;margin:30px 0 0;padding:14px 0 0;background:none}}
 @media(prefers-reduced-motion:reduce){.sw button::after{transition:none}}
 </style></head><body>
-<p class="tag">maquette · personnalité · v1</p>
+<p class="tag">maquette · personnalité · v2</p>
 
 <main class="stage" aria-live="polite">
   <canvas id="orb" aria-hidden="true"></canvas>
@@ -92,6 +96,8 @@ textarea::placeholder{color:#5d6d63}
   <h4>réglages fins</h4>
   <p class="sub">Glisse pour doser.</p>
   <div class="sl" id="sl"></div>
+  <p class="nm2" style="margin:18px 0 6px">langage</p>
+  <div class="lmd" id="lang"><button data-v="soigne" aria-pressed="false">soigné</button><button data-v="naturel" aria-pressed="true">naturel</button><button data-v="cru" aria-pressed="false">cru, gros mots ok</button></div>
 
   <h4>avec tes mots</h4>
   <p class="sub">Décris Nova comme tu le présenterais à un ami. Ça passe avant les curseurs.</p>
@@ -112,40 +118,40 @@ textarea::placeholder{color:#5d6d63}
 <script>
 const $=s=>document.querySelector(s);
 const CAR={
- stratege:{n:"Stratège",d:"Voit trois coups d’avance, pense plan et priorités.",v:{h:25,f:70,c:40,l:60},
+ stratege:{n:"Stratège",d:"Voit trois coups d’avance, pense plan et priorités.",v:{h:25,f:70,c:40,l:60,i:35},
   o:["Bonne nouvelle : avoir peur de se planter, c’est le signe que tu prends le sujet au sérieux."],
   c:["Ce qui fait couler une boîte, ce n’est presque jamais l’idée, c’est de dépenser avant d’avoir un seul client."],
   x:["Donc on inverse : avant de quitter quoi que ce soit, tu trouves trois personnes prêtes à payer.","Si tu les trouves en un mois, tu as ta réponse. Sinon, tu as perdu un mois, pas tes économies."],
   q:"C’est quoi, l’idée ?"},
- complice:{n:"Complice",d:"Comme un pote qui te connaît par cœur.",v:{h:70,f:55,c:85,l:45},
+ complice:{n:"Complice",d:"Comme un pote qui te connaît par cœur.",v:{h:70,f:55,c:85,l:45,i:60},
   o:["Attends, tu veux lancer ta boîte ? Mais c’est génial, ça fait des mois que tu tournes autour."],
   c:["La peur, tout le monde l’a, même ceux qui ont réussi. La différence, c’est qu’ils ont commencé petit."],
   x:["On peut commencer ce week-end : une page, un message à dix personnes que tu connais, et on regarde ce qui se passe.","Au pire, tu auras appris un truc. Au mieux, t’as tes premiers clients."],
   q:"Raconte-moi, c’est quoi le projet ?"},
- mentor:{n:"Mentor",d:"Te pousse à grandir, pose les bonnes questions.",v:{h:20,f:60,c:70,l:65},
+ mentor:{n:"Mentor",d:"Te pousse à grandir, pose les bonnes questions.",v:{h:20,f:60,c:70,l:65,i:20},
   o:["Cette peur mérite qu’on la regarde en face plutôt que de la fuir."],
   c:["Se planter, ce n’est pas l’échec. L’échec, c’est ne jamais savoir ce que ton idée valait vraiment."],
   x:["Fixe-toi une limite claire : combien de temps et combien d’argent tu acceptes de risquer.","Une fois ce cadre posé, la peur devient un simple paramètre, plus un mur."],
   q:"Qu’est-ce qui te ferait dire, dans un an, que tu as eu raison d’essayer ?"},
- brasdroit:{n:"Bras droit",d:"Efficace, va droit au but, zéro blabla.",v:{h:10,f:80,c:30,l:25},
+ brasdroit:{n:"Bras droit",d:"Efficace, va droit au but, zéro blabla.",v:{h:10,f:80,c:30,l:25,i:30},
   o:["Compris."],
   c:["Le vrai risque, c’est de te lancer sans savoir si quelqu’un paiera."],
   x:["Première étape : dix entretiens clients cette semaine. Je te prépare les questions et la liste de contacts.","Deuxième étape : un budget plafond. On en parle après les entretiens."],
   q:"Je lance la préparation ?"},
- provoc:{n:"Provocateur",d:"Te bouscule et assume ses opinions.",v:{h:55,f:95,c:35,l:45},
+ provoc:{n:"Provocateur",d:"Te bouscule et assume ses opinions.",v:{h:55,f:95,c:35,l:45,i:80},
   o:["Peur de te planter ? Tu te plantes déjà un peu chaque jour où tu n’essaies pas."],
   c:["Sois honnête : tu attends quoi, une permission ? Personne ne viendra te la donner."],
   x:["Lance une version moche, vends-la à une personne, et là seulement on discutera de tes peurs.","Les gens qui réussissent ne sont pas plus courageux que toi, ils ont juste commencé plus tôt."],
   q:"Alors, c’est quoi l’idée, et tu commences quand ?"},
- zen:{n:"Zen",d:"Calme, posé, prend du recul avec toi.",v:{h:20,f:40,c:80,l:55},
+ zen:{n:"Zen",d:"Calme, posé, prend du recul avec toi.",v:{h:20,f:40,c:80,l:55,i:15},
   o:["Respire. Cette envie et cette peur peuvent tout à fait vivre ensemble."],
   c:["Rien ne t’oblige à tout risquer d’un coup. On peut avancer doucement, une étape à la fois."],
   x:["Commence par tester ton idée à côté de ce que tu fais déjà, sans pression.","Tu verras assez vite si elle te donne de l’énergie ou si elle t’en prend."],
   q:"Qu’est-ce qui te donne envie de te lancer, au fond ?"}
 };
-const SL=[["h","humour","sérieux","blagueur"],["f","franchise","diplomate","cash"],["c","chaleur","pro","chaleureux"],["l","longueur","bref","détaillé"]];
+const SL=[["h","humour","sérieux","blagueur"],["i","ironie","premier degré","ironique"],["f","franchise","diplomate","cash"],["c","chaleur","pro","chaleureux"],["l","longueur","bref","détaillé"]];
 const LEARN=[["Tu préfères des réponses courtes le matin.","appris le 3 déc."],["Tu aimes les comparaisons avec le foot.","appris le 6 déc."],["Quand tu doutes, tu veux un plan concret, pas des encouragements.","appris le 9 déc."]];
-let st={car:"complice",v:{...CAR.complice.v},fiche:null,evo:true,learn:LEARN.slice()};
+let st={lang:"naturel",car:"complice",v:{...CAR.complice.v},fiche:null,evo:true,learn:LEARN.slice()};
 
 function drawCar(){$("#car").innerHTML=Object.entries(CAR).map(([k,c])=>`<button data-k="${k}" aria-pressed="${st.car===k}"><b>${c.n}</b><small>${c.d}</small></button>`).join("")}
 function drawSl(){$("#sl").innerHTML=SL.map(([k,n,a,b])=>`<label><span class="nm2">${n}</span><input type="range" min="0" max="100" step="1" data-k="${k}" value="${st.v[k]}" style="--p:${st.v[k]}%" aria-label="${n} : de ${a} à ${b}"><span class="ends" aria-hidden="true"><span>${a}</span><span>${b}</span></span></label>`).join("")}
@@ -157,6 +163,8 @@ function reply(){
   out.push(...c.o);
   if(v.f>=75&&st.car!=="provoc"&&st.car!=="brasdroit")out.push("Je vais être franc : la plupart des gens qui ont peur de se planter se plantent surtout en attendant trop.");
   if(v.f<=25)out.push("Et c’est normal d’hésiter, ça ne dit rien de tes capacités.");
+  if(v.i>=65)out.push(st.car==="provoc"?"Remarque, rester dans un job qui t’ennuie jusqu’à la retraite, c’est aussi un plan. Un plan nul, mais un plan.":"Évidemment, l’autre option, c’est d’attendre le moment parfait. Il arrive juste après la retraite, en général.");
+  if(st.lang==="cru")out.push("Et entre nous, la peur, c’est normal, mais elle va pas payer ton loyer à ta place, bordel.");
   out.push(...c.c);
   const n=v.l<30?0:v.l<70?1:2;out.push(...c.x.slice(0,n));
   if(v.h>=70)out.push(st.evo&&st.learn.some(x=>/foot/.test(x[0]))?"Un match, ça ne se gagne pas en restant sur le banc.":"Et puis franchement, le pire scénario, c’est une bonne histoire à raconter en soirée.");
@@ -179,6 +187,7 @@ $("#mk").onclick=()=>{
   show()};
 $("#evo").onclick=e=>{st.evo=!st.evo;e.currentTarget.setAttribute("aria-checked",st.evo);drawLearn();show()};
 $("#learn").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.learn.splice(+b.dataset.i,1);drawLearn();show()};
+$("#lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.lang=b.dataset.v;[...$("#lang").children].forEach(x=>x.setAttribute("aria-pressed",x===b));show()};
 $("#reset").onclick=()=>{st.v={...CAR[st.car].v};st.fiche=null;$("#fiche").innerHTML="";drawSl();show()};
 
 // orbe
