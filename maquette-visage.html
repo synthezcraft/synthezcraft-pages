@@ -44,7 +44,7 @@ nav button:focus-visible,#c:focus-visible{outline:2px solid var(--g);outline-off
 <button data-v="a" aria-pressed="false">« a »</button>
 <button data-v="o" aria-pressed="false">« o »</button>
 </nav>
-<script src="img/visage/points.js?v=9"></script>
+<script src="img/visage/points.js?v=10"></script>
 <script>
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const C=[3,249,137],T=[127,247,255];
@@ -71,7 +71,12 @@ function setFace(name){who=name;const D=DATA[name],F=FACES[name],order=[...Array
   for(let k=0;k<N;k++){const p=P[byY[k]],j=order[k],x=D.X[j],y=D.Y[j];p.fx=x;p.fy=y;p.fb=D.B[j];p.vm=F.vis&&j>=M0?j-M0:-1;p.ve=F.vis&&j>=E0&&j<M0?j-E0:-1;
     const half=(F.fr-F.fl)/2,cx=(F.fl+F.fr)/2,wx=1-sm(.25,.8,Math.abs(x-cx)/half);
     const wy=y>F.slit+.004?(y<F.chin?1:1-sm(F.chin,F.chin+.05,y)):0;p.jaw=wx*wy;
-    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;p.eye=0;p.ey=0;p.brow=0;if(F.eyes){for(const[ex,ey]of F.eyes){const q=((x-ex)/F.ew)**2+((y-ey)/F.eh)**2;if(q<1.6){p.eye=1-sm(.7,1.6,q);p.ey=ey}const qb=((x-ex)/(F.ew*1.15))**2+((y-F.brow)/.022)**2;if(qb<1.5)p.brow=Math.max(p.brow,1-sm(.6,1.5,qb))}}
+    p.up=(y<F.slit&&y>F.slit-.035&&x>F.x0&&x<F.x1)?1:0;{const fcx=(F.fl+F.fr)/2,frx=(F.fr-F.fl)/2,fcy=F.vis?.495:F.cy,fry=.2,qf=((x-fcx)/frx)**2+((y-fcy)/fry)**2,r=Math.hypot(x-.5,y-.47);
+      const neck=(1-sm(.07,.11,Math.abs(x-.51)))*sm(.66,.72,y),far=sm(.36,.48,r);
+      p.hd=(1-sm(.74,.9,y))*(1-far)*(1-neck*.9);
+      p.hw=sm(.9,1.25,qf)*(1-neck)*(1-far)*(1-sm(.86,.98,y));
+      p.edge=(1-sm(.4,.5,Math.max(Math.abs(x-.5),Math.abs(y-.5))))*(1-sm(.44,.52,r))}
+    p.eye=0;p.ey=0;p.brow=0;if(F.eyes){for(const[ex,ey]of F.eyes){const q=((x-ex)/F.ew)**2+((y-ey)/F.eh)**2;if(q<1.6){p.eye=1-sm(.7,1.6,q);p.ey=ey}const qb=((x-ex)/(F.ew*1.15))**2+((y-F.brow)/.022)**2;if(qb<1.5)p.brow=Math.max(p.brow,1-sm(.6,1.5,qb))}}
     if(F.vis){p.jaw=0;p.up=0;p.chin=p.vm<0?(1-sm(.06,.15,Math.abs(x-.52)))*sm(.69,.71,y)*(1-sm(.74,.8,y)):0}else p.chin=0;
     const dd=Math.hypot((x-cx)/.33,(y-F.cy)/.45);p.depth=Math.max(0,1-dd)}
   document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===name));document.getElementById("vis").hidden=!F.vis}
@@ -146,16 +151,22 @@ function frame(now){
       if(p.vm>=0){const k=p.vm,a=va,o=vo;if(a>.002||o>.002){const f=VF[k],ma=f&1?0:a,mo=f&2?0:o,w=1-ma-mo;fx=fx*w+VA.X[k]*ma+VO.X[k]*mo;fy=fy*w+VA.Y[k]*ma+VO.Y[k]*mo;fb=Math.max(0,Math.min(1,fb*w+VA.B[k]*ma+VO.B[k]*mo));
         // un point trop loin de sa place ne traverse pas la bouche : il s'estompe ici et réapparaît là-bas
         if(f){const fa=f&1?a:0,fo=f&2?o:0;fb*=1-fa-fo;ghost.push(k,fa,fo,e)}}}
-      // tête : petits mouvements lents, plus vifs quand il parle, pivot au cou ; la profondeur donne un léger effet 3D
-      {const sp=state==="speak"?1:0,yaw=.55*Math.sin(t*.37)+.3*Math.sin(t*.91+1.3)+sp*(.35*Math.sin(t*1.7)+.5*nod),roll=.016*Math.sin(t*.43+.5)+.008*Math.sin(t*1.13)+sp*.01*Math.sin(t*2.1),
-        br=.0028*Math.sin(t*1.25),dx=fx-.5,dy=fy-.78,cr=Math.cos(roll),sr=Math.sin(roll);
-        fx=.5+dx*cr-dy*sr+yaw*.011*p.depth;fy=.78+dx*sr+dy*cr-br*(.78-fy)+nod*.006*(.3+p.depth)+sp*.0025*Math.sin(t*3.1)*p.depth}
+      // tête : seuls le visage et les cheveux proches bougent (épaules et fond fixes), mouvements lents et irréguliers
+      if(p.hd>0){const sp=state==="speak"?1:0,hd=p.hd,
+          n1=Math.sin(t*.29)*.6+Math.sin(t*.71+1.1)*.3+Math.sin(t*1.33+2.3)*.1,n2=Math.sin(t*.23+.7)*.6+Math.sin(t*.61+2.9)*.3+Math.sin(t*1.19)*.1,
+          roll=(.0045*n1+sp*.003*Math.sin(t*1.9))*hd,ox=(.0022*n2+sp*.0012*Math.sin(t*1.3))*hd,oy=(.0012*Math.sin(t*1.25)+nod*.0035+sp*.0008*Math.sin(t*2.7))*hd,
+          dx=fx-.5,dy=fy-.72,cr=Math.cos(roll),sr=Math.sin(roll);
+        fx=.5+dx*cr-dy*sr+ox+n2*.0025*p.depth;fy=.72+dx*sr+dy*cr+oy}
+      // cheveux : mèches qui ondulent, plus fort vers les pointes, chaque côté à son rythme
+      if(p.hw>0){const s=fx<.5?0:1.9,w=p.hw*(.35+.65*sm(.3,.95,fy));
+        fx+=w*1.5*(.0045*Math.sin(t*.9+fy*7+s)+.002*Math.sin(t*1.7+fy*15+s*1.3)+.0012*Math.sin(t*2.6+fx*20));
+        fy+=w*.0018*Math.sin(t*1.1+fx*9+s)}
       fy+=open*.042*p.jaw;fy-=open*.007*p.up;
-      fx+=look[0]*.025*p.depth;fy+=look[1]*.015*p.depth;
+      fx+=look[0]*.01*p.depth*p.hd;fy+=look[1]*.006*p.depth*p.hd;
       if(mix>.01){fx+=mix*.0025*Math.sin(t*4+p.ph*3);fy+=mix*.0025*Math.cos(t*3.6+p.ph*2)}
       const tw=.75+.25*Math.sin(t*2+p.ph*5);
       const bx=W/2+(fx-.5)*S,by=H/2+(fy-.5)*S;
-      x=ax+(bx-ax)*e;y=ay+(by-ay)*e;al+=Math.min(1,(.12+fb*.95)*tw)*e;rad=rad+(.5+fb*.9-rad)*e;
+      x=ax+(bx-ax)*e;y=ay+(by-ay)*e;al+=Math.min(1,(.12+fb*.95)*tw)*e*p.edge;rad=rad+(.5+fb*.9-rad)*e;
     }
     if(al<.02)continue;
     put(x,y,rad,al);
