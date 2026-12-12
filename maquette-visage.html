@@ -44,7 +44,7 @@ nav button:focus-visible,#c:focus-visible{outline:2px solid var(--g);outline-off
 <button data-v="a" aria-pressed="false">« a »</button>
 <button data-v="o" aria-pressed="false">« o »</button>
 </nav>
-<script src="img/visage/points.js"></script>
+<script src="img/visage/points.js?v=7"></script>
 <script>
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const C=[3,249,137],T=[127,247,255];
@@ -60,7 +60,7 @@ function decode(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=
   for(let i=0;i<n;i++){X[i]=dv.getUint16(i*2,true)/65535;Y[i]=dv.getUint16(n*2+i*2,true)/65535;B[i]=u[n*4+i]/255}return{n,X,Y,B}}
 const DATA={homme:decode(FACEPTS.homme),femme:decode(FACEPTS.femme)};
 // Formes de bouche de la femme : le point k de la bouche a une place en « a » et une en « o »
-const VA=decode(FACEPTS.femmeA),VO=decode(FACEPTS.femmeO),M0=FACEPTS.femmeM0,VF=Uint8Array.from(atob(FACEPTS.femmeF),c=>c.charCodeAt(0));
+const VA=decode(FACEPTS.femmeA),VO=decode(FACEPTS.femmeO),M0=FACEPTS.femmeM0,VF=FACEPTS.femmeF?Uint8Array.from(atob(FACEPTS.femmeF),c=>c.charCodeAt(0)):new Uint8Array(4000);
 const N=DATA.homme.n,P=[];
 for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.399963;P.push({ox:Math.cos(a)*r,oy:y,oz:Math.sin(a)*r,ph:Math.random()*6.283,orb:Math.random()<1/14,d:Math.random(),fx:0,fy:0,fb:0,jaw:0,up:0})}
 // visage choisi : chaque particule reçoit sa place (dans un ordre mélangé, pour un passage vivant)
@@ -111,6 +111,8 @@ function visTarget(now){if(pose!=="auto")return pose==="a"?[1,0]:pose==="o"?[0,1
   let sa=0,so=0;for(const[d,w]of[[-90,.12],[-45,.22],[0,.3],[45,.22],[95,.14]]){const e=trackAt(tc+d);sa+=e.a*w;so+=e.o*w}
   const g=.72+.42*hash(Math.floor(tc/170));return[sa*g,so*g]}
 let speaking=false;const ghost=[];
+const QL=24,QB=[...Array(QL)].map(()=>new Float32Array((N+4000)*3)),QN=new Int32Array(QL);
+function put(x,y,r,al){const q=Math.min(QL-1,Math.max(0,Math.round(Math.min(1,al)*QL)-1)),n=QN[q];if(n+3>QB[q].length)return;const b=QB[q];b[n]=x;b[n+1]=y;b[n+2]=r;QN[q]=n+3}
 let state="idle",face=0,energy=0,target=0,spin=0,mix=0,look=[0,0],lookT=[0,0],mouse=null,last=performance.now(),t0=last,speakEnv=0;
 cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]});
 cv.addEventListener("pointerleave",()=>mouse=null);
@@ -147,12 +149,13 @@ function frame(now){
       x=ax+(bx-ax)*e;y=ay+(by-ay)*e;al+=Math.min(1,(.12+fb*.95)*tw)*e;rad=rad+(.5+fb*.9-rad)*e;
     }
     if(al<.02)continue;
-    ctx.fillStyle=`rgba(${cr},${cg},${cb},${Math.min(1,al)})`;ctx.fillRect(x-rad/2,y-rad/2,rad,rad);
+    put(x,y,rad,al);
   }
   for(let g=0;g<ghost.length;g+=4){const k=ghost[g],fa=ghost[g+1],fo=ghost[g+2],e=ghost[g+3];
     for(const[D,w]of[[VA,fa],[VO,fo]]){if(w<.02)continue;const fx=D.X[k]+look[0]*.025*.6,fy=D.Y[k]+look[1]*.015*.6+nod*.0035;const bx=W/2+(fx-.5)*S,by=H/2+(fy-.5)*S,b=D.B[k],al=Math.min(1,(.12+b*.95))*w*e,rad=.5+b*.9;
-      ctx.fillStyle=`rgba(${cr},${cg},${cb},${al})`;ctx.fillRect(bx-rad/2,by-rad/2,rad,rad)}}
+      put(bx,by,rad,al)}}
   ghost.length=0;
+  for(let q=0;q<QL;q++){const n=QN[q];if(!n)continue;ctx.fillStyle=`rgba(${cr},${cg},${cb},${((q+1)/QL).toFixed(3)})`;const b=QB[q];for(let i=0;i<n;i+=3){const r=b[i+2];ctx.fillRect(b[i]-r/2,b[i+1]-r/2,r,r)}QN[q]=0}
   ctx.globalCompositeOperation="source-over";requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
