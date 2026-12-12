@@ -380,6 +380,7 @@ body.vwo{overflow:hidden}
 @media(max-width:600px){.vwa button:not(.p):not(.ic){display:none}.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ftm{padding:8px 10px 10px}.ftr span{display:none}.pg{padding:12px 14px}.pg b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fvg,.fv-run::after,.fv.wait::before,.fst i.cur,#fvw{animation:none}.fvg+.fvg{display:none}.fv img,.fv video,.vwm img,.vwm video,.pg,.ft{transition:none;transform:none}}
 </style>
+<style>.gbtn{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #fff;border-radius:0;background:#fff;color:#1f1f1f;font:600 15px var(--m);cursor:pointer;margin:4px 0 2px}.gbtn svg{width:19px;height:19px;flex:none}.gbtn:hover{background:#f2f2f2}.gbtn:focus-visible{outline:2px solid var(--g);outline-offset:3px}.gor{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:var(--mu,#84948a);font-size:12.5px}.gor:before,.gor:after{content:"";flex:1;height:1px;background:var(--ln,#1d3a2b)}</style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -609,12 +610,17 @@ function openMod(mode){M.mode=mode||"up";renderMod();$("#mod").classList.add("on
 function closeMod(){$("#mod").classList.remove("on");lenis&&lenis.start()}
 function renderMod(){const m=M.mode,t={up:"Créer un compte",in:"Se connecter",reset:"Mot de passe oublié",new:"Nouveau mot de passe"}[m];
 $("#mbox").innerHTML=`<h2 id="mt">${t}</h2>${m==="up"?`<p class="mu">Un compte est nécessaire, même pour le plan gratuit.</p>`:""}
+${(m==="up"||m==="in")&&OAUTH.google?`<button class="gbtn" data-a="google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.650z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.930-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuer avec Google</button><div class="gor"><span>ou avec ton e-mail</span></div>`:""}
 ${m==="up"?`<div class="fld"><label for="nm">Nom</label><input id="nm" autocomplete="name"></div>`:""}
 ${m!=="new"?`<div class="fld"><label for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="email"></div>`:""}
 ${m==="up"||m==="in"||m==="new"?`<div class="fld"><label for="pw">${m==="new"?"Nouveau mot de passe":"Mot de passe"}</label><input id="pw" type="password" autocomplete="${m==="in"?"current-password":"new-password"}"></div>`:""}
 <button class="p" data-a="submit" style="width:100%">${{up:"Créer mon compte",in:"Me connecter",reset:"Envoyer le lien",new:"Enregistrer"}[m]}</button>
 <div class="fe" id="mm" role="alert"></div>
 <p style="margin:8px 0 0;font-size:13px">${m==="up"?`Déjà un compte ? <a href="#" data-a="auth" data-m="in" style="color:var(--g)">Se connecter</a>`:m==="in"?`Pas de compte ? <a href="#" data-a="auth" data-m="up" style="color:var(--g)">Créer un compte</a> · <a href="#" data-a="auth" data-m="reset" style="color:var(--g)">Mot de passe oublié</a>`:""}</p>`}
+// Connexion avec Google : le bouton n'apparaît que si Google est activé dans Supabase (réglages publics de l'authentification)
+const OAUTH={google:false};
+(async()=>{try{const r=await fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}});const j=await r.json();OAUTH.google=!!(j&&j.external&&j.external.google);if(OAUTH.google&&$("#mod")&&$("#mod").classList.contains("on"))renderMod()}catch(e){}})();
+async function googleIn(){if(!sb)return mmsg(ERR.offline);mmsg("");const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)mmsg("Connexion Google impossible pour le moment.")}
 const mmsg=(t,ok)=>{const e=$("#mm");if(e){e.textContent=t;e.className="fe"+(ok?" ok":"")}};
 async function submit(){if(!sb)return mmsg(ERR.offline);const m=M.mode,em=($("#em")||{}).value?.trim()||"",pw=($("#pw")||{}).value||"",nm=($("#nm")||{}).value?.trim()||"";mmsg("");
 if(m!=="new"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return mmsg("Adresse e-mail invalide.");
@@ -1055,7 +1061,7 @@ const ci=$("#ci");if(ci){ci.value=ct;ci.oninput=()=>{ci.style.height="auto";ci.s
 if(S.tab===0&&S.hist.length)lenis?lenis.scrollTo("bottom"):scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
 function send(){const t=($("#in")||{}).value;if(!t||!t.trim()||S.busy)return;S.hist.push({r:"u",t:t.trim()});S.bp=null;S.analysis=null;S.stage="idle";runAnalyze()}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(b.tagName==="A")e.preventDefault();
-if(a==="auth")openMod(b.dataset.m);else if(a==="submit")submit();
+if(a==="auth")openMod(b.dataset.m);else if(a==="submit")submit();else if(a==="google")googleIn();
 else if(a==="sc")go(document.getElementById(b.dataset.t));
 else if(a==="home")lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:"smooth"})
 else if(a==="sw"){SW[+b.dataset.i]^=1;b.classList.toggle("on");b.setAttribute("aria-pressed",!!SW[+b.dataset.i]);lg()}
