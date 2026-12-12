@@ -363,6 +363,22 @@ body.lite .orbrow .pill,body.lite .cxh .pill{background:rgba(255,255,255,.6)}
 .fle{margin-top:18px;padding:26px 20px;border:1px dashed var(--ln);border-radius:18px;text-align:center}
 .fle p{margin:0 0 14px;color:var(--mu)}
 .fle .dlc{justify-content:center}
+/* onglet bilan : la semaine racontée par le JARVIS, puis le relevé */
+.rcp .flh{margin-bottom:6px}
+.rcp .rsw{display:flex;gap:8px;flex-wrap:wrap}
+.rcl{margin:22px 0 6px;font:500 clamp(20px,3.2vw,30px)/1.35 var(--d);color:var(--tx);max-width:34em;text-wrap:pretty}
+.rcl .rn{color:var(--g);font-weight:700;font-variant-numeric:tabular-nums}
+.rcl+.mu{margin:0 0 22px;font-size:13.5px}
+.rcr{list-style:none;margin:0 0 22px;padding:0;max-width:560px}
+.rcr li{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:14px}
+.rcr li i{flex:1;border-bottom:1px dotted var(--ln);transform:translateY(-4px)}
+.rcr li b{font:600 16px var(--k);color:var(--g);font-variant-numeric:tabular-nums}
+.rch{list-style:none;margin:0 0 18px;padding:0 0 0 14px;border-left:1px solid var(--ln)}
+.rch li{position:relative;padding:0 0 12px;font-size:14px;overflow-wrap:anywhere}
+.rch li::before{content:"";position:absolute;left:-18px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--g)}
+.rch time{display:block;font:500 11.5px var(--k);color:var(--mu);letter-spacing:.02em}
+.rcw{margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rcn{font-size:12.5px;color:var(--mu);max-width:560px}
 /* visionneuse */
 #fvw{position:fixed;inset:0;z-index:1200;display:grid;animation:vwin .3s var(--e)}
 @keyframes vwin{from{opacity:0}}
@@ -678,7 +694,7 @@ S.busy=false;S.stage=S.newId?"built":"done";await loadMine();draw()}
 /* Tableau de bord : un JARVIS ouvert, ses tests, sa discussion, ses accès */
 async function openJ(id){S.sel=id;S.err="";S.tab=1;draw();
 const[rep,tl,cs,cv]=await Promise.all([eng("orchestrate_status",{jarvis_id:id}).catch(()=>null),sb.from("jarvis_tools").select("tool_key,capability,enabled").eq("jarvis_id",id).order("tool_key"),sb.from("consents").select("capability,granted,mode").eq("jarvis_id",id).order("capability"),loadConvs(id).catch(()=>(S.convs[id]=[]))]);
-if(rep)S.rep[id]=rep;S.acc[id]={tools:tl.data||[],cons:cs.data||[],log:[]};loadLog(id);loadSvc();
+if(rep)S.rep[id]=rep;S.acc[id]={tools:tl.data||[],cons:cs.data||[],log:[]};loadLog(id);loadSvc();if(S.dtab===6)loadRecap();
 const conv=cv&&cv.find(x=>!x.private);if(conv&&!S.chat[id]){const{data:ms}=await sb.from("messages").select("role,content").eq("conversation_id",conv.id).order("id",{ascending:false}).limit(200);S.chat[id]={conv:conv.id,priv:!!conv.private,msgs:(ms||[]).reverse().map(m=>({r:m.role==="user"?"u":"a",t:m.content}))}}
 draw();if(rep&&!rep.done&&!S.busy)buildJ(id,false)}
 async function buildJ(id,restart){if(S.busy)return;S.busy=true;S.err="";draw();try{await buildLoop(id,restart,rep=>{S.rep[id]=rep;draw()})}catch(e){fail(e)}S.busy=false;await loadMine();draw()}
@@ -860,7 +876,7 @@ let h=`<div class="jo" aria-label="Tes JARVIS">${S.mine.map(x=>{const on=x.id===
 if(!j)return h+`<p class="mu" style="text-align:center">Choisis un JARVIS pour discuter avec lui, voir ses tests et gérer ses accès.</p>`;
 const r=S.rep[j.id],run=!!(r&&!r.done),ready=j.status==="ready"||!!(r&&r.status==="ready");
 return h+`<div class="dp" style="${jVars(j)}">
-<div class="tabs sub">${["discuter","tests","accès","plan","mémoire","fichiers"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV,filesV][Math.min(S.dtab,5)](j,r,ready,run)}
+<div class="tabs sub">${["discuter","tests","accès","plan","mémoire","fichiers","bilan"].map((t,i)=>`<button class="${S.dtab===i?"on":""}" data-a="dtab" data-i="${i}">${t}</button>`).join("")}</div>${[chatV,testsV,accessV,planJ,memV,filesV,recapV][Math.min(S.dtab,6)](j,r,ready,run)}
 ${S.look?`<div class="lkbk" data-a="lookx"></div><aside class="lkd" style="${jVars(j)}" role="dialog" aria-modal="true" aria-label="Réglages de ${esc(j.name)}"><div class="lkh"><b>${esc(j.name)}</b><button data-a="lookx" aria-label="Fermer">×</button></div><div class="lktb" role="tablist"><button role="tab" data-a="lktab" data-v="app" aria-selected="${S.lkTab!=="perso"}">apparence</button><button role="tab" data-a="lktab" data-v="perso" aria-selected="${S.lkTab==="perso"}">personnalité</button></div>${S.lkTab==="perso"?persoV(j):lookV(j)}</aside>`:""}</div>`}
 /* Barre latérale : conversations du JARVIS, groupées par date, recherche, nouvelle, privée, oublier */
 const CGRP=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),x=new Date(d),k=(a-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5;return k<=0?"aujourd’hui":k<=1?"hier":k<=7?"7 derniers jours":k<=30?"30 derniers jours":"plus ancien"};
@@ -1024,6 +1040,48 @@ function tileV(f){const k=kindOf(f.format),id=esc(f.id),nm=esc(f.name),fresh=Dat
 function filesV(j){const l=(S.files||{})[j.id];if(!l)return`<p class="mu">Chargement…</p>`;const cnt={all:l.length,img:0,vid:0,doc:0};l.forEach(f=>cnt[kindOf(f.format)]++);let ff=S.ff||"all";if(ff!=="all"&&!cnt[ff])ff="all";const shown=ff==="all"?l:l.filter(f=>kindOf(f.format)===ff);
   return`<div class="ai"><div class="flh"><div><h4>fichiers</h4><p class="mu">${l.length?`Ce que ${esc(j.name)} a créé pour toi. Touche un fichier pour l’ouvrir en grand.`:`Ce que ${esc(j.name)} crée pour toi arrive ici.`}</p></div>${l.length?`<div class="flf" role="tablist" aria-label="Filtrer les fichiers">${[["all","Tout"],["img","Images"],["vid","Vidéos"],["doc","Documents"]].filter(([k])=>k==="all"||cnt[k]).map(([k,t])=>`<button role="tab" aria-selected="${ff===k}" data-a="ff" data-k="${k}">${t}<sup>${cnt[k]}</sup></button>`).join("")}</div>`:""}</div>
   ${l.length?`<ul class="fg">${shown.map(tileV).join("")}</ul>`:`<div class="fle"><p>Rien pour l’instant. Demande-lui par exemple :</p><div class="dlc"><button data-a="fask" data-t="Fais-moi un plan de ma semaine en PDF.">un plan de la semaine en PDF</button><button data-a="fask" data-t="Fais-moi un tableau Excel de mon budget du mois.">un tableau de budget</button><button data-a="fask" data-t="Crée une image de ">une image</button><button data-a="fask" data-t="Crée une courte vidéo de ">une courte vidéo</button></div></div>`}${S.err?`<p class="er">${esc(S.err)}</p>`:""}${S.ok?`<p style="color:var(--g)" role="status">${esc(S.ok)}</p>`:""}</div>`}
+// ===== Bilan de la semaine : seulement ce que le journal prouve, rien d'estimé =====
+const RTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){return"UTC"}})();
+const rKey=()=>`${S.rall?"all":S.sel}:${S.rw||0}`;
+async function loadRecap(){S.recap=S.recap||{};const k=rKey();draw();const{data,error}=await sb.rpc("my_week_recap",{p_jarvis:S.rall?null:S.sel,p_weeks_ago:S.rw||0,p_tz:RTZ});S.recap[k]=error?{err:1}:data;if(rKey()===k)draw()}
+const pl=(n,a,b)=>n>1?b:a;
+// Chaque ligne : [nombre, morceau de phrase (le JARVIS parle), libellé du relevé].
+function recapItems(d){const A=d.actions||{},M=d.messages||{},out=[],add=(n,f,l)=>{if(n>0)out.push([n,f,l])};
+  const ex=d.mail_seen_exact?"":"au moins ";
+  if(d.mail_seen>0)add(d.mail_seen,n=>`parcouru ${ex}<b class="rn">${n}</b> ${pl(n,"e\u2011mail","e\u2011mails")}`,`e-mails parcourus${ex?" (au moins)":""}`);
+  else add(A["mail.read"]||0,n=>`ouvert ta boîte mail <b class="rn">${n}</b> fois`,"lectures de ta boîte mail");
+  add(A["mail.draft"]||0,n=>`préparé <b class="rn">${n}</b> ${pl(n,"brouillon","brouillons")}`,"brouillons préparés");
+  add(A["mail.send"]||0,n=>`envoyé <b class="rn">${n}</b> ${pl(n,"e\u2011mail","e\u2011mails")}`,"e-mails envoyés");
+  add(A["cal.create"]||0,n=>`ajouté <b class="rn">${n}</b> rendez-vous à ton agenda`,"rendez-vous ajoutés");
+  add(A["cal.read"]||0,n=>`regardé ton agenda <b class="rn">${n}</b> fois`,"consultations de l’agenda");
+  add(A["web.search"]||0,n=>`fait <b class="rn">${n}</b> ${pl(n,"recherche","recherches")} sur le web`,"recherches web");
+  add(A["web.read"]||0,n=>`lu <b class="rn">${n}</b> ${pl(n,"page web","pages web")}`,"pages web lues");
+  add(A["files.create"]||0,n=>`créé <b class="rn">${n}</b> ${pl(n,"fichier","fichiers")}`,"fichiers créés");
+  add(A["files.image"]||0,n=>`créé <b class="rn">${n}</b> ${pl(n,"image","images")}`,"images créées");
+  add(A["files.video"]||0,n=>`créé <b class="rn">${n}</b> ${pl(n,"vidéo","vidéos")}`,"vidéos créées");
+  add(A["files.email"]||0,n=>`envoyé <b class="rn">${n}</b> ${pl(n,"fichier","fichiers")} par e-mail`,"fichiers envoyés par e-mail");
+  add(A["files.drive"]||0,n=>`rangé <b class="rn">${n}</b> ${pl(n,"fichier","fichiers")} dans ton Drive`,"fichiers rangés dans Drive");
+  add(A["home.control"]||0,n=>`agi <b class="rn">${n}</b> fois dans ta maison`,"actions dans ta maison");
+  add(M.asked||0,n=>`répondu à <b class="rn">${n}</b> de tes messages`,"messages auxquels il a répondu");
+  add(d.memory_learned||0,n=>`retenu <b class="rn">${n}</b> ${pl(n,"chose","choses")} sur toi`,"souvenirs ajoutés");
+  return out}
+function recapLine(d,j){const it=recapItems(d),when=(S.rw||0)?"La semaine dernière":"Depuis lundi";
+  if(!it.length)return (S.rw||0)?"La semaine dernière a été calme : rien à signaler.":S.rall?`${when}, tes JARVIS n’ont encore rien fait pour toi.`:`${when}, je n’ai encore rien fait pour toi.`;
+  const parts=it.slice(0,4).map(([n,f])=>f(n)),last=parts.pop();
+  const list=parts.length?`${parts.join(", ")} et ${last}`:last;
+  return S.rall?`${when}, tes JARVIS ont ${list}.`:`${when}, j’ai ${list}.`}
+const rWhen=t=>{try{return new Date(t).toLocaleString("fr-FR",{weekday:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
+function recapV(j){const d=(S.recap||{})[rKey()],sw=`<div class="rsw"><div class="flf" role="tablist" aria-label="Semaine">${[[0,"cette semaine"],[1,"semaine dernière"]].map(([k,t])=>`<button role="tab" aria-selected="${(S.rw||0)===k}" data-a="rw" data-k="${k}">${t}</button>`).join("")}</div>${S.mine.length>1?`<div class="flf" role="tablist" aria-label="Quels JARVIS">${[["0",esc(j.name)],["1","tous mes JARVIS"]].map(([k,t])=>`<button role="tab" aria-selected="${(S.rall?"1":"0")===k}" data-a="rall" data-k="${k}">${t}</button>`).join("")}</div>`:""}</div>`;
+  let h=`<div class="ai rcp"><div class="flh"><div><h4>bilan</h4><p class="mu">Ce que ${S.rall?"tes JARVIS ont":esc(j.name)+" a"} fait pour toi, semaine par semaine.</p></div>${sw}</div>`;
+  if(!d)return h+`<p class="mu">Chargement…</p></div>`;
+  if(d.err)return h+`<p class="er">Le bilan n’a pas pu être calculé. Réessaie dans un instant.</p></div>`;
+  const it=recapItems(d),hl=d.highlights||[];
+  h+=`<p class="rcl">${recapLine(d,j)}</p>`;
+  if(!it.length)h+=`<p class="mu">Confie-${S.rall?"leur":"moi"} tes e-mails, ton agenda ou une recherche : tout ce qui est fait pour toi apparaîtra ici.</p>`;
+  if(it.length)h+=`<ul class="rcr" aria-label="Relevé de la semaine">${it.map(([n,,l])=>`<li><span>${l}</span><i aria-hidden="true"></i><b>${n}</b></li>`).join("")}</ul>`;
+  if(d.pending>0||d.failed>0)h+=`<div class="rcw">${d.pending>0?`<button class="p" data-a="rgo">${d.pending} ${pl(d.pending,"action attend","actions attendent")} ton accord</button>`:""}${d.failed>0?`<span class="mu" style="font-size:13px">${d.failed} ${pl(d.failed,"action n’a pas abouti","actions n’ont pas abouti")} : rien n’a été fait pour ${pl(d.failed,"elle","elles")}.</span>`:""}</div>`;
+  if(hl.length)h+=`<h4 style="margin:0 0 10px">les derniers gestes</h4><ul class="rch">${hl.map(x=>`<li><time datetime="${esc(x.at)}">${esc(rWhen(x.at))}${S.rall?` · ${esc(x.jarvis)}`:""}</time>${esc(x.what)}</li>`).join("")}</ul>`;
+  return h+`<p class="rcn">Chiffres tirés du journal de tes JARVIS, sans estimation : une action qui a échoué n’est pas comptée. Les conversations privées ne sont jamais comptées.</p></div>`}
 // Les vidéos de la galerie se lancent au survol.
 document.addEventListener("pointerover",e=>{const v=e.target.closest&&e.target.closest(".ft.k-vid");if(!v)return;const m=v.querySelector("video.ld");if(m&&m.paused){m.play().catch(()=>{})}});
 document.addEventListener("pointerout",e=>{const v=e.target.closest&&e.target.closest(".ft.k-vid");if(!v||v.contains(e.relatedTarget))return;const m=v.querySelector("video");if(m&&!m.paused){m.pause();try{m.currentTime=.1}catch(_){}}});
@@ -1094,10 +1152,10 @@ else if(a==="cs"){const k=b.dataset.k;S.consent[k]=!S.consent[k];draw()}
 else if(a==="save")createJarvis();
 else if(a==="new"){S.hist=[];S.analysis=null;S.bp=null;S.bpId=null;S.build=null;S.newId=null;S.stage="idle";S.err="";S.saved="";S.tab=0;draw()}
 else if(a==="open"){S.dtab=0;S.look=false;openJ(b.dataset.id)}
-else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel);if(S.dtab===5&&S.sel)loadFiles(S.sel)}
+else if(a==="dtab"){S.dtab=+b.dataset.i;S.err="";S.ok="";draw();if(S.dtab===4&&S.sel&&!memOff())loadMem(S.sel);if(S.dtab===5&&S.sel)loadFiles(S.sel);if(S.dtab===6&&S.sel)loadRecap()}
 else if(a==="dlf")dlFile(b.dataset.id);
 else if(a==="rmf"){const id=b.dataset.id;await rmFile(id);if($("#fvw")&&!((S.files||{})[S.sel]||[]).some(x=>x.id===id)){VW.list=VW.list.filter(x=>x.id!==id);VW.i=Math.min(VW.i,VW.list.length-1);renderVw()}}
-else if(a==="fview")fview(b.dataset.id);else if(a==="fvx")closeVw();else if(a==="fvn")vwGo(+b.dataset.d);else if(a==="fask")fask(b.dataset.t);else if(a==="fopen")fopen(b.dataset.id);else if(a==="ff"){S.ff=b.dataset.k;draw()}
+else if(a==="fview")fview(b.dataset.id);else if(a==="fvx")closeVw();else if(a==="fvn")vwGo(+b.dataset.d);else if(a==="fask")fask(b.dataset.t);else if(a==="fopen")fopen(b.dataset.id);else if(a==="ff"){S.ff=b.dataset.k;draw()}else if(a==="rw"){S.rw=+b.dataset.k;loadRecap()}else if(a==="rall"){S.rall=b.dataset.k==="1";loadRecap()}else if(a==="rgo"){S.dtab=0;draw()}
 else if(a==="newconv"){if(b.dataset.p==="1"&&!PV.dk){openPv({newp:b.dataset.id});return}S.chat[b.dataset.id]={msgs:[],priv:b.dataset.p==="1"};S.err="";S.side=false;S.histOpen=false;draw()}
 else if(a==="side"){S.side=!S.side;draw()}
 else if(a==="pvgo")pvGo();else if(a==="pvx")pvClose();else if(a==="pvlock")pvLock();else if(a==="pvreset")pvReset();
