@@ -135,7 +135,8 @@ function frame(now){
   if(state==="think")lookT=[.2*Math.sin(t*.6),-.5];else if(mouse)lookT=[mouse[0]*2,mouse[1]*2];else lookT=[.35*Math.sin(t*.33),.15*Math.sin(t*.47)];
   look[0]+=(lookT[0]-look[0])*Math.min(1,dt*2.5);look[1]+=(lookT[1]-look[1])*Math.min(1,dt*2.5);
   const S=Math.min(W,H),R=S*.33;ctx.clearRect(0,0,W,H);
-  const gl=ctx.createRadialGradient(W/2,H*.45,R*.2,W/2,H*.45,S*.6);gl.addColorStop(0,`rgba(${C},${.06+energy*.05})`);gl.addColorStop(1,`rgba(${C},0)`);ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  // lueur : elle s'éteint avant le bord du cadre, sinon on voit un carré
+  const gl=ctx.createRadialGradient(W/2,H*.48,R*.15,W/2,H*.48,S*.46);gl.addColorStop(0,`rgba(${C},${.06+energy*.05})`);gl.addColorStop(.6,`rgba(${C},${(.06+energy*.05)*.35})`);gl.addColorStop(1,`rgba(${C},0)`);ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
   const cr=Math.round(C[0]+mix*(T[0]-C[0])),cg=Math.round(C[1]+mix*(T[1]-C[1])),cb=Math.round(C[2]+mix*(T[2]-C[2]));
   const cs=Math.cos(spin),sn=Math.sin(spin),c3=Math.cos(.35),s3=Math.sin(.35),open=state==="speak"?energy:0;
