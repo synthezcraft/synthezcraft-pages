@@ -2,3 +2,4 @@ vendor/piper : @mintplex-labs/piper-tts-web 1.0.5 (licence MIT), fork de @diffus
 vendor/ort : onnxruntime-web 1.18.0, ort.wasm.min.js (licence MIT, Microsoft).
 Copiés tels quels depuis npm le 2026-12-10 pour la page test-voix.html.
 vendor/vosk/vosk.js : vosk-browser 0.0.8 (licence Apache-2.0), copié tel quel depuis npm le 2026-12-12 pour la page test-eveil.html.
+vendor/vosk/vosk-model-small-fr-0.22.tar.gz : modèle Vosk français vosk-model-small-fr-0.22 (licence Apache-2.0, Alpha Cephei), source https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip, téléchargé le 2026-12-12 et repaqueté en tar.gz (un seul dossier racine) ; vendor/vosk/mots-fr.txt : son vocabulaire (135 768 mots, un par ligne) tiré de la table de symboles de graph/Gr.fst.
