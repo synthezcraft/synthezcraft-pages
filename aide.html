@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aide · SYNTHEZCRAFT</title>
+<meta name="description" content="Une question, un blocage ? Les réponses aux soucis les plus courants avec votre JARVIS, et un formulaire pour écrire à l’équipe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Oxanium:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="s.css">
+<link rel="stylesheet" href="fx.css">
+<style>
+.fld{margin:14px 0;position:relative}.fld label{display:block;margin-bottom:6px;font-size:12px;color:var(--mu)}
+.fe{min-height:20px;margin:6px 0 10px;font-size:12px;color:var(--er)}
+.hq{border:1px solid var(--ln);background:var(--s1);padding:18px 20px 12px;position:relative}
+.hq:focus-within{border-color:var(--g2)}
+.hq-l{display:flex;align-items:center;gap:12px;font:700 clamp(17px,2.2vw,22px)/1.2 var(--d);margin-bottom:12px}
+.hq-o{position:relative;width:22px;height:22px;flex:none}
+.hq-o i{position:absolute;inset:0;border:1px solid var(--g);border-radius:50%;opacity:0;animation:hqp 2.4s var(--e) infinite}
+.hq-o i:nth-child(2){animation-delay:.8s}.hq-o i:nth-child(3){animation-delay:1.6s}
+.hq-o::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.hq.typing .hq-o i{animation-duration:.9s}
+@keyframes hqp{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.hq-r{display:flex;gap:8px}
+.hq-r input{font-size:15px;border-color:var(--ln);background:var(--bg)}
+.hq-r input::-webkit-search-cancel-button{display:none}
+.hq-n{margin:10px 0 0;font:400 11px var(--k);color:var(--mu);min-height:16px;letter-spacing:.02em}
+.hs{display:flex;flex-wrap:wrap;gap:0;margin:34px 0 0;border-bottom:1px solid var(--ln)}
+.hs button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;font-size:12px;color:var(--mu);min-height:44px}
+.hs button:hover{color:var(--tx)}
+.hs button[aria-selected=true]{color:var(--g);border-bottom-color:var(--g)}
+.hs button sup{font:400 10px var(--k);margin-left:4px;color:var(--mu)}
+.hg{margin:28px 0 0}
+.hg h2{margin:0 0 10px!important;font-size:13px!important;font-family:var(--k)!important;font-weight:400!important;color:var(--mu);letter-spacing:.06em;text-transform:lowercase}
+.hl{list-style:none;margin:0;padding:0;border:1px solid var(--ln);background:var(--s1)}
+.hl>li{border-bottom:1px solid var(--ln)}.hl>li:last-child{border-bottom:0}
+.hl details>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:15px 20px;font-size:14px;min-height:44px;transition:color .2s var(--e)}
+.hl details>summary::-webkit-details-marker{display:none}
+.hl details>summary::before{content:"+";font:400 14px var(--k);color:var(--g);width:12px;flex:none;transition:transform .3s var(--e)}
+.hl details[open]>summary::before{transform:rotate(45deg)}
+.hl details>summary:hover{color:var(--g)}
+.hl mark{background:none;color:var(--g);border-bottom:1px solid var(--g)}
+.ha{padding:0 20px 18px 46px;color:var(--mu);font-size:13px;max-width:78ch}
+.ha p{margin:0 0 10px}.ha b{color:var(--tx);font-weight:600}
+.ha a{color:var(--g)}
+.ha ol{margin:0 0 10px;padding-left:18px}.ha li{margin:3px 0}
+.hy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln);font-size:12px}
+.hy button{min-height:34px;padding:5px 12px;font-size:12px}
+.hy .ok{color:var(--g)}
+.hn{margin:28px 0 0;border:1px dashed var(--g2);padding:20px;background:var(--s1)}
+.hn p{margin:0 0 14px;max-width:62ch;color:var(--mu)}.hn b{color:var(--tx)}
+.hc{margin-top:90px;padding-top:10px;scroll-margin-top:80px}
+.hc h2{margin-top:0!important}
+#hf{max-width:720px}
+.hf-g{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hf-c{position:absolute;right:8px;bottom:8px;font:400 10px var(--k);color:var(--mu);pointer-events:none}
+#hf textarea{resize:vertical;min-height:140px;padding-bottom:24px}
+#hf select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--g) 50%),linear-gradient(135deg,var(--g) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+#hf input:focus,#hf textarea:focus,#hf select:focus,.hq-r input:focus{outline:none;border-color:var(--g)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hok{max-width:720px;border:1px solid var(--g2);background:var(--s1);padding:22px}
+.hok-t{font:700 20px var(--d);color:var(--g);margin:0 0 8px}
+.hok:focus{outline:none}
+.hc.flash #hfm{border-color:var(--g);box-shadow:0 0 0 3px rgba(3,249,137,.15)}
+@media(max-width:620px){.hf-g{grid-template-columns:1fr}.ha{padding-left:20px}.hq{padding:16px 14px 10px}.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hs button{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.hq-o i{animation:none;opacity:.35}.hl details>summary::before{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><div class="w"><a class="logo" href="index.html" aria-label="SYNTHEZCRAFT, accueil"><svg viewBox="0 0 538 270" aria-hidden="true"><path d="M51.5 267.1C62.5 256.9 107.4 221.6 112.5 219.2C126.9 212.3 120.6 212.7 225.0 212.1L319.5 211.5L326.9 208.6C344.0 201.8 360.4 187.1 368.3 171.2C378.6 150.7 376.5 134.2 362.3 123.4C355.3 118.1 353.9 118.0 275.7 118.0L203.5 117.9L218.0 104.0C228.8 93.6 234.2 89.2 239.0 86.8L245.5 83.5L357.0 83.2C418.3 83.1 483.8 83.1 502.4 83.2L536.4 83.5L513.4 104.0C500.8 115.3 481.3 132.8 470.0 143.0C451.2 159.9 385.8 218.4 356.5 244.4C342.8 256.6 329.8 263.9 317.5 266.5C309.4 268.2 49.8 268.8 51.5 267.1ZM6.5 179.1C20.5 165.5 48.3 138.9 71.5 117.0C95.3 94.5 106.8 83.7 156.7 36.3C181.0 13.2 192.5 6.0 210.1 3.0C214.6 2.3 259.1 2.0 358.9 2.2L501.2 2.5L473.9 25.0C443.4 50.2 442.8 50.6 434.7 53.2C429.1 54.9 422.8 55.0 321.2 55.0C250.9 55.0 211.9 55.4 209.0 56.1C196.4 59.0 186.7 67.0 133.2 118.2C124.5 126.6 123.0 130.4 126.0 136.1C128.7 141.0 127.2 140.9 212.2 141.1L291.5 141.2L282.0 150.1C258.1 172.7 250.6 179.3 246.2 181.3L241.5 183.5L121.5 183.8L1.5 184.0L6.5 179.1Z"/></svg><svg class="wd" viewBox="0 0 918 58" aria-hidden="true"><path d="M17.6 55.2L3.0 54.9L3.0 50.0L3.0 45.0L23.4 45.0C47.6 45.0 49.0 44.7 49.0 39.0C49.0 33.5 47.4 33.0 27.7 33.0C10.2 33.0 8.2 32.5 4.6 27.7C1.8 23.9 1.7 11.7 4.4 7.6C7.7 2.5 10.7 2.0 36.5 2.0L60.0 2.0L60.0 7.5L60.0 13.0L38.2 13.2L16.5 13.5L16.5 18.0L16.5 22.5L34.5 23.0C48.8 23.4 53.1 23.9 55.6 25.2C64.6 30.1 64.1 49.2 54.9 53.7C52.1 55.0 38.2 55.6 17.6 55.2ZM159.6 55.3C159.5 55.2 159.6 45.5 159.7 33.8C159.8 22.1 159.9 10.1 160.0 7.2L160.0 2.0L167.4 2.0L174.8 2.0L183.1 11.2C198.7 28.7 208.4 39.0 209.2 39.0C209.6 39.0 210.0 30.7 210.0 20.5L210.0 2.0L216.0 2.0L222.0 2.0L222.0 28.5L222.0 55.0L214.6 55.0L207.1 55.0L190.4 36.5C175.5 19.9 171.7 16.3 172.1 18.8C172.2 19.2 172.2 27.4 172.1 37.2L172.0 54.8L165.9 55.2C162.6 55.3 159.7 55.4 159.6 55.3ZM316.7 55.4C316.3 55.0 316.0 42.8 316.0 28.3L316.0 2.0L322.5 2.0L329.0 2.0L329.0 12.5L329.0 23.0L346.0 23.0L363.0 23.0L363.0 12.5L363.0 2.0L369.5 2.0L376.0 2.0L376.0 28.5L376.0 55.0L372.0 55.2C362.5 55.6 363.6 56.8 363.0 44.5L362.5 33.5L346.0 33.5L329.5 33.5L329.2 44.2L328.9 55.0L326.1 55.0C324.5 55.0 322.0 55.3 320.4 55.6C318.8 55.9 317.2 55.8 316.7 55.4ZM407.8 55.2L398.0 54.9L398.0 28.5L398.0 2.0L425.0 2.0L452.0 2.0L452.0 7.5L452.0 13.0L431.5 13.0L411.0 13.0L411.0 18.0L411.0 23.0L429.2 23.2L447.5 23.5L447.8 28.2L448.1 33.0L429.8 33.2L411.5 33.5L411.2 39.2L410.9 45.0L431.5 45.0L452.0 45.0L452.0 50.0L452.0 54.9L434.8 55.2C425.3 55.4 413.1 55.4 407.8 55.2ZM482.5 55.3L470.5 54.9L470.8 49.6L471.2 44.2L489.3 28.9L507.5 13.5L489.5 13.0L471.5 12.5L471.2 7.2L470.9 2.0L498.4 2.0L526.0 2.0L526.0 7.4L526.0 12.9L507.5 28.2C497.3 36.6 489.0 43.8 489.0 44.2C489.0 44.7 497.3 45.0 507.5 45.0L526.0 45.0L526.0 50.0L526.0 55.0L514.6 55.0C508.4 55.0 501.3 55.1 498.9 55.3C496.5 55.5 489.1 55.5 482.5 55.3ZM564.0 55.0C546.6 54.2 545.1 51.9 545.0 28.0C545.0 2.3 545.4 2.0 578.2 2.0L601.0 2.0L601.0 7.5L601.0 13.0L581.1 13.0C556.3 13.0 558.0 11.8 558.0 29.0C558.0 46.0 556.5 45.0 581.7 45.0L601.0 45.0L601.0 50.0C601.0 54.7 600.9 55.0 598.2 55.2C591.8 55.5 573.7 55.5 564.0 55.0ZM620.4 55.1C620.2 54.9 620.0 42.8 620.0 28.3L620.0 2.0L645.6 2.0C679.9 2.0 681.0 2.6 681.0 19.5C681.0 25.1 680.5 29.1 679.5 30.9C678.1 33.7 672.7 37.0 669.6 37.0C667.2 37.0 667.5 37.8 673.8 45.4C682.2 55.6 682.2 55.0 673.7 55.0L666.3 55.0L661.2 48.2C652.7 36.9 652.9 37.0 644.7 37.0C632.8 37.0 633.0 36.9 633.0 46.5L633.0 54.8L626.9 55.2C623.6 55.3 620.6 55.3 620.4 55.1ZM786.4 55.1C786.2 54.9 786.0 42.8 786.0 28.3L786.0 2.0L813.5 2.0L841.0 2.0L841.0 7.5L841.0 13.0L820.0 13.0L799.0 13.0L799.0 18.0L799.0 23.0L817.5 23.0L836.0 23.0L836.0 28.5L836.0 34.0L817.5 34.0L799.0 34.0L799.0 44.4L799.0 54.8L792.9 55.2C789.6 55.3 786.6 55.3 786.4 55.1ZM879.9 55.6C879.7 55.3 879.6 47.8 879.7 38.8C879.8 29.8 879.7 20.4 879.4 17.8L878.8 13.0L867.9 13.0L857.0 13.0L857.0 7.5L857.0 2.0L886.5 2.0L916.0 2.0L916.0 7.5L916.0 13.0L904.5 13.0L893.0 13.0L893.0 34.0L893.0 55.0L888.1 55.0C885.4 55.0 882.5 55.2 881.8 55.5C881.0 55.8 880.2 55.9 879.9 55.6ZM103.0 45.0L103.0 34.9L91.3 20.2C84.9 12.1 79.0 4.7 78.2 3.8C76.8 2.1 77.1 2.0 84.2 2.0L91.8 2.0L100.2 12.7C104.7 18.6 109.0 23.5 109.7 23.7C110.3 24.0 114.8 19.1 119.6 13.1L128.3 2.0L135.7 2.0C144.7 2.0 145.2 0.6 129.1 20.0L117.0 34.5L117.0 44.8L117.0 55.0L110.0 55.0L103.0 55.0L103.0 45.0ZM262.1 47.2C262.3 43.0 262.3 33.5 262.2 26.2L262.0 13.0L251.0 13.0L240.0 13.0L240.0 7.5L240.0 2.0L269.0 2.0L298.0 2.0L298.0 7.5L298.0 13.0L287.0 13.0L276.0 13.0L276.0 34.0L276.0 55.0L268.9 55.0L261.8 55.0L262.1 47.2ZM705.9 37.8C711.3 28.3 718.0 16.5 720.7 11.5L725.7 2.5L733.6 2.2L741.5 2.0L750.0 17.7C754.7 26.4 761.1 38.3 764.3 44.2L770.1 55.0L763.1 55.0L756.0 55.0L753.0 49.0L749.9 43.0L733.2 43.2L716.5 43.5L713.5 49.2L710.5 55.0L703.3 55.0L696.1 55.0L705.9 37.8ZM743.5 31.2C742.4 28.4 733.8 12.8 733.5 13.2C732.8 14.1 723.0 31.9 723.0 32.4C723.0 32.7 727.8 33.0 733.6 33.0C743.3 33.0 744.2 32.8 743.5 31.2ZM666.4 26.4C667.6 25.9 668.0 24.4 668.0 20.0C668.0 12.7 668.7 13.0 648.9 13.0L633.0 13.0L633.0 20.0L633.0 27.0L648.9 27.0C657.7 27.0 665.5 26.7 666.4 26.4Z"/></svg></a><span id="hb"><a class="lk" href="index.html#creer">créer un compte</a></span><i id="pg"></i></div></header>
+<main class="pgw"><div class="w">
+<a class="crumb" href="index.html">accueil</a>
+<h1 data-g="1">Besoin d’aide&nbsp;?</h1>
+<p class="lede">Dites ce qui bloque, en quelques mots. Les réponses s’affichent pendant que vous écrivez. Si rien ne colle, votre question part directement à l’équipe.</p>
+
+<div class="hq" role="search">
+<label for="hqi" class="hq-l"><span class="hq-o" aria-hidden="true"><i></i><i></i><i></i></span>Que se passe-t-il&nbsp;?</label>
+<div class="hq-r"><input id="hqi" type="search" autocomplete="off" spellcheck="false" placeholder="ex. : il ne m’entend pas, mot de passe oublié…" aria-describedby="hqn"><button type="button" id="hqx" aria-label="Effacer la recherche" hidden>effacer</button></div>
+<p class="hq-n" id="hqn" aria-live="polite"></p>
+</div>
+
+<div class="hs" role="tablist" aria-label="Thèmes de l’aide" id="hs"></div>
+<div id="hl"></div>
+
+<div class="hn" id="hn" hidden>
+<p><b>Pas de réponse toute prête pour ça.</b> Envoyez-la telle quelle à l’équipe, elle vous répond par e-mail.</p>
+<button type="button" class="p" id="hnb">envoyer ma question</button>
+</div>
+
+<section class="hc" id="contact" aria-labelledby="hct">
+<h2 id="hct">Écrire à l’équipe</h2>
+<p class="mu" style="max-width:60ch;margin:0 0 22px">Une vraie personne lit chaque message et vous répond par e-mail. Ne mettez jamais de mot de passe ni de code de secours dans votre message&nbsp;: nous ne vous les demanderons jamais.</p>
+<form id="hf" novalidate>
+<div class="hf-g">
+<div class="fld"><label for="hfe">Votre e-mail</label><input id="hfe" type="email" autocomplete="email" required maxlength="254"></div>
+<div class="fld"><label for="hft">Le sujet</label><select id="hft"><option value="compte">Mon compte, la connexion</option><option value="jarvis">Mon JARVIS</option><option value="voix">La voix, le micro</option><option value="prive">Confidentialité, conversations privées</option><option value="paiement">Forfait, crédits, paiement</option><option value="autre" selected>Autre chose</option></select></div>
+</div>
+<div class="fld"><label for="hfm">Votre message</label><textarea id="hfm" rows="6" maxlength="4000" required placeholder="Ce que vous faisiez, ce qui s’est passé, le message d’erreur s’il y en a un."></textarea><span class="hf-c" id="hfc" aria-hidden="true">0 / 4000</span></div>
+<div class="hp" aria-hidden="true"><label for="hfw">Ne pas remplir</label><input id="hfw" tabindex="-1" autocomplete="off"></div>
+<p class="fe" id="hfr" role="alert"></p>
+<button class="p" type="submit" id="hfs">envoyer</button>
+</form>
+<div class="hok" id="hok" hidden tabindex="-1"><p class="hok-t">Message reçu.</p><p class="mu" id="hokx"></p><button type="button" id="hok2">écrire un autre message</button></div>
+</section>
+</div></main>
+
+<footer><div class="w"><svg class="fw" viewBox="0 0 918 58" role="img" aria-label="SYNTHEZCRAFT"><path d="M17.6 55.2L3.0 54.9L3.0 50.0L3.0 45.0L23.4 45.0C47.6 45.0 49.0 44.7 49.0 39.0C49.0 33.5 47.4 33.0 27.7 33.0C10.2 33.0 8.2 32.5 4.6 27.7C1.8 23.9 1.7 11.7 4.4 7.6C7.7 2.5 10.7 2.0 36.5 2.0L60.0 2.0L60.0 7.5L60.0 13.0L38.2 13.2L16.5 13.5L16.5 18.0L16.5 22.5L34.5 23.0C48.8 23.4 53.1 23.9 55.6 25.2C64.6 30.1 64.1 49.2 54.9 53.7C52.1 55.0 38.2 55.6 17.6 55.2ZM159.6 55.3C159.5 55.2 159.6 45.5 159.7 33.8C159.8 22.1 159.9 10.1 160.0 7.2L160.0 2.0L167.4 2.0L174.8 2.0L183.1 11.2C198.7 28.7 208.4 39.0 209.2 39.0C209.6 39.0 210.0 30.7 210.0 20.5L210.0 2.0L216.0 2.0L222.0 2.0L222.0 28.5L222.0 55.0L214.6 55.0L207.1 55.0L190.4 36.5C175.5 19.9 171.7 16.3 172.1 18.8C172.2 19.2 172.2 27.4 172.1 37.2L172.0 54.8L165.9 55.2C162.6 55.3 159.7 55.4 159.6 55.3ZM316.7 55.4C316.3 55.0 316.0 42.8 316.0 28.3L316.0 2.0L322.5 2.0L329.0 2.0L329.0 12.5L329.0 23.0L346.0 23.0L363.0 23.0L363.0 12.5L363.0 2.0L369.5 2.0L376.0 2.0L376.0 28.5L376.0 55.0L372.0 55.2C362.5 55.6 363.6 56.8 363.0 44.5L362.5 33.5L346.0 33.5L329.5 33.5L329.2 44.2L328.9 55.0L326.1 55.0C324.5 55.0 322.0 55.3 320.4 55.6C318.8 55.9 317.2 55.8 316.7 55.4ZM407.8 55.2L398.0 54.9L398.0 28.5L398.0 2.0L425.0 2.0L452.0 2.0L452.0 7.5L452.0 13.0L431.5 13.0L411.0 13.0L411.0 18.0L411.0 23.0L429.2 23.2L447.5 23.5L447.8 28.2L448.1 33.0L429.8 33.2L411.5 33.5L411.2 39.2L410.9 45.0L431.5 45.0L452.0 45.0L452.0 50.0L452.0 54.9L434.8 55.2C425.3 55.4 413.1 55.4 407.8 55.2ZM482.5 55.3L470.5 54.9L470.8 49.6L471.2 44.2L489.3 28.9L507.5 13.5L489.5 13.0L471.5 12.5L471.2 7.2L470.9 2.0L498.4 2.0L526.0 2.0L526.0 7.4L526.0 12.9L507.5 28.2C497.3 36.6 489.0 43.8 489.0 44.2C489.0 44.7 497.3 45.0 507.5 45.0L526.0 45.0L526.0 50.0L526.0 55.0L514.6 55.0C508.4 55.0 501.3 55.1 498.9 55.3C496.5 55.5 489.1 55.5 482.5 55.3ZM564.0 55.0C546.6 54.2 545.1 51.9 545.0 28.0C545.0 2.3 545.4 2.0 578.2 2.0L601.0 2.0L601.0 7.5L601.0 13.0L581.1 13.0C556.3 13.0 558.0 11.8 558.0 29.0C558.0 46.0 556.5 45.0 581.7 45.0L601.0 45.0L601.0 50.0C601.0 54.7 600.9 55.0 598.2 55.2C591.8 55.5 573.7 55.5 564.0 55.0ZM620.4 55.1C620.2 54.9 620.0 42.8 620.0 28.3L620.0 2.0L645.6 2.0C679.9 2.0 681.0 2.6 681.0 19.5C681.0 25.1 680.5 29.1 679.5 30.9C678.1 33.7 672.7 37.0 669.6 37.0C667.2 37.0 667.5 37.8 673.8 45.4C682.2 55.6 682.2 55.0 673.7 55.0L666.3 55.0L661.2 48.2C652.7 36.9 652.9 37.0 644.7 37.0C632.8 37.0 633.0 36.9 633.0 46.5L633.0 54.8L626.9 55.2C623.6 55.3 620.6 55.3 620.4 55.1ZM786.4 55.1C786.2 54.9 786.0 42.8 786.0 28.3L786.0 2.0L813.5 2.0L841.0 2.0L841.0 7.5L841.0 13.0L820.0 13.0L799.0 13.0L799.0 18.0L799.0 23.0L817.5 23.0L836.0 23.0L836.0 28.5L836.0 34.0L817.5 34.0L799.0 34.0L799.0 44.4L799.0 54.8L792.9 55.2C789.6 55.3 786.6 55.3 786.4 55.1ZM879.9 55.6C879.7 55.3 879.6 47.8 879.7 38.8C879.8 29.8 879.7 20.4 879.4 17.8L878.8 13.0L867.9 13.0L857.0 13.0L857.0 7.5L857.0 2.0L886.5 2.0L916.0 2.0L916.0 7.5L916.0 13.0L904.5 13.0L893.0 13.0L893.0 34.0L893.0 55.0L888.1 55.0C885.4 55.0 882.5 55.2 881.8 55.5C881.0 55.8 880.2 55.9 879.9 55.6ZM103.0 45.0L103.0 34.9L91.3 20.2C84.9 12.1 79.0 4.7 78.2 3.8C76.8 2.1 77.1 2.0 84.2 2.0L91.8 2.0L100.2 12.7C104.7 18.6 109.0 23.5 109.7 23.7C110.3 24.0 114.8 19.1 119.6 13.1L128.3 2.0L135.7 2.0C144.7 2.0 145.2 0.6 129.1 20.0L117.0 34.5L117.0 44.8L117.0 55.0L110.0 55.0L103.0 55.0L103.0 45.0ZM262.1 47.2C262.3 43.0 262.3 33.5 262.2 26.2L262.0 13.0L251.0 13.0L240.0 13.0L240.0 7.5L240.0 2.0L269.0 2.0L298.0 2.0L298.0 7.5L298.0 13.0L287.0 13.0L276.0 13.0L276.0 34.0L276.0 55.0L268.9 55.0L261.8 55.0L262.1 47.2ZM705.9 37.8C711.3 28.3 718.0 16.5 720.7 11.5L725.7 2.5L733.6 2.2L741.5 2.0L750.0 17.7C754.7 26.4 761.1 38.3 764.3 44.2L770.1 55.0L763.1 55.0L756.0 55.0L753.0 49.0L749.9 43.0L733.2 43.2L716.5 43.5L713.5 49.2L710.5 55.0L703.3 55.0L696.1 55.0L705.9 37.8ZM743.5 31.2C742.4 28.4 733.8 12.8 733.5 13.2C732.8 14.1 723.0 31.9 723.0 32.4C723.0 32.7 727.8 33.0 733.6 33.0C743.3 33.0 744.2 32.8 743.5 31.2ZM666.4 26.4C667.6 25.9 668.0 24.4 668.0 20.0C668.0 12.7 668.7 13.0 648.9 13.0L633.0 13.0L633.0 20.0L633.0 27.0L648.9 27.0C657.7 27.0 665.5 26.7 666.4 26.4Z"/></svg></div></footer>
+<nav class="dock" id="dock" aria-label="Pages du site"><a class="dk" href="capacites.html" style="--i:0" data-tt="les capacités" aria-label="les capacités"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></a><a class="dk" href="exemples.html" style="--i:1" data-tt="des exemples" aria-label="des exemples"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 12h4l4-5M12 12l4 5"/></svg></a><a class="dk" href="acces.html" style="--i:2" data-tt="vos accès" aria-label="vos accès"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a><a class="dk" href="forfaits.html" style="--i:3" data-tt="les forfaits" aria-label="les forfaits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a><a class="dk" href="aide.html" style="--i:4" data-tt="aide" aria-label="aide" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></a><a class="dk" href="index.html#creer" style="--i:5" data-tt="créer mon JARVIS" aria-label="créer mon JARVIS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></svg></a></nav>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="page.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="fx.js"></script>
+<script>
+/* Page d'aide : recherche en direct dans la FAQ + formulaire de contact (fonction Supabase send_support_message) */
+(()=>{
+const SB_URL="https://kmszxmiwxbbjuevnomsf.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imttc3p4bWl3eGJianVldm5vbXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzYzNjksImV4cCI6MjExMDYxMjM2OX0.aeYnTlhnC5pT-air7guV8E1P4-vV2xuOvDfCbfJ1uoQ";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
+const T={compte:"Compte et connexion",jarvis:"Mon JARVIS",voix:"Voix et micro",prive:"Confidentialité",paiement:"Forfait et crédits"};
+/* [thème, question, réponse (HTML), mots en plus pour la recherche] */
+const Q=[
+["compte","Je n’ai pas reçu l’e-mail de confirmation",`<p>Il peut mettre quelques minutes à arriver. Regardez aussi dans les <b>indésirables</b> (spam) et, sur Gmail, dans l’onglet <b>Promotions</b>.</p><p>Toujours rien après 15 minutes&nbsp;? Vérifiez l’adresse saisie, puis écrivez-nous&nbsp;: nous confirmerons votre compte à la main.</p>`,"mail email inscription valider lien recu arrive"],
+["compte","J’ai oublié mon mot de passe",`<ol><li>Sur l’accueil, appuyez sur <b>se connecter</b>.</li><li>Choisissez <b>Mot de passe oublié</b> et entrez votre e-mail.</li><li>Ouvrez le lien reçu et choisissez un nouveau mot de passe.</li></ol><p>Attention&nbsp;: le mot de passe de vos <b>conversations privées</b> est différent. Pour lui, voir la rubrique Confidentialité.</p>`,"mdp connexion connecter reinitialiser perdu"],
+["compte","Je n’arrive pas à me connecter",`<p>Le message «&nbsp;E-mail ou mot de passe incorrect&nbsp;» veut dire que l’un des deux ne correspond pas. Vérifiez les majuscules, puis utilisez <b>Mot de passe oublié</b>.</p><p>Si vous vous êtes inscrit avec Google, utilisez le bouton <b>Continuer avec Google</b> plutôt que le mot de passe (il n’apparaît que lorsque la connexion Google est ouverte).</p>`,"connexion login google bloque erreur incorrect"],
+["compte","Comment supprimer mon compte&nbsp;?",`<p>Il n’y a pas encore de bouton pour le faire vous-même. Écrivez-nous avec le sujet <b>Mon compte</b> depuis l’adresse du compte&nbsp;: nous le supprimons avec vos JARVIS, vos conversations et vos souvenirs.</p><p>Vous pouvez déjà supprimer un JARVIS ou oublier une conversation depuis l’application.</p>`,"supprimer effacer fermer donnees rgpd desinscrire"],
+["jarvis","Comment créer mon JARVIS&nbsp;?",`<ol><li>Créez un compte (gratuit).</li><li>Décrivez en une phrase ce que vous voulez qu’il fasse.</li><li>Répondez à ses quelques questions&nbsp;: il propose un plan.</li><li>Validez&nbsp;: il est construit et testé, en une à deux minutes.</li></ol><p><a href="index.html#creer">Commencer maintenant</a></p>`,"creer nouveau commencer construire demarrer"],
+["jarvis","Mon JARVIS est marqué «&nbsp;à revoir&nbsp;»",`<p>Cela veut dire que la construction ou les tests ne se sont pas bien passés. Ouvrez-le dans <b>mes jarvis</b>, précisez votre demande puis relancez.</p><p>Si ça recommence, écrivez-nous en donnant son nom&nbsp;: nous regardons ce qui a coincé.</p>`,"erreur revoir construction echec bug marche pas"],
+["jarvis","Il ne fait pas l’action que je lui demande",`<p>Pour tout ce qui a des conséquences (envoyer un e-mail, créer un événement, supprimer un fichier…), votre JARVIS <b>vous demande d’abord</b>. Cherchez la carte <b>à confirmer</b> dans la conversation.</p><p>Vérifiez aussi que l’outil est bien activé et que le service (Gmail, Google Agenda…) est <b>connecté</b>. Vous pouvez régler son autonomie si vous voulez qu’il demande moins.</p>`,"action confirmer confirmation gmail agenda outil autonomie connecter service"],
+["jarvis","Il a oublié ce que je lui avais dit",`<p>La mémoire longue (d’une conversation à l’autre) fait partie des <b>forfaits payants</b>. Sur le forfait gratuit, il ne retient que la conversation en cours.</p><p>Les <b>conversations privées ne sont jamais retenues</b>. Dans l’onglet <b>mémoire</b>, vous voyez, corrigez ou effacez tout ce qu’il sait.</p>`,"memoire souvenir retenir oublie rappelle"],
+["jarvis","«&nbsp;Limite atteinte&nbsp;» : il ne répond plus",`<p>Chaque forfait a un volume d’utilisation par mois. Une fois atteint, vous pouvez acheter des <b>crédits</b> dans l’onglet <b>forfait</b> pour continuer tout de suite, ou attendre le mois suivant.</p>`,"limite quota bloque repond plus budget epuise credits"],
+["voix","Il ne m’entend pas",`<ol><li>Autorisez le micro&nbsp;: touchez le <b>cadenas</b> à gauche de l’adresse du site, puis Micro → Autoriser.</li><li>Utilisez <b>Chrome, Edge ou Safari</b>. Sur Firefox, la dictée ne marche pas&nbsp;: passez par le clavier.</li><li>Fermez les autres applis qui utilisent le micro (appel, visio).</li></ol>`,"micro microphone entend ecoute dictee parler vocal firefox autoriser permission"],
+["voix","Il ne parle pas, je n’entends rien",`<p>Vérifiez que la <b>voix est activée</b> sous l’orbe, et le volume de l’appareil. Sur iPhone, le bouton <b>silencieux</b> coupe souvent le son des sites.</p><p>Le bouton <b>réécouter</b> relit sa dernière réponse.</p>`,"son voix parle muet volume entend rien audio iphone"],
+["voix","L’appeler par son nom, ça marche&nbsp;?",`<p>C’est en test. Vous pouvez l’essayer avec votre voix sur la <a href="test-eveil.html">page de test du mot d’éveil</a>&nbsp;: tout se passe dans votre navigateur, rien n’est envoyé.</p>`,"nom eveil appeler hey reveil mot"],
+["prive","J’ai perdu le mot de passe de mes conversations privées",`<p>Utilisez votre <b>code de secours</b> (celui donné à la création, 25 caractères) avec le bouton <b>J’ai oublié mon mot de passe</b> de l’écran de verrouillage.</p><p>Si vous avez perdu <b>les deux</b>, personne ne peut les rouvrir, pas même nous&nbsp;: elles sont chiffrées. Vous pouvez seulement les effacer et repartir de zéro. Vos autres conversations ne sont pas touchées.</p>`,"prive privee verrouille cadenas code secours chiffre mot passe perdu"],
+["prive","Qui peut lire mes conversations&nbsp;?",`<p>Vous. Vos JARVIS n’accèdent qu’à ce que vous avez autorisé, et vous pouvez retirer un accès à tout moment.</p><p>Pour répondre, vos messages passent par un modèle d’IA. Les conversations <b>privées</b> sont en plus stockées chiffrées. <a href="acces.html">Ce que chaque accès permet</a></p>`,"donnees confidentialite lire securite vie privee acces"],
+["prive","Comment retirer un accès (e-mails, agenda…)&nbsp;?",`<p>Dans la fiche de votre JARVIS, désactivez l’outil ou <b>déconnectez</b> le service. Il perd l’accès immédiatement.</p>`,"retirer acces deconnecter gmail agenda revoquer"],
+["paiement","Combien coûtent les forfaits&nbsp;?",`<p>Le forfait gratuit est à 0&nbsp;$. Les prix des forfaits payants ne sont pas encore arrêtés. <a href="forfaits.html">Ce qui change d’un forfait à l’autre</a></p>`,"prix tarif cout forfait abonnement gratuit"],
+["paiement","Comment résilier mon abonnement&nbsp;?",`<p>Dans l’onglet <b>forfait</b>, choisissez <b>Résilier</b>. Vous gardez votre forfait jusqu’à la fin de la période déjà payée, puis vous repassez au gratuit. Vous pouvez changer d’avis avant cette date.</p>`,"resilier annuler abonnement arreter stop desabonner"],
+["paiement","Peut-on être remboursé d’un pack de crédits&nbsp;?",`<p>Oui, dans les <b>14 jours</b> après l’achat, si les crédits du pack n’ont pas été utilisés. Le bouton est dans l’onglet <b>forfait</b>, à côté de l’achat.</p>`,"rembourser remboursement credits pack achat argent"]
+];
+const sel=new Set(Object.keys(T));let topic="tout",openSet=new Set();
+const tokens=q=>norm(q).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!["les","des","une","pas","est","que","qui","mon","mes","ma","sur","pour","avec","dans","plus","comment","quoi","il","elle","ne"].includes(w));
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ");
+const IX=Q.map(([t,q,a,k])=>({t,q,a,hay:norm(strip(q)+" "+strip(a)+" "+k),qn:norm(strip(q))}));
+function score(e,ws){if(!ws.length)return 1;let s=0,n=0,inQ=false;for(const w of ws){const stem=w.length>5?w.slice(0,w.length-2):w;if(e.qn.includes(stem)){s+=3;n++;inQ=true}else if(e.hay.includes(stem)){s+=1;n++}}
+/* une réponse compte si un mot est dans la question, ou si au moins la moitié des mots sont dans la réponse */
+return inQ||n>=Math.max(Math.ceil(ws.length/2),Math.min(ws.length,2))?s:0}
+function mark(q,ws){if(!ws.length)return q;/* surligne dans le texte visible seulement */
+return q.replace(/(^|>)([^<]+)/g,(m,a,txt)=>a+txt.replace(/&[a-z]+;|[A-Za-zÀ-ÿ0-9]+/g,word=>{if(word[0]==="&")return word;const n=norm(word);return ws.some(w=>{const st=w.length>5?w.slice(0,w.length-2):w;return n.length>=3&&(n.startsWith(st)||st.startsWith(n)&&n.length>=4)})?`<mark>${word}</mark>`:word}))}
+let lastQ="";
+function render(){const qv=$("#hqi").value.trim(),ws=tokens(qv),list=$("#hl");
+const hits=IX.map((e,i)=>({e,i,s:score(e,ws)})).filter(x=>x.s>0&&(ws.length||topic==="tout"||x.e.t===topic));
+if(ws.length)hits.sort((a,b)=>b.s-a.s);
+/* barre de thèmes : compte des réponses */
+$("#hs").innerHTML=[["tout","Tout"],...Object.entries(T)].map(([k,n])=>{const c=k==="tout"?(ws.length?hits.length:Q.length):(ws.length?hits.filter(h=>h.e.t===k).length:Q.filter(x=>x[0]===k).length);return`<button role="tab" type="button" data-k="${k}" aria-selected="${!ws.length&&topic===k}">${n}<sup>${c}</sup></button>`}).join("");
+let h="";
+if(ws.length){h=hits.length?`<div class="hg"><ul class="hl">${hits.map(x=>row(x.e,x.i,ws)).join("")}</ul></div>`:""}
+else{const groups=topic==="tout"?Object.keys(T):[topic];h=groups.map(g=>`<div class="hg"><h2>${esc(T[g])}</h2><ul class="hl">${IX.map((e,i)=>e.t===g?row(e,i,[]):"").join("")}</ul></div>`).join("")}
+list.innerHTML=h;
+$("#hqn").textContent=ws.length?(hits.length?`${hits.length} réponse${hits.length>1?"s":""} possible${hits.length>1?"s":""}`:"aucune réponse toute prête"):`${Q.length} réponses · écrivez pour filtrer`;
+$("#hn").hidden=!(ws.length&&!hits.length);$("#hqx").hidden=!qv;
+if(ws.length&&hits.length===1&&qv!==lastQ){const d=list.querySelector("details");if(d)d.open=true}lastQ=qv}
+function row(e,i,ws){return`<li><details data-i="${i}"${openSet.has(i)?" open":""}><summary><span>${mark(e.q,ws)}</span></summary><div class="ha">${e.a}<div class="hy" data-i="${i}"><span>Ça règle le problème&nbsp;?</span><button type="button" data-y="1">oui</button><button type="button" data-y="0">non, écrire à l’équipe</button></div></div></details></li>`}
+const ui=$("#hqi");let tt;
+ui.addEventListener("input",()=>{$(".hq").classList.add("typing");clearTimeout(tt);tt=setTimeout(()=>$(".hq").classList.remove("typing"),700);render()});
+ui.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const d=$("#hl details");if(d){d.open=true;d.querySelector("summary").focus()}else if(!$("#hn").hidden)toForm(ui.value.trim())}if(e.key==="Escape"){ui.value="";render()}});
+$("#hqx").addEventListener("click",()=>{ui.value="";render();ui.focus()});
+$("#hs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;topic=b.dataset.k;ui.value="";render()});
+$("#hl").addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;const i=+d.dataset.i;d.open?openSet.add(i):openSet.delete(i)},true);
+$("#hl").addEventListener("click",e=>{const b=e.target.closest(".hy button");if(!b)return;const box=b.closest(".hy"),i=+box.dataset.i;
+if(b.dataset.y==="1"){box.innerHTML=`<span class="ok">Parfait. Bonne suite avec votre JARVIS.</span>`}
+else{const q=strip(Q[i][1]).replace(/\s+/g," ").trim();toForm((ui.value.trim()?ui.value.trim()+"\n\n":"")+"(J’ai lu « "+q+" », ça n’a pas suffi.)\n\n",Q[i][0])}});
+$("#hnb").addEventListener("click",()=>toForm(ui.value.trim()));
+function toForm(text,tp){const f=$("#hfm");if(text&&!f.value.trim())f.value=text;if(tp)$("#hft").value=tp;else{const g=guess(text);if(g)$("#hft").value=g}count();
+const sec=$("#contact");if(!$("#hok").hidden)resetForm();sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+sec.classList.add("flash");setTimeout(()=>sec.classList.remove("flash"),1400);setTimeout(()=>{($("#hfe").value?f:$("#hfe")).focus({preventScroll:true});f.setSelectionRange(f.value.length,f.value.length)},450)}
+function guess(t){const ws=tokens(t);if(!ws.length)return"";const c={};for(const e of IX){const s=score(e,ws);if(s)c[e.t]=(c[e.t]||0)+s}const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?b[0]:""}
+/* Session éventuelle (même navigateur que l'application) : préremplit l'e-mail et rattache le message au compte */
+let tok=null;try{const raw=localStorage.getItem("sb-kmszxmiwxbbjuevnomsf-auth-token");if(raw){const s=JSON.parse(raw);if(s&&s.access_token&&(!s.expires_at||s.expires_at*1000>Date.now()+30000)){tok=s.access_token;if(s.user&&s.user.email)$("#hfe").value=s.user.email}}}catch(e){}
+const f=$("#hfm");function count(){$("#hfc").textContent=f.value.length+" / 4000"}f.addEventListener("input",count);
+const ERR={bad_email:"Cette adresse e-mail ne semble pas valide.",bad_topic:"Choisissez un sujet.",too_short:"Votre message est un peu court : dites-nous en un peu plus (10 caractères minimum).",too_long:"Votre message dépasse 4000 caractères.",too_many:"Vous avez envoyé plusieurs messages à l’instant. Patientez quelques minutes avant de réécrire.",offline:"Envoi impossible : vérifiez votre connexion et réessayez."};
+const say=(t)=>{$("#hfr").textContent=t};
+$("#hf").addEventListener("submit",async e=>{e.preventDefault();say("");const em=$("#hfe").value.trim(),msg=f.value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say(ERR.bad_email);$("#hfe").focus();return}
+if(msg.length<10){say(ERR.too_short);f.focus();return}
+const b=$("#hfs");b.disabled=true;b.textContent="envoi…";
+try{const r=await fetch(SB_URL+"/rest/v1/rpc/send_support_message",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(tok||SB_KEY)},body:JSON.stringify({p_email:em,p_topic:$("#hft").value,p_message:msg,p_page:location.pathname+location.search,p_user_agent:navigator.userAgent.slice(0,300),p_hp:$("#hfw").value})});
+let j=null;try{j=await r.json()}catch(x){}
+if(r.status===401&&tok){tok=null;throw{retry:true}}
+if(!r.ok||!j||!j.ok){say(ERR[j&&j.error]||ERR.offline);return}
+$("#hf").hidden=true;$("#hok").hidden=false;$("#hokx").textContent="Nous vous répondons à "+em+(j.ref?". Référence de votre message : "+j.ref+".":".");$("#hok").focus()}
+catch(x){if(x&&x.retry){b.disabled=false;b.textContent="envoyer";return $("#hf").requestSubmit()}say(ERR.offline)}
+finally{b.disabled=false;b.textContent="envoyer"}});
+function resetForm(){f.value="";count();$("#hf").hidden=false;$("#hok").hidden=true;say("")}
+$("#hok2").addEventListener("click",()=>{resetForm();f.focus()});
+/* ?q=... ou #contact depuis l'application */
+const p=new URLSearchParams(location.search);if(p.get("q")){ui.value=p.get("q").slice(0,120)}
+render();count();if(location.hash==="#contact")setTimeout(()=>toForm(""),300);
+})();
+</script>
+</body>
+</html>

@@ -202,3 +202,4 @@ a.door{display:block;text-decoration:none}
 .more{margin:28px 0 0}
 .more a{color:var(--g);font-size:12px;text-decoration:none;border-bottom:1px solid var(--g2);padding-bottom:4px;transition:border-color .2s}
 .more a:hover{border-color:var(--g)}
+#hb{display:flex;gap:8px;align-items:center}
