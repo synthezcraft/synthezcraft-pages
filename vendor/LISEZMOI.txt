@@ -1,3 +1,4 @@
 vendor/piper : @mintplex-labs/piper-tts-web 1.0.5 (licence MIT), fork de @diffusionstudio/vits-web.
 vendor/ort : onnxruntime-web 1.18.0, ort.wasm.min.js (licence MIT, Microsoft).
 Copiés tels quels depuis npm le 2026-12-10 pour la page test-voix.html.
+vendor/vosk/vosk.js : vosk-browser 0.0.8 (licence Apache-2.0), copié tel quel depuis npm le 2026-12-12 pour la page test-eveil.html.

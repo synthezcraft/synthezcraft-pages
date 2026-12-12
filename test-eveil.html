@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<title>Test du mot d'éveil — SYNTHEZCRAFT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Oxanium:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020403;--s1:#08100b;--ln:#143022;--g:#03f989;--tx:#e8efe6;--mu:#84948a;--er:#ff8a7a;--wa:#ffd27a;--m:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;--d:"Oxanium","Martian Mono",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 14px/1.7 var(--m)}
+main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 var(--d);margin:0 0 14px}
+h2{font:700 20px var(--d);margin:34px 0 8px}
+p{color:var(--mu);margin:0 0 14px;max-width:68ch}
+a{color:var(--g)}
+.note{font-size:12px}
+label.f{display:block;font-size:12px;color:var(--mu);margin:0 0 6px}
+input[type=text]{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:700 22px var(--d);letter-spacing:.02em}
+input:focus,button:focus-visible,select:focus{outline:2px solid var(--g);outline-offset:2px}
+.voc{font-size:12px;min-height:1.7em;margin-top:6px;color:var(--mu)}.voc.ok{color:var(--g)}.voc.ko{color:var(--wa)}
+.opts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:16px 0 0}
+.opts label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+select{min-height:40px;padding:0 10px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 13px var(--m)}
+button{min-height:44px;padding:0 18px;border:1px solid var(--g);background:transparent;color:var(--g);font:600 13px var(--m);cursor:pointer}
+button.p{background:var(--g);color:#02140b}
+button:disabled{opacity:.45;cursor:wait}
+.stage{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;margin:30px 0 10px}
+@media(max-width:640px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.stage>div:last-child{width:100%}.stage .row{justify-content:center}}
+.ring{position:relative;width:200px;height:200px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;background:radial-gradient(circle,rgba(3,249,137,.06),transparent 65%)}
+.ring i{position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--g);opacity:0;transform:scale(.9)}
+.ring.hit i{animation:hit 1s ease-out}
+.ring b{font:800 26px var(--d);text-align:center;padding:0 14px;word-break:break-word;transition:color .2s}
+.ring.hit b{color:var(--g)}
+.ring.off b{color:var(--mu)}
+@keyframes hit{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.ring.hit i{animation:none;opacity:1;transform:none}}
+.lvl{height:4px;background:var(--ln);margin:10px 0 14px;max-width:320px}.lvl span{display:block;height:100%;width:0;background:var(--g)}
+.st{font-size:13px;color:var(--mu);min-height:1.7em}.st.er{color:var(--er)}
+.heard{font-size:13px;min-height:1.7em;color:var(--tx);opacity:.8}
+.seg{display:inline-flex;border:1px solid var(--ln);margin:6px 0 14px}
+.seg button{border:0;min-height:40px;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--s1);color:var(--g);box-shadow:inset 0 -2px 0 var(--g)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.cnt div{border:1px solid var(--ln);background:var(--s1);padding:12px 14px}
+.cnt b{display:block;font:800 30px/1.1 var(--d)}
+.cnt small{color:var(--mu);font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+ol.log{list-style:none;margin:10px 0 0;padding:0;font-size:12px;max-height:260px;overflow:auto;border-top:1px solid var(--ln)}
+ol.log li{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+ol.log li.ok{color:var(--g)}ol.log li.fa{color:var(--er)}ol.log li.mi{color:var(--wa)}
+.prog{height:3px;background:var(--ln);margin:8px 0 0;max-width:320px;display:none}.prog.on{display:block}.prog i{display:block;height:100%;width:30%;background:var(--g);animation:slide 1.2s linear infinite}
+@media(max-width:640px){.lvl,.prog{margin-left:auto;margin-right:auto}}
+.cnt small{display:block;line-height:1.45}
+@keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
+</style></head>
+<body><main>
+<a href="./">← SYNTHEZCRAFT</a>
+<h1>Appelle ton JARVIS</h1>
+<p>Tape le nom de ton JARVIS, appuie sur « Écouter », puis dis son nom à voix haute. Tout se passe dans ton navigateur : ta voix ne part sur aucun serveur.</p>
+<p class="note">Le modèle de reconnaissance française (environ 41 Mo) se télécharge à la première écoute, puis il reste en mémoire dans ton navigateur. Ordinateur avec Chrome ou Edge conseillé.</p>
+
+<label class="f" for="nm">Nom du JARVIS</label>
+<input type="text" id="nm" value="Jarvis" autocomplete="off" spellcheck="false" maxlength="40">
+<div class="voc" id="voc"></div>
+<div class="opts">
+  <label><input type="checkbox" id="dec" checked> Filtre anti-fausses alertes</label>
+  <label>Exigence <select id="thr"><option value="0">Souple</option><option value="0.7" selected>Normale</option><option value="0.9">Stricte</option></select></label>
+</div>
+
+<div class="stage">
+  <div class="ring off" id="ring"><i></i><b id="rn">Jarvis</b></div>
+  <div>
+    <div class="row" style="margin-top:0"><button class="p" id="go">Écouter</button></div>
+    <div class="prog" id="prog"><i></i></div>
+    <div class="lvl" aria-hidden="true"><span id="lv"></span></div>
+    <div class="st" id="st" role="status">Prêt.</div>
+    <div class="heard" id="hd" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2>Compter les réussites</h2>
+<p class="note">Choisis ce que tu fais pendant le test. « Je l'appelle » : chaque réaction compte comme une réussite. « Je parle d'autre chose » (lis un texte, parle à quelqu'un, mets une vidéo) : chaque réaction compte comme une fausse alerte.</p>
+<div class="seg" role="group" aria-label="Ce que je fais">
+  <button id="mCall" aria-pressed="true">Je l'appelle</button><button id="mTalk" aria-pressed="false">Je parle d'autre chose</button>
+</div>
+<div class="cnt">
+  <div><b id="cOk">0</b><small>a réagi à son nom</small></div>
+  <div><b id="cMi">0</b><small>nom dit, pas de réaction</small></div>
+  <div><b id="cFa">0</b><small>fausses alertes</small></div>
+</div>
+<div class="row"><button id="miss">Je l'ai appelé, rien ne s'est passé</button><button id="rst">Remettre à zéro</button></div>
+<ol class="log" id="log"></ol>
+
+<h2>Bon à savoir</h2>
+<p class="note">Le modèle reconnaît seulement les mots de son dictionnaire. Un nom inventé qui n'y est pas ne sera jamais entendu : la ligne sous le nom te le dit. Le filtre anti-fausses alertes donne au modèle une liste de mots courants, pour qu'il ne prenne pas « j'arrive » pour « Jarvis ». « Stricte » réduit les fausses alertes mais rate plus souvent le nom.</p>
+<p class="note">Modèle : vosk-model-small-fr-0.22 (Alpha Cephei, licence Apache 2.0), moteur vosk-browser 0.0.8 (licence Apache 2.0).</p>
+</main>
+<script src="vendor/vosk/vosk.js"></script>
+<script>
+const MODEL_URL=new URL("vendor/vosk/vosk-model-small-fr-0.22.tar.gz",location.href).href;
+const VOCAB_URL=new URL("vendor/vosk/mots-fr.txt",location.href).href;
+const DECOYS=["le", "la", "les", "un", "une", "des", "de", "du", "et", "à", "au", "en", "est", "il", "elle", "je", "tu", "on", "nous", "vous", "ils", "ce", "ça", "cette", "qui", "que", "quoi", "pas", "ne", "plus", "très", "bien", "oui", "non", "moi", "toi", "avec", "pour", "dans", "sur", "par", "fait", "faire", "va", "vais", "vas", "allons", "aller", "as", "ai", "avoir", "être", "suis", "es", "sont", "été", "dit", "dis", "peux", "veux", "mais", "ou", "donc", "alors", "où", "quand", "comment", "pourquoi", "heure", "heures", "jour", "soir", "matin", "demain", "hier", "temps", "beau", "froid", "chaud", "voiture", "train", "maison", "salon", "lumière", "musique", "école", "enfants", "maman", "jardin", "service", "arrive", "vite", "vu", "j'ai", "j'arrive", "nouvelle", "nouveau", "cinéma", "innovation", "nager", "attends", "athènes", "étonne", "nattes", "tes", "rigole", "rayon", "horizon", "irions", "maximum", "maths", "mac", "max", "alphabet", "al", "a", "frais", "lointain", "mail", "réunion", "courses", "match", "sel", "clés", "mets", "passe", "appeler", "rappelle", "aider", "quelle", "est-il", "là", "bonjour", "hé", "salut", "merci"];
+const $=id=>document.getElementById(id);
+let model=null,rec=null,ctx=null,stream=null,node=null,an=null,listening=false,mode="call",vocab=null,raf=0;
+const cnt={ok:0,mi:0,fa:0};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-zà-öø-ÿœæç' -]/g," ").replace(/\s+/g," ").trim();
+const nameWords=()=>norm($("nm").value).split(" ").filter(Boolean);
+function setSt(t,er){const e=$("st");e.textContent=t;e.className="st"+(er?" er":"")}
+function ringName(){$("rn").textContent=$("nm").value.trim()||"…"}
+async function loadVocab(){if(vocab!==null)return vocab;try{const r=await fetch(VOCAB_URL);if(!r.ok)throw 0;const t=await r.text();vocab=new Set(t.split(/\r?\n/).map(w=>w.trim().toLowerCase()).filter(Boolean))}catch(e){vocab=false}return vocab}
+async function checkVocab(){const v=await loadVocab(),el=$("voc"),w=nameWords();if(!w.length){el.textContent="";el.className="voc";return}
+ if(!v){el.textContent="";el.className="voc";return}
+ const miss=w.filter(x=>!v.has(x));
+ if(miss.length){el.className="voc ko";el.textContent="« "+miss.join(" ")+" » n'est pas dans le dictionnaire du modèle : il ne sera pas entendu. Essaie une autre orthographe ou un autre nom."}
+ else{el.className="voc ok";el.textContent="Le modèle connaît ce nom."}}
+function grammar(){const w=nameWords(),phrase=w.join(" ");const g=[phrase];if($("dec").checked)for(const d of DECOYS)if(!w.includes(d))g.push(d);g.push("[unk]");return JSON.stringify(g)}
+function logLine(cls,txt,tag){const li=document.createElement("li");li.className=cls;const t=new Date();li.innerHTML="<span></span><span></span><span></span>";li.children[0].textContent=t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});li.children[1].textContent=txt;li.children[2].textContent=tag;$("log").prepend(li)}
+function show(){$("cOk").textContent=cnt.ok;$("cMi").textContent=cnt.mi;$("cFa").textContent=cnt.fa}
+function flash(){const r=$("ring");r.classList.remove("hit");void r.offsetWidth;r.classList.add("hit")}
+function onResult(m){const res=m.result||{};const words=res.result||[];const text=(res.text||"").trim();
+ const w=nameWords();if(!w.length)return;const thr=+$("thr").value;
+ let hit=false;for(let i=0;i+w.length<=words.length;i++){let ok=true,c=1;for(let k=0;k<w.length;k++){const x=words[i+k];if(!x||x.word!==w[k]){ok=false;break}c=Math.min(c,x.conf)}if(ok&&c>=thr){hit=true;break}}
+ const shown=text.replace(/\[unk\]/g,"…").replace(/\s+/g," ").trim();
+ if(shown)$("hd").textContent="Entendu : "+shown;
+ if(hit){flash();if(mode==="call"){cnt.ok++;logLine("ok",shown,"réagi")}else{cnt.fa++;logLine("fa",shown,"fausse alerte")}show()}}
+function makeRec(){if(rec){try{rec.remove()}catch(e){}}rec=new model.KaldiRecognizer(ctx.sampleRate,grammar());rec.setWords(true);rec.on("result",onResult);rec.on("partialresult",m=>{const p=(m.result&&m.result.partial||"").replace(/\[unk\]/g,"…").trim();if(p)$("hd").textContent="J'entends : "+p});rec.on("error",m=>setSt("Erreur du moteur : "+(m.error||"inconnue"),1))}
+function meter(){if(!an)return;const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);let s=0;for(const v of a){const d=(v-128)/128;s+=d*d}const r=Math.min(1,Math.sqrt(s/a.length)*4);$("lv").style.width=(r*100).toFixed(0)+"%";raf=requestAnimationFrame(meter)}
+async function start(){const b=$("go");b.disabled=true;
+ try{if(!nameWords().length){setSt("Tape d'abord un nom.",1);return}
+  if(!window.Vosk){setSt("Le moteur de reconnaissance n'a pas pu se charger. Recharge la page.",1);return}
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+  if(!model){setSt("Téléchargement du modèle français (première fois seulement, environ 41 Mo)…");$("prog").classList.add("on");
+   model=await Vosk.createModel(MODEL_URL);$("prog").classList.remove("on")}
+  ctx=new AudioContext();makeRec();
+  const src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
+  node=ctx.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>{try{rec.acceptWaveform(e.inputBuffer)}catch(err){}};src.connect(node);node.connect(ctx.destination);
+  listening=true;b.textContent="Arrêter";$("ring").classList.remove("off");setSt("J'écoute. Dis « "+$("nm").value.trim()+" ».");meter()}
+ catch(e){$("prog").classList.remove("on");stop();setSt(e&&e.name==="NotAllowedError"?"Le micro est bloqué. Autorise-le dans la barre d'adresse, puis réessaie.":"Impossible de démarrer : "+(e&&e.message||e),1)}
+ finally{b.disabled=false}}
+function stop(){listening=false;cancelAnimationFrame(raf);$("lv").style.width="0";if(node){node.disconnect();node.onaudioprocess=null;node=null}if(ctx){ctx.close();ctx=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}an=null;$("go").textContent="Écouter";$("ring").classList.add("off")}
+$("go").onclick=()=>listening?(stop(),setSt("Arrêté.")):start();
+let tmr=0;$("nm").addEventListener("input",()=>{ringName();clearTimeout(tmr);tmr=setTimeout(()=>{checkVocab();if(listening&&nameWords().length){makeRec();setSt("J'écoute. Dis « "+$("nm").value.trim()+" ».")}},400)});
+$("dec").onchange=()=>{if(listening)makeRec()};
+function setMode(m){mode=m;$("mCall").setAttribute("aria-pressed",m==="call");$("mTalk").setAttribute("aria-pressed",m==="talk")}
+$("mCall").onclick=()=>setMode("call");$("mTalk").onclick=()=>setMode("talk");
+$("miss").onclick=()=>{cnt.mi++;logLine("mi","—","pas de réaction");show()};
+$("rst").onclick=()=>{cnt.ok=cnt.mi=cnt.fa=0;$("log").innerHTML="";show()};
+ringName();checkVocab();
+</script>
+</body></html>
