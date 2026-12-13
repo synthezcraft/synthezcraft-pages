@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1820">
+<title>Pilotage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c98f2c' stroke-width='3'/%3E%3Cpath d='M16 16 L24 9' stroke='%23efe6d6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#0b1820;--s1:#11222c;--ln:#1f3541;--tx:#efe6d6;--mu:#93a6ad;--in:#2aa79a;--out:#c98f2c;--hot:#ef7a6b;--f:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 22px 64px}
+h1{font:800 22px/1.2 var(--f);letter-spacing:-.01em;margin:0}
+h2{font:700 17px/1.3 var(--f);margin:44px 0 12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--ln);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--mu)}
+button.pri{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+input{background:var(--s1);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;width:100%}
+a{color:var(--tx)}
+.mu{color:var(--mu)}.er{color:var(--hot)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--ln)}
+.top .me{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mu)}
+.lead{font:500 clamp(18px,2.4vw,24px)/1.5 var(--f);max-width:760px;margin:26px 0 6px}
+.lead b{font-weight:800}.pos{color:var(--in)}.neg{color:var(--hot)}
+.note{font-size:13px;color:var(--mu);margin:6px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:26px;align-items:stretch}
+.chart{min-width:0}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:0 0 8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.lg .cap i{height:0;border-top:2px dashed var(--tx);border-radius:0;vertical-align:3px;width:16px}
+svg.ch{display:block;width:100%;height:auto}
+svg.ch text{font:400 11px var(--f);fill:var(--mu)}
+.ax{stroke:var(--ln)}.capl{stroke:var(--tx);stroke-width:1.5;stroke-dasharray:5 5}.capt{fill:var(--tx)!important;font-weight:700!important}
+.hit:hover{fill:rgba(239,230,214,.05)}
+/* compteur en direct */
+.live{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.live.over{border-color:var(--hot)}
+.live .hd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--in);box-shadow:0 0 0 0 rgba(42,167,154,.6);animation:pl 2s infinite}
+.live.stale .dot{background:var(--mu);animation:none}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(42,167,154,.55)}70%{box-shadow:0 0 0 8px rgba(42,167,154,0)}100%{box-shadow:0 0 0 0 rgba(42,167,154,0)}}
+.num{font:800 clamp(34px,4.4vw,46px)/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
+.num small{font-size:.42em;font-weight:500;color:var(--mu);letter-spacing:0;margin-left:2px}
+.of{font-size:14px;color:var(--mu)}.of b{color:var(--tx)}
+.gauge{position:relative;height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:4px}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--out);border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.live.warn .gauge i{background:#d9b04a}.live.over .gauge i{background:var(--hot)}
+.gl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.state{font-size:14px;margin:2px 0 0}
+.live dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:6px 0 0;font-size:13px}
+.live dt{color:var(--mu)}.live dd{margin:0;text-align:right}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mu);font-size:13px}
+.x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mu);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px 26px;margin:0}
+.kpi div{border-left:2px solid var(--ln);padding-left:12px}
+.kpi dt{font-size:13px;color:var(--mu)}.kpi dd{margin:2px 0;font:800 28px/1.15 var(--f)}.kpi small{font-size:12px;color:var(--mu)}
+.plans{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.plans span{border:1px solid var(--ln);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--mu)}.plans b{color:var(--tx);margin-left:4px}
+.warn-t{color:#d9b04a;font-size:14px;margin:14px 0 0}
+.msgs{list-style:none;padding:0;margin:0}.msgs li{border-top:1px solid var(--ln);padding:12px 0}.msgs p{margin:0 0 6px;overflow-wrap:anywhere}.msgs .act{display:flex;gap:8px}
+.badge{font:700 12px var(--f);background:var(--tx);color:var(--bg);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.set form{display:flex;flex-direction:column;gap:8px}.set .row{display:flex;gap:8px}.set .row input{width:130px}
+.login{max-width:360px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px}
+.login h1{font-size:30px}
+.sp{width:22px;height:22px;border:2px solid var(--ln);border-top-color:var(--tx);border-radius:50%;animation:r 1s linear infinite;margin:30px 0}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (max-width:820px){.duo{grid-template-columns:1fr}.live{order:-1}}
+@media (max-width:560px){.top .me span{display:none}.top button{white-space:nowrap;padding:6px 10px}svg.ch text{font-size:21px}}
+button{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dot,.sp{animation:none}.gauge i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><div class="sp" role="status" aria-label="Chargement"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* Pilotage : tableau privé d'alpha, à part du site SYNTHEZCRAFT (aucun lien depuis le site).
+   Les chiffres viennent des fonctions admin_dashboard / admin_live, qui refusent tout compte non administrateur. */
+const SB_URL="https://kmszxmiwxbbjuevnomsf.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imttc3p4bWl3eGJianVldm5vbXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzYzNjksImV4cCI6MjExMDYxMjM2OX0.aeYnTlhnC5pT-air7guV8E1P4-vV2xuOvDfCbfJ1uoQ";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const mo=k=>{const[y,m]=String(k).split("-");return MOIS[(+m||1)-1]+" "+y};
+const usd=(v,d)=>{const n=Number(v||0),a=Math.abs(n),k=d!=null?d:a&&a<10?2:0;return(n<0?"−":"")+a.toLocaleString("fr-FR",{minimumFractionDigits:k,maximumFractionDigits:k})+"\u00a0$"};
+const nb=v=>Number(v||0).toLocaleString("fr-FR");
+const ago=t=>{if(!t)return"jamais";const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));if(s<60)return`il y a ${s} s`;const m=Math.round(s/60);if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<48)return`il y a ${h} h`;return`le ${new Date(t).toLocaleDateString("fr-FR")}`};
+const P={view:"load",d:null,live:null,shown:0,err:"",msg:"",liveAt:0,liveErr:false};
+const LIVE_MS=5000,FULL_MS=60000;
+
+function draw(){const a=$("#app");
+if(P.view==="load"){a.innerHTML=`<div class="sp" role="status" aria-label="Chargement"></div>`;return}
+if(P.view==="login"){a.innerHTML=`<form class="login" id="lf"><h1>Pilotage</h1><p class="mu">Ton tableau privé. Seul un compte administrateur peut l’ouvrir.</p><label>Adresse e-mail<input id="em" type="email" autocomplete="username" required></label><label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label><button class="pri" type="submit">se connecter</button><button type="button" data-a="google">continuer avec Google</button>${P.err?`<p class="er" role="alert">${esc(P.err)}</p>`:""}</form>`;return}
+const d=P.d;if(!d){a.innerHTML=`<div class="sp"></div>`;return}
+const M=d.months||[],c=M[M.length-1]||{},N=d.now||{},net=(c.subs_usd||0)+(c.packs_usd||0);
+const plans=Object.entries(N.by_plan||{}).sort((x,y)=>y[1]-x[1]),S=d.support;
+a.innerHTML=`<header class="top"><h1>Pilotage</h1><div class="me"><span>mis à jour ${esc(new Date(d.generated_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}</span><button data-a="refresh">actualiser</button><button data-a="out">se déconnecter</button></div></header>
+<p class="lead">En ${esc(mo(c.month))}, tes clients ont payé <b>${usd(net)}</b> hors taxes. Paddle a pris <b>${usd(c.fees_usd)}</b>${c.fee_estimated?" (en partie estimé)":""}, l’IA a coûté <b>${usd(c.ai_cost_usd,2)}</b>${c.fixed_usd?` et tes frais fixes <b>${usd(c.fixed_usd)}</b>`:""}. Il te reste <b class="${(c.margin_usd||0)<0?"neg":"pos"}">${usd(c.margin_usd,2)}</b>.</p>
+${N.revenue_tracking_since?"":`<p class="note">Aucun paiement enregistré pour l’instant. Les revenus apparaîtront dès le premier paiement Paddle.</p>`}
+<div class="duo"><div class="chart"><div class="lg" aria-hidden="true"><span><i style="background:var(--in)"></i>rentrées nettes (après frais Paddle)</span><span><i style="background:var(--out)"></i>coût de l’IA</span>${capOf()!=null?`<span class="cap"><i></i>plafond du coût IA</span>`:""}</div>${chart(M)}
+<details><summary>voir les chiffres mois par mois</summary><div class="x"><table><tr><th>Mois</th><th>Inscrits</th><th>Actifs</th><th>Abonnements</th><th>Crédits</th><th>Frais Paddle</th><th>Coût IA</th><th>Frais fixes</th><th>Marge</th></tr>${M.slice().reverse().map(m=>`<tr><td>${esc(mo(m.month))}</td><td>${nb(m.signups)}</td><td>${nb(m.active_users)}</td><td>${usd(m.subs_usd)}</td><td>${usd(m.packs_usd)}</td><td>${usd(m.fees_usd)}${m.fee_estimated?"*":""}</td><td>${usd(m.ai_cost_usd,2)}</td><td>${usd(m.fixed_usd)}</td><td class="${m.margin_usd<0?"neg":""}">${usd(m.margin_usd,2)}</td></tr>`).join("")}</table></div><p class="note">* frais estimés à 5 % + 0,50 $ par paiement tant que Paddle ne les a pas donnés. L’IA payée avec la propre clé d’un client ne compte pas.</p></details></div>
+<section class="live" id="live" aria-live="polite" aria-label="Coût de l’IA en direct">${liveV()}</section></div>
+<h2>Clients</h2><dl class="kpi"><div><dt>inscrits</dt><dd>${nb(N.clients)}</dd><small>+${nb(N.new_30d)} en 30 jours</small></div><div><dt>actifs</dt><dd>${nb(N.active_7d)}</dd><small>sur 7 jours, ${nb(N.active_30d)} sur 30</small></div><div><dt>abonnés payants</dt><dd>${nb(N.paying_subs)}</dd><small>${usd(N.mrr_usd)} par mois prévus</small></div><div><dt>JARVIS créés</dt><dd>${nb(N.jarvis)}</dd></div><div><dt>crédits non utilisés</dt><dd>${nb(N.credits_outstanding)}</dd><small>déjà payés, encore à servir</small></div></dl>
+${plans.length?`<p class="plans">${plans.map(([k,v])=>`<span>${esc(k)}<b>${nb(v)}</b></span>`).join("")}</p>`:""}
+${N.past_due||N.canceling?`<p class="warn-t">${N.past_due?`${nb(N.past_due)} paiement${N.past_due>1?"s":""} en retard. `:""}${N.canceling?`${nb(N.canceling)} abonnement${N.canceling>1?"s":""} s’arrête${N.canceling>1?"nt":""} à la fin du mois payé.`:""}</p>`:""}
+<h2>Qui coûte le plus ce mois-ci</h2>${(d.top_month||[]).length?`<div class="x"><table><tr><th>Client</th><th>Forfait</th><th>Appels</th><th>Coût IA</th><th>Payé</th><th>Marge</th></tr>${d.top_month.map(t=>`<tr><td title="${esc(t.email||"")}">${esc(t.name)}</td><td>${esc(t.plan)}</td><td>${nb(t.calls)}</td><td>${usd(t.ai_cost_usd,2)}</td><td>${usd(t.revenue_usd)}</td><td class="${t.margin_usd<0?"neg":""}">${usd(t.margin_usd,2)}</td></tr>`).join("")}</table></div>`:`<p class="mu">Personne n’a encore utilisé l’IA ce mois-ci.</p>`}
+${S?`<h2>Messages d’aide${S.new?`<span class="badge">${nb(S.new)} nouveau${S.new>1?"x":""}</span>`:""}</h2>${(S.last||[]).length?`<ul class="msgs">${S.last.map(m=>`<li><p><b>${esc(m.topic)}</b> <a href="mailto:${esc(m.email)}">${esc(m.email)}</a> <span class="mu">${esc(new Date(m.created_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}))}</span>${m.status==="en_cours"?` <span class="mu">· en cours</span>`:""}</p><p>${esc(m.message)}</p><div class="act">${m.status==="nouveau"?`<button data-a="msg" data-id="${esc(m.id)}" data-v="en_cours">je m’en occupe</button>`:""}<button data-a="msg" data-id="${esc(m.id)}" data-v="resolu">résolu</button></div></li>`).join("")}</ul>`:`<p class="mu">Aucun message en attente.</p>`}`:""}
+<h2>Réglages</h2><div class="set"><form id="capf"><label for="cap">Plafond du coût IA, par mois</label><p class="note" style="margin:0">La ligne pointillée du graphique et la jauge du compteur. Laisse vide pour ne pas en avoir.</p><div class="row"><input id="cap" inputmode="decimal" placeholder="ex. 50" value="${capOf()!=null?esc(String(capOf())):""}"><button type="submit">enregistrer</button></div></form>
+<form id="fxf"><label for="fx">Tes frais fixes, par mois</label><p class="note" style="margin:0">Hébergement, abonnements de services : déduits de la marge.</p><div class="row"><input id="fx" inputmode="decimal" value="${esc(String(N.fixed_monthly_usd??0))}"><button type="submit">enregistrer</button></div></form></div>
+${P.msg?`<p class="mu" role="status">${esc(P.msg)}</p>`:""}${P.err?`<p class="er" role="alert">${esc(P.err)}</p>`:""}`}
+
+function capOf(){const v=P.live&&P.live.cost_cap_usd;return v==null||v===""?null:Number(v)}
+
+function chart(M){const W=720,H=250,pl=6,pr=6,pt=18,pb=26,n=Math.max(1,M.length),cw=(W-pl-pr)/n,bw=Math.min(28,cw/2-8),cap=capOf();
+const max=Math.max(1,cap||0,...M.map(m=>Math.max(m.subs_usd+m.packs_usd-m.fees_usd,m.ai_cost_usd)))*1.08,y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
+const bar=(x,v,c)=>{const h=Math.max(v>0?2:0,(H-pb)-y(v));if(!h)return"";const r=Math.min(4,h,bw/2),t=(H-pb)-h;return`<path d="M${x} ${H-pb}V${t+r}Q${x} ${t} ${x+r} ${t}H${x+bw-r}Q${x+bw} ${t} ${x+bw} ${t+r}V${H-pb}Z" fill="${c}"/>`};
+const capL=cap!=null?`<line class="capl" x1="${pl}" x2="${W-pr}" y1="${y(cap)}" y2="${y(cap)}"/><text class="capt" x="${pl+2}" y="${y(cap)-7}" text-anchor="start">plafond ${esc(usd(cap))}</text>`:"";
+return`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rentrées nettes et coût de l’IA par mois${cap!=null?", avec le plafond du coût IA":""}"><line class="ax" x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}"/>${M.map((m,i)=>{const cx=pl+cw*i+cw/2,net=m.subs_usd+m.packs_usd-m.fees_usd;return`<g>${bar(cx-bw-1,net,"var(--in)")}${bar(cx+1,m.ai_cost_usd,"var(--out)")}<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(mo(m.month))}</text><rect class="hit" x="${pl+cw*i}" y="0" width="${cw}" height="${H-pb}" fill="transparent"><title>${esc(mo(m.month))} : rentrées nettes ${usd(net)}, coût IA ${usd(m.ai_cost_usd,2)}, marge ${usd(m.margin_usd,2)}</title></rect></g>`}).join("")}${capL}</svg>`}
+
+function liveV(){const L=P.live;if(!L)return`<div class="hd"><span class="dot"></span>coût de l’IA ce mois-ci</div><div class="sp"></div>`;
+const cap=capOf(),v=P.shown,pct=cap?Math.min(100,v/cap*100):null;
+const end=new Date(L.month_end),days=Math.max(0,Math.ceil((end-Date.now())/864e5));
+const st=cap==null?"":v>=cap?"Plafond dépassé.":pct>=80?`${Math.round(pct)} % du plafond.`:`${Math.round(pct)} % du plafond.`;
+return`<div class="hd"><span class="dot" aria-hidden="true"></span>coût de l’IA ce mois-ci, en direct</div>
+<div class="num" id="num">${v.toLocaleString("fr-FR",{minimumFractionDigits:4,maximumFractionDigits:4})}<small>$</small></div>
+${cap!=null?`<div class="of">sur un plafond de <b>${esc(usd(cap))}</b></div><div class="gauge" role="meter" aria-valuemin="0" aria-valuemax="${cap}" aria-valuenow="${v.toFixed(2)}" aria-label="Part du plafond utilisée"><i style="width:${pct.toFixed(2)}%"></i></div><div class="gl"><span>0 $</span><span>${esc(usd(cap))}</span></div><p class="state${v>=cap?" er":""}">${v>=cap?"⚠ ":""}${st} Il reste ${days} jour${days>1?"s":""} dans le mois.</p>`:`<p class="of">Aucun plafond. Fixe-le dans les réglages plus bas.</p>`}
+<dl><dt>aujourd’hui</dt><dd>${esc(usd(L.today_ai_cost_usd,4))}</dd><dt>appels ce mois-ci</dt><dd>${nb(L.calls_month)}</dd><dt>dernier appel</dt><dd>${esc(ago(L.last_event_at))}</dd></dl>
+${P.liveErr?`<p class="note er">Connexion perdue, nouvel essai dans quelques secondes.</p>`:""}`}
+
+function paintLive(){const el=$("#live");if(!el)return;const cap=capOf(),v=P.shown;el.className="live"+(cap!=null&&v>=cap?" over":cap!=null&&v>=cap*.8?" warn":"")+(P.liveErr?" stale":"");el.innerHTML=liveV()}
+let anim=0;function countTo(target){cancelAnimationFrame(anim);const from=P.shown,t0=performance.now(),dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:900;
+const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);P.shown=from+(target-from)*e;const n=$("#num");if(n)n.firstChild.nodeValue=P.shown.toLocaleString("fr-FR",{minimumFractionDigits:4,maximumFractionDigits:4});if(k<1)anim=requestAnimationFrame(step);else{P.shown=target;paintLive()}};anim=requestAnimationFrame(step)}
+
+async function loadLive(){if(!sb)return;const{data,error}=await sb.rpc("admin_live");if(error){P.liveErr=true;paintLive();return}
+const capChanged=!P.live||P.live.cost_cap_usd!==data.cost_cap_usd;P.liveErr=false;P.live=data;
+if(capChanged&&P.d){draw()}else paintLive();countTo(Number(data.month_ai_cost_usd||0))}
+async function loadAll(){const{data,error}=await sb.rpc("admin_dashboard",{p_months:6});
+if(error){if(/forbidden/.test(error.message||"")){await sb.auth.signOut();P.view="login";P.err="Ce compte n’a pas accès au pilotage.";draw();return false}P.err="Le tableau n’a pas pu être chargé. Réessaie dans un instant.";draw();return false}
+P.d=data;P.err="";P.view="dash";draw();return true}
+
+let tLive=0,tFull=0;
+function startLoops(){stopLoops();tLive=setInterval(()=>{if(!document.hidden)loadLive()},LIVE_MS);tFull=setInterval(()=>{if(!document.hidden)loadAll()},FULL_MS)}
+function stopLoops(){clearInterval(tLive);clearInterval(tFull)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&P.view==="dash")loadLive()});
+
+async function boot(){if(!sb){$("#app").innerHTML=`<p class="er">Le service n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p>`;return}
+const{data}=await sb.auth.getSession();if(!data.session){P.view="login";draw();return}
+P.view="load";draw();if(await loadAll()){await loadLive();startLoops()}}
+
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
+if(f.id==="lf"){P.err="";const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error){P.err="E-mail ou mot de passe incorrect.";draw();return}boot()}
+if(f.id==="capf"){const raw=$("#cap").value.trim().replace(",",".");const v=raw===""?null:Number(raw);if(raw!==""&&!(v>=0)){P.err="Indique un montant en dollars, ou laisse vide.";draw();return}
+const{error}=await sb.rpc("admin_set_cost_cap",{p_usd:v});P.msg=error?"":v==null?"Plafond retiré.":"Plafond enregistré.";P.err=error?"Montant refusé.":"";await loadLive();draw()}
+if(f.id==="fxf"){const v=Number($("#fx").value.trim().replace(",","."));if(!(v>=0)){P.err="Indique un montant en dollars, 0 si tu ne paies rien.";draw();return}
+const{error}=await sb.rpc("admin_set_fixed_cost",{p_usd:v});P.msg=error?"":"Frais fixes enregistrés.";P.err=error?"Montant refusé.":"";await loadAll()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a==="google")sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+else if(a==="out"){stopLoops();await sb.auth.signOut();P.d=null;P.live=null;P.view="login";draw()}
+else if(a==="refresh"){await loadAll();loadLive()}
+else if(a==="msg"){const st=b.dataset.v;const{error}=await sb.from("support_messages").update({status:st,handled_at:new Date().toISOString()}).eq("id",b.dataset.id);if(error)P.err="Le message n’a pas pu être mis à jour.";await loadAll()}});
+boot();
+</script>
+</body>
+</html>
