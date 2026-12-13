@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Assistant</title>
+<style>
+:root{color-scheme:light;--c:#03f989;--t:#7ff7ff;--ink:#07100c;--tx:#eef4f0;--mu:#9fb0a8;--ln:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--tx);overflow:hidden}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+#orb{position:absolute;right:10px;bottom:10px;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 22%,var(--ink)) 0,var(--ink) 70%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 3px 8px rgba(0,0,0,.28),0 0 8px color-mix(in srgb,var(--c) 30%,transparent);cursor:pointer;transition:transform .2s}
+#orb:hover{transform:scale(1.06)}
+body.left #orb{right:auto;left:10px}
+#orb canvas{width:64px;height:64px;display:block;border-radius:50%}
+#orb[hidden]{display:none}
+#orb.wait{visibility:hidden}
+#panel{position:absolute;inset:8px;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--ink)) 0,var(--ink) 46%);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:22px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,.3);animation:in .28s cubic-bezier(.2,.8,.2,1)}
+#panel[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+body.full #panel{inset:0;border-radius:0;border:0;box-shadow:none}
+.top{display:flex;align-items:center;gap:8px;padding:12px 12px 0 18px}
+.top b{flex:1;font-size:15px;letter-spacing:.01em}
+.ib{min-width:40px;height:40px;padding:0 10px;border:1px solid var(--ln);border-radius:999px;background:transparent;cursor:pointer;font-size:13px;color:var(--mu)}
+.ib[aria-pressed="true"]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.ib.x{font-size:22px;line-height:1;padding:0 12px}
+.stage{display:flex;flex-direction:column;align-items:center;padding:4px 22px 6px;text-align:center}
+#big{width:132px;height:132px}
+#st{font-size:12px;color:var(--mu);min-height:18px;letter-spacing:.04em}
+#now{font-size:18px;line-height:1.45;margin:8px 0 0;max-height:7.4em;overflow:auto;min-height:1.45em}
+#log{flex:1;overflow:auto;padding:6px 20px 8px;border-top:1px solid var(--ln);margin-top:10px;font-size:14px;scrollbar-width:thin}
+#log p{margin:10px 0}
+#log .u{color:var(--mu);text-align:right;margin-left:18%}
+#log .a{border-left:2px solid color-mix(in srgb,var(--c) 70%,transparent);padding-left:10px;margin-right:8%}
+#log .e{color:#ffb4a2}
+#log:empty{display:none}
+.bot{padding:10px 14px 12px;border-top:1px solid var(--ln)}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:44px;max-height:120px;padding:11px 14px;border:1px solid var(--ln);border-radius:16px;background:rgba(255,255,255,.05)}
+textarea::placeholder{color:#7d8f87}
+.go{height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--c);color:var(--ink);font-weight:650;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.mic{width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.mic svg{width:18px;height:18px;fill:currentColor}
+.mic[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);color:var(--c)}
+.lb{margin:0 0 8px;padding:0;border:0;background:none;color:var(--c);cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.nt{margin:8px 2px 0;font-size:11px;color:#7d8f87}
+#lead{padding:4px 20px 14px;display:grid;gap:8px;overflow:auto}
+#lead[hidden]{display:none}
+#lead h2{font-size:16px;margin:4px 0 2px}
+#lead label{font-size:12px;color:var(--mu)}
+#lead input,#lead textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:rgba(255,255,255,.05)}
+#lead .row{justify-content:flex-end}
+#lead .ib{height:44px}
+#ts{display:flex;justify-content:center}
+body.leading #now,body.leading #st{display:none}body.leading #big{width:64px;height:64px}
+@media (prefers-reduced-motion:reduce){#panel{animation:none}#orb{transition:none}}
+</style>
+</head>
+<body>
+<button id="orb" type="button" aria-label="Ouvrir l'assistant"><canvas id="oc" width="128" height="128" aria-hidden="true"></canvas></button>
+<section id="panel" hidden role="dialog" aria-labelledby="nm">
+  <div class="top"><b id="nm"></b><button class="ib" id="snd" type="button" aria-pressed="false"></button><button class="ib x" id="x" type="button" aria-label="Fermer">×</button></div>
+  <div class="stage"><canvas id="big" width="264" height="264" aria-hidden="true"></canvas><div id="st" role="status"></div><p id="now"></p></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="lead" hidden novalidate>
+    <h2 id="lh"></h2>
+    <label for="ln" id="lln"></label><input id="ln" maxlength="100" autocomplete="name">
+    <label for="le" id="lle"></label><input id="le" type="email" maxlength="200" autocomplete="email">
+    <label for="lp" id="llp"></label><input id="lp" type="tel" maxlength="40" autocomplete="tel">
+    <label for="lm" id="llm"></label><textarea id="lm" maxlength="1000" rows="3"></textarea>
+    <div class="row"><button class="ib" type="button" id="lc"></button><button class="go" id="ls"></button></div>
+  </form>
+  <div id="ts"></div>
+  <div class="bot" id="bot">
+    <button class="lb" id="leadb" type="button" hidden></button>
+    <form class="row" id="f"><textarea id="t" rows="1" maxlength="1000"></textarea><button class="mic" id="mic" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button><button class="go" id="go"></button></form>
+    <p class="nt" id="nt"></p>
+  </div>
+</section>
+<script>
+/* Configuration publique. TS_SITEKEY : clé de site Cloudflare Turnstile (publique). Vide = pas de contrôle anti-robots côté page. */
+const SB_URL="https://kmszxmiwxbbjuevnomsf.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imttc3p4bWl3eGJianVldm5vbXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzYzNjksImV4cCI6MjExMDYxMjM2OX0.aeYnTlhnC5pT-air7guV8E1P4-vV2xuOvDfCbfJ1uoQ";
+const TS_SITEKEY="";
+const $=s=>document.querySelector(s);
+const H=new URLSearchParams(location.hash.slice(1)),KEY=H.get("k")||"",PREVIEW=H.get("preview")==="1";
+const EN=/^en\b/i.test(navigator.language||"");
+const T=EN?{open:"Open the assistant",close:"Close",voice:"voice",send:"Send",ph:"Write your message…",note:"This conversation is saved for the site owner.",lead:"Leave my contact details",lh:"Leave your details, the owner will get back to you",name:"Name",email:"E-mail",phone:"Phone",msg:"Message",cancel:"Cancel",lsend:"Send",lok:"Thanks, your details have been sent to the owner.",think:"thinking…",listen:"listening…",ready:"",mic:"Speak",
+err:{unavailable:"The assistant is not available right now.",site_not_allowed:"The assistant is not enabled on this site.",daily_cap:"The assistant has answered a lot today. Leave your details and the owner will get back to you.",paused:"The assistant is paused for now. Leave your details and the owner will get back to you.",slow_down:"A few too many messages. Wait a moment and try again.",too_many:"Too many conversations from this connection. Try again later.",check_failed:"The anti-robot check failed. Reload the page and try again.",bad_contact:"Enter a valid e-mail or phone number.",net:"Connection problem. Try again."}}
+:{open:"Ouvrir l'assistant",close:"Fermer",voice:"voix",send:"Envoyer",ph:"Écris ton message…",note:"Cette conversation est enregistrée pour le propriétaire du site.",lead:"Laisser mes coordonnées",lh:"Laisse tes coordonnées, le propriétaire te recontacte",name:"Nom",email:"E-mail",phone:"Téléphone",msg:"Message",cancel:"Annuler",lsend:"Envoyer",lok:"Merci, tes coordonnées ont été transmises au propriétaire.",think:"réflexion…",listen:"écoute…",ready:"",mic:"Parler",
+err:{unavailable:"L'assistant n'est pas disponible pour le moment.",site_not_allowed:"L'assistant n'est pas activé sur ce site.",daily_cap:"L'assistant a beaucoup répondu aujourd'hui. Laisse tes coordonnées, le propriétaire te recontacte.",paused:"L'assistant est en pause pour le moment. Laisse tes coordonnées, le propriétaire te recontacte.",slow_down:"Un peu trop de messages d'un coup. Attends un instant et réessaie.",too_many:"Trop de conversations depuis cette connexion. Réessaie plus tard.",check_failed:"Le contrôle anti-robots a échoué. Recharge la page et réessaie.",bad_contact:"Indique un e-mail ou un téléphone valide.",net:"Problème de connexion. Réessaie."}};
+if(EN)document.documentElement.lang="en";
+$("#orb").setAttribute("aria-label",T.open);$("#x").setAttribute("aria-label",T.close);$("#snd").textContent=T.voice;$("#go").textContent=T.send;$("#t").placeholder=T.ph;$("#nt").textContent=T.note;$("#leadb").textContent=T.lead;
+$("#lh").textContent=T.lh;$("#lln").textContent=T.name;$("#lle").textContent=T.email;$("#llp").textContent=T.phone;$("#llm").textContent=T.msg;$("#lc").textContent=T.cancel;$("#ls").textContent=T.lsend;$("#mic").setAttribute("aria-label",T.mic);
+
+/* Site qui affiche l'orbe (vérifié par le serveur contre les sites autorisés par le client). */
+const PARENT=(()=>{try{if(location.ancestorOrigins&&location.ancestorOrigins.length)return location.ancestorOrigins[0];if(document.referrer)return new URL(document.referrer).origin}catch(e){}return""})();
+const SK=(PREVIEW?"szwp:":"szw:")+KEY;
+let W={s:null,lead:false,busy:false,state:"idle",voice:false,amp:0};
+try{const v=JSON.parse(localStorage.getItem(SK)||"null");if(v&&v.s)W.sess=v}catch(e){}
+
+function ownerToken(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));return v&&(v.access_token||(v.currentSession&&v.currentSession.access_token))||""}}}catch(e){}return""}
+async function api(body){const h={"Content-Type":"application/json",apikey:SB_KEY};if(PREVIEW){const t=ownerToken();if(t)h.Authorization="Bearer "+t}
+ const r=await fetch(SB_URL+"/functions/v1/widget-chat",{method:"POST",headers:h,body:JSON.stringify({key:KEY,...body})});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(d.error||"net"),{code:d.error||"net"});return d}
+
+/* Orbe de particules (même esprit que l'orbe du site) */
+const N=150,PTS=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;PTS.push([Math.cos(a)*r,y,Math.sin(a)*r,Math.random()*6.28])}
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let C1="#03f989",C2="#7ff7ff";
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function drawOrb(cv,t,size){const x=cv.getContext("2d"),w=cv.width,hh=cv.height,cx=w/2,cy=hh/2,R=w*.34*(1+W.amp*.08);x.clearRect(0,0,w,hh);const a=hexRgb(C1),b=hexRgb(C2),rot=t*.00035*(W.state==="think"?2.6:1);
+ const g=x.createRadialGradient(cx,cy,0,cx,cy,R*1.5);g.addColorStop(0,`rgba(${a},.22)`);g.addColorStop(1,`rgba(${a},0)`);x.fillStyle=g;x.fillRect(0,0,w,hh);
+ for(const p of PTS){const c=Math.cos(rot),s=Math.sin(rot),X=p[0]*c-p[2]*s,Z=p[0]*s+p[2]*c,wob=W.state==="speak"?Math.sin(t*.012+p[3])*W.amp*.12:W.state==="listen"?Math.sin(t*.006+p[3])*.05:Math.sin(t*.002+p[3])*.02,k=1+wob,d=(Z+1.6)/2.6,px=cx+X*R*k,py=cy+p[1]*R*k,m=d*d;
+  x.fillStyle=`rgba(${(a[0]*m+b[0]*(1-m))|0},${(a[1]*m+b[1]*(1-m))|0},${(a[2]*m+b[2]*(1-m))|0},${.25+.75*d})`;x.beginPath();x.arc(px,py,(size||1.6)*(.5+d),0,6.283);x.fill()}}
+let raf=0;function loop(t){W.amp+=((W.state==="speak"?1:W.state==="think"?.5:0)-W.amp)*.08;if(!$("#panel").hidden)drawOrb($("#big"),t,2.2);else drawOrb($("#oc"),t,1.5);raf=RM?0:requestAnimationFrame(loop)}
+function kick(){if(!raf){raf=requestAnimationFrame(loop)}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else kick()});
+
+function setState(s,label){W.state=s;$("#st").textContent=label||"";if(RM)loop(performance.now())}
+function add(cls,text){const p=document.createElement("p");p.className=cls;p.textContent=text;$("#log").appendChild(p);$("#log").scrollTop=1e9}
+function say(text){$("#now").textContent=text;if(W.voice&&"speechSynthesis" in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=navigator.language||"fr-FR";u.onstart=()=>setState("speak");u.onend=()=>setState("idle");speechSynthesis.speak(u)}catch(e){}}}
+function showErr(code){const m=T.err[code]||T.err.unavailable;add("e",m);setState("idle");if(W.lead&&/daily_cap|paused|unavailable/.test(code))$("#leadb").hidden=false}
+
+/* Cloudflare Turnstile (invisible), seulement si une clé de site est configurée */
+let tsReady=null;function tsToken(){if(!TS_SITEKEY||PREVIEW)return Promise.resolve("");tsReady=tsReady||new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+ return tsReady.then(()=>new Promise(ok=>{const id=window.turnstile.render("#ts",{sitekey:TS_SITEKEY,size:"flexible",callback:tok=>ok(tok),"error-callback":()=>ok(""),"timeout-callback":()=>ok("")});setTimeout(()=>ok(""),20000)}))}
+
+async function start(){if(W.s)return true;setState("think",T.think);
+ try{const tok=W.sess?"":await tsToken();const d=await api({action:"open",origin:PARENT,turnstile:tok,preview:PREVIEW,session:W.sess&&W.sess.s,token:W.sess&&W.sess.t});
+  W.s=d.session;W.sess={s:d.session,t:d.token};try{localStorage.setItem(SK,JSON.stringify(W.sess))}catch(e){}
+  paint(d);W.lead=!!d.lead_capture;$("#leadb").hidden=!W.lead;
+  $("#log").textContent="";const ms=d.messages||[],lastA=ms.length&&ms[ms.length-1].role==="assistant"?ms[ms.length-1]:null;
+  if(ms.length)add("a",d.greeting);(lastA?ms.slice(0,-1):ms).forEach(m=>add(m.role==="user"?"u":"a",m.content));
+  $("#now").textContent=lastA?lastA.content:ms.length?"":d.greeting;setState("idle");return true}
+ catch(e){if(W.sess&&e.code==="session_expired"){W.sess=null;try{localStorage.removeItem(SK)}catch(x){}return start()}showErr(e.code);return false}}
+
+async function send(text){text=text.trim();if(!text||W.busy)return;if(!W.s&&!await start())return;W.busy=true;$("#go").disabled=true;const prev=$("#now").textContent;if(prev)add("a",prev);$("#now").textContent="";add("u",text);$("#t").value="";grow();setState("think",T.think);
+ try{const d=await api({action:"say",session:W.sess.s,token:W.sess.t,text});setState("idle");say(d.reply)}
+ catch(e){if(e.code==="session_expired"){W.s=null;W.sess=null;try{localStorage.removeItem(SK)}catch(x){}}showErr(e.code)}
+ finally{W.busy=false;$("#go").disabled=false}}
+
+function grow(){const t=$("#t");t.style.height="auto";t.style.height=Math.min(120,t.scrollHeight)+"px"}
+function openP(){$("#orb").hidden=true;$("#panel").hidden=false;parent.postMessage({szw:"open"},"*");kick();setTimeout(()=>$("#t").focus(),60);start()}
+function closeP(){$("#panel").hidden=true;$("#orb").hidden=false;parent.postMessage({szw:"close"},"*");try{speechSynthesis.cancel()}catch(e){}if(REC)REC.abort();setTimeout(()=>$("#orb").focus(),30)}
+$("#orb").onclick=openP;$("#x").onclick=closeP;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#panel").hidden)closeP()});
+$("#f").onsubmit=e=>{e.preventDefault();send($("#t").value)};
+$("#t").addEventListener("input",grow);$("#t").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("#t").value)}});
+$("#snd").onclick=()=>{W.voice=!W.voice;$("#snd").setAttribute("aria-pressed",String(W.voice));if(!W.voice)try{speechSynthesis.cancel()}catch(e){}};
+if(!("speechSynthesis" in window))$("#snd").hidden=true;
+
+/* Dictée du navigateur (Chrome, Edge, Safari) : la réponse est alors lue à voix haute */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null;
+if(SR){$("#mic").hidden=false;$("#mic").onclick=()=>{if(REC){REC.stop();return}REC=new SR();REC.lang=navigator.language||"fr-FR";REC.interimResults=true;let fin="";
+ REC.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;$("#t").value=s;grow();if(e.results[e.results.length-1].isFinal)fin=s};
+ REC.onend=()=>{REC=null;$("#mic").setAttribute("aria-pressed","false");setState("idle");if(fin){W.voice=true;$("#snd").setAttribute("aria-pressed","true");send(fin)}};
+ REC.onerror=()=>{};$("#mic").setAttribute("aria-pressed","true");setState("listen",T.listen);try{REC.start()}catch(e){REC=null}}}
+
+/* Coordonnées laissées par le visiteur */
+$("#leadb").onclick=()=>{document.body.classList.add("leading");$("#lead").hidden=false;$("#log").hidden=true;$("#bot").hidden=true;$("#ln").focus()};
+$("#lc").onclick=()=>{document.body.classList.remove("leading");$("#lead").hidden=true;$("#log").hidden=false;$("#bot").hidden=false};
+$("#lead").onsubmit=async e=>{e.preventDefault();if(!W.s&&!await start())return;$("#ls").disabled=true;
+ try{await api({action:"lead",session:W.sess.s,token:W.sess.t,name:$("#ln").value,email:$("#le").value,phone:$("#lp").value,message:$("#lm").value});
+  document.body.classList.remove("leading");$("#lead").hidden=true;$("#log").hidden=false;$("#bot").hidden=false;$("#leadb").hidden=true;add("a",T.lok);$("#now").textContent=T.lok}
+ catch(err){alert(T.err[err.code]||T.err.net)}finally{$("#ls").disabled=false}};
+
+addEventListener("message",e=>{const d=e.data||{};if(e.source===parent&&d.szw==="mode"){document.body.classList.toggle("full",!!d.full);document.body.classList.toggle("left",!!d.left)}});
+function paint(d){C1=d.color||C1;C2=d.tint||C2;document.documentElement.style.setProperty("--c",C1);document.documentElement.style.setProperty("--t",C2);if(d.name){$("#nm").textContent=d.name;$("#orb").setAttribute("aria-label",T.open+" : "+d.name)}}
+if(H.get("left")==="1")document.body.classList.add("left");
+/* L'orbe n'apparaît que si le widget est allumé et autorisé sur ce site */
+if(!KEY)$("#orb").hidden=true;
+else if(PREVIEW)openP();
+else{$("#orb").classList.add("wait");api({action:"look",origin:PARENT}).then(d=>{paint(d);$("#orb").classList.remove("wait");drawOrb($("#oc"),0,1.5);kick()}).catch(()=>{$("#orb").hidden=true;parent.postMessage({szw:"hide"},"*")})}
+</script>
+</body>
+</html>
