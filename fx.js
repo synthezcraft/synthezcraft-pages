@@ -181,7 +181,7 @@ function init(){
  $$(".pgw .lede,section:not(.cta-s) .w>p.mu,.two .mu").filter(ok).forEach(p=>{const w=split(p,"fx-sr");if(!w)return;
   G.fromTo(w,{opacity:.12,filter:"blur(4px)"},{opacity:1,filter:"blur(0px)",ease:"none",stagger:.04,scrollTrigger:{trigger:p,start:"top 96%",end:"bottom 78%",scrub:.6}})});
  /* blocs : apparition décalée */
- const B=$$(".dl li,.ok li,.tl,.door,.cta2,.more,.sheet,.tabsx button,.xps,.mq,.board,.cta-s .p,.fx-stats li,.fx-logw").filter(e=>ok(e)&&!e.dataset.fxb);
+ const B=$$(".dl li,.ok li,.tl,.pzc,.door,.cta2,.more,.sheet,.tabsx button,.xps,.mq,.board,.cta-s .p,.fx-stats li,.fx-logw").filter(e=>ok(e)&&!e.dataset.fxb);
  if(B.length){B.forEach(e=>e.dataset.fxb=1);G.set(B,{opacity:0,y:46,filter:"blur(8px)"});
   ST.batch(B,{start:"top 92%",
    onEnter:b=>G.to(b,{opacity:1,y:0,filter:"blur(0px)",duration:.9,ease:"power3.out",stagger:.08,overwrite:true,clearProps:"filter"}),

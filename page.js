@@ -77,6 +77,13 @@ if(tabs){tabs.innerHTML=EX.map((e,i)=>`<button role="tab" data-a="ex" data-i="${
  document.addEventListener("click",e=>{const b=e.target.closest('[data-a="ex"]');if(!b)return;$$('[data-a="ex"]').forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});sheet(+b.dataset.i)})}
 const tl=$("#tilts");
 if(tl)tl.innerHTML=FALLBACK.map((p,i)=>`<li class="tl${p.id==="pro"?" hi":""}"><div class="tc"><span class="ring" aria-hidden="true"></span><h3>${esc(p.name)}</h3><p class="tp">${priceTxt(p)}</p><ul><li>${p.tool_limit==null?"outils illimités":p.tool_limit+" outils par JARVIS"}</li><li>puissance ${LV[p.sort]}</li>${p.id==="free"?"<li>modèles open source</li><li>compte obligatoire</li>":""}</ul><a class="p" href="index.html#creer">choisir ${esc(p.name)}</a></div></li>`).join("");
+/* forfaits.html : 21st.dev, section « Pricing » de Screen Studio (screen.studio), réécrite sans React aux couleurs du site */
+const pz=$("#pzs");
+if(pz){const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ pz.innerHTML=FALLBACK.map(p=>{const hi=p.id==="pro",it=[p.tool_limit==null?"outils illimités":p.tool_limit+" outils par JARVIS","puissance "+LV[p.sort],...(p.id==="free"?["modèles open source"]:[]),"mêmes accès et confirmations","mêmes façons de lui parler"];
+ return`<li class="pzc${hi?" hi":""}"><div class="pz-t"><h3>${esc(p.name)}</h3>${p.id==="free"?'<span class="pz-b">avec un compte</span>':""}</div><p class="pz-p">${priceTxt(p)}${p.price_cents>0?"<span>/mois</span>":""}</p><ul>${it.map(t=>`<li>${CK}<span>${esc(t)}</span></li>`).join("")}</ul><div class="pz-w"><a class="pz-a${hi?" pri":""}" href="index.html#creer"><span class="pz-bg" aria-hidden="true"></span><span class="pz-tx">choisir ${esc(p.name)}</span></a></div></li>`}).join("");
+ /* le fond du bouton suit légèrement le curseur, comme sur l'original */
+ if(!calm)$$(".pz-a",pz).forEach(a=>{const bg=a.firstChild;a.addEventListener("pointermove",e=>{const r=a.getBoundingClientRect();bg.style.transform=`translate(${4*(e.clientX-r.x)/r.width-2}px,${4*(e.clientY-r.y)/r.height-2}px)`});a.addEventListener("pointerleave",()=>{bg.style.transform=""})})}
 $$("[data-grid]").forEach(h=>igrid(h,56));
 onScroll();dockfx();
 
